@@ -1,0 +1,786 @@
+/* =====================================================
+   VOCABULARY MURID - GERM.ID
+   Mengikuti desain Vocabulary Guru
+   Tanpa tombol tambah dan modal input
+===================================================== */
+
+/* =========================
+   HALAMAN UTAMA
+========================= */
+
+.vocabulary-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* =========================
+   HEADER & TOTAL KOSAKATA
+========================= */
+
+.vocabulary-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.vocabulary-header h2 {
+    margin: 8px 0;
+    color: #211714;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.vocabulary-header p {
+    margin: 0;
+    color: #766d68;
+    line-height: 1.6;
+}
+
+.vocabulary-eyebrow {
+    color: #a62103;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.vocabulary-total {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+    padding: 17px 20px;
+    background: #fff;
+    border: 1px solid #eee4d8;
+    border-radius: 14px;
+}
+
+.vocabulary-total-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #fff5d6;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.vocabulary-total strong,
+.vocabulary-total div>span {
+    display: block;
+}
+
+.vocabulary-total strong {
+    color: #211714;
+    font-size: 23px;
+}
+
+.vocabulary-total div>span {
+    margin-top: 3px;
+    color: #766d68;
+    font-size: 12px;
+}
+
+/* =========================
+   TRANSLATE & TEXT-TO-SPEECH
+========================= */
+
+.vocabulary-page .vocabulary-tts-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 30px 32px;
+    background: #0d090b;
+    border: none;
+    border-radius: 18px;
+    color: #fff;
+}
+
+.vocabulary-page .vocabulary-tts-card h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.vocabulary-page .vocabulary-tts-card>p:first-of-type {
+    margin: 0 0 8px;
+    color: #ded6d2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.vocabulary-page .vocabulary-tts-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px 48px minmax(0, 1fr);
+    align-items: end;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.vocabulary-page .vocabulary-tts-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.vocabulary-page .vocabulary-tts-field label {
+    color: #e6deda;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vocabulary-page .vocabulary-tts-field input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0 13px;
+    border: 1px solid #393033;
+    border-radius: 10px;
+    outline: none;
+    background: #1b1518;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+}
+
+.vocabulary-page .vocabulary-tts-field input::placeholder {
+    color: #95888c;
+}
+
+.vocabulary-page .vocabulary-tts-field input:focus {
+    border-color: #f2bd1d;
+    box-shadow: 0 0 0 2px rgba(242, 189, 29, 0.12);
+}
+
+.vocabulary-page .vocabulary-tts-field input[readonly] {
+    background: #1b1518;
+}
+
+.vocabulary-page .vocabulary-tts-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #49390c;
+    border-radius: 10px;
+    background: #f2bd1d;
+    color: #0d090b;
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.vocabulary-page .vocabulary-tts-button:hover:not(:disabled) {
+    background: #ffd34d;
+}
+
+.vocabulary-page .vocabulary-tts-button:disabled {
+    opacity: 1;
+    cursor: wait;
+}
+
+.vocabulary-page .vocabulary-tts-button:disabled svg {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    stroke: #0d090b;
+}
+
+.vocabulary-page .vocabulary-tts-card .vocabulary-tts-status {
+    min-height: 0;
+    margin: 0;
+    color: #d8c9c2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================
+   SEARCH & FILTER
+========================= */
+
+.vocabulary-toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.vocabulary-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e7e0d7;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 52, 84, 0.025);
+}
+
+.vocabulary-search:focus-within {
+    border-color: #d9a600;
+    box-shadow: 0 0 0 3px rgba(245, 189, 22, 0.12);
+}
+
+.vocabulary-search-icon {
+    flex-shrink: 0;
+    color: #8b8178;
+    font-size: 24px;
+}
+
+.vocabulary-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #352923;
+    font: inherit;
+    font-size: 13px;
+}
+
+.vocabulary-search input::placeholder {
+    color: #9a8e84;
+}
+
+.vocabulary-clear-search {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: #7c7169;
+    cursor: pointer;
+}
+
+.vocabulary-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 200px;
+}
+
+.vocabulary-filter label {
+    color: #766d68;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vocabulary-filter select {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0 13px;
+    border: 1px solid #e7e0d7;
+    border-radius: 12px;
+    background: #fff;
+    color: #352923;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.vocabulary-filter select:focus {
+    border-color: #d9a600;
+    box-shadow: 0 0 0 3px rgba(245, 189, 22, 0.12);
+}
+
+.vocabulary-result-info {
+    color: #8b8178;
+    font-size: 12px;
+}
+
+/* =========================
+   KELOMPOK MATERI
+========================= */
+
+.vocabulary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.vocabulary-material-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.vocabulary-material-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.vocabulary-material-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #eee4d8;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.vocabulary-material-heading>div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.vocabulary-material-label {
+    color: #a62103;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.vocabulary-material-heading h3 {
+    margin: 4px 0;
+    color: #211714;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.vocabulary-material-heading p {
+    margin: 0;
+    color: #8b8178;
+    font-size: 12px;
+}
+
+.vocabulary-material-count {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff5d6;
+    color: #76570b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================
+   KARTU KOSAKATA
+========================= */
+
+.vocabulary-word-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.vocabulary-card {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #eee4d8;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(29, 20, 15, 0.025);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.vocabulary-card:hover {
+    border-color: #e2c778;
+    box-shadow: 0 8px 22px rgba(29, 20, 15, 0.055);
+}
+
+.vocabulary-card-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vocabulary-word-info {
+    min-width: 0;
+}
+
+.vocabulary-word-type {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #a62103;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.vocabulary-word {
+    overflow-wrap: anywhere;
+    margin: 0 0 8px;
+    color: #211714;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.vocabulary-translation {
+    margin: 5px 0 0;
+    color: #766d68;
+    font-size: 14px;
+}
+
+.vocabulary-audio-button {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 6px;
+    padding: 9px 11px;
+    border: 1px solid #eee0b9;
+    border-radius: 8px;
+    background: #fffdf6;
+    color: #76570b;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.vocabulary-audio-button:hover {
+    background: #fff5d6;
+}
+
+.vocabulary-audio-button span:first-child {
+    font-size: 14px;
+}
+
+/* =========================
+   CONTOH KALIMAT
+========================= */
+
+.vocabulary-example {
+    margin-top: 22px;
+    padding: 15px;
+    border: 1px solid #f0e9df;
+    border-radius: 11px;
+    background: #fcfaf6;
+}
+
+.vocabulary-example-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.vocabulary-example-heading>span {
+    color: #8b8178;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vocabulary-example-audio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: 1px solid #eee0b9;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.vocabulary-example-audio:hover {
+    background: #fff5d6;
+}
+
+.vocabulary-example-german {
+    overflow-wrap: anywhere;
+    color: #352923;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+.vocabulary-example-translation {
+    overflow-wrap: anywhere;
+    color: #8b8178;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================
+   KOSAKATA TIDAK DITEMUKAN
+========================= */
+
+.vocabulary-empty {
+    padding: 45px 20px;
+    border: 1px dashed #e2d7c9;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+}
+
+.vocabulary-empty-icon {
+    font-size: 34px;
+}
+
+.vocabulary-empty h3 {
+    margin: 14px 0 8px;
+    color: #352923;
+    font-size: 17px;
+}
+
+.vocabulary-empty p {
+    color: #8b8178;
+    font-size: 13px;
+}
+
+.vocabulary-empty button {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #fff5d6;
+    color: #76570b;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vocabulary-empty button:hover {
+    background: #f8e8ad;
+}
+
+/* =========================
+   STATUS AUDIO
+========================= */
+
+.vocabulary-audio-status {
+    min-height: 16px;
+    margin: 0;
+    color: #766d68;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Jangan tampilkan elemen tersembunyi */
+
+.vocabulary-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   RESPONSIVE - TABLET
+========================= */
+
+@media (max-width: 1100px) {
+    .vocabulary-page .vocabulary-tts-card {
+        padding: 24px;
+    }
+
+    .vocabulary-page .vocabulary-tts-controls {
+        grid-template-columns: minmax(0, 1fr) 44px 44px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .vocabulary-page .vocabulary-tts-button {
+        width: 44px;
+        min-width: 44px;
+    }
+}
+
+@media (max-width: 900px) {
+    .vocabulary-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .vocabulary-filter {
+        min-width: 0;
+    }
+
+    .vocabulary-word-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* =========================
+   RESPONSIVE - HP
+========================= */
+
+@media (max-width: 600px) {
+    .vocabulary-header {
+        flex-direction: column;
+    }
+
+    .vocabulary-header h2 {
+        font-size: 25px;
+    }
+
+    .vocabulary-total {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .vocabulary-page .vocabulary-tts-card {
+        gap: 18px;
+        padding: 22px 18px;
+    }
+
+    .vocabulary-page .vocabulary-tts-card h3 {
+        font-size: 20px;
+    }
+
+    .vocabulary-page .vocabulary-tts-controls {
+        grid-template-columns: minmax(0, 1fr) 34px 34px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .vocabulary-page .vocabulary-tts-field {
+        gap: 6px;
+    }
+
+    .vocabulary-page .vocabulary-tts-field label {
+        font-size: 10px;
+    }
+
+    .vocabulary-page .vocabulary-tts-field input {
+        height: 44px;
+        padding: 0 6px;
+        font-size: 10px;
+    }
+
+    .vocabulary-page .vocabulary-tts-button {
+        width: 34px;
+        min-width: 34px;
+        height: 44px;
+        min-height: 44px;
+        font-size: 18px;
+    }
+
+    .vocabulary-material-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .vocabulary-material-heading>div:nth-child(2) {
+        flex-basis: calc(100% - 65px);
+    }
+
+    .vocabulary-material-count {
+        margin-left: 62px;
+    }
+
+    .vocabulary-card {
+        padding: 16px;
+    }
+
+    .vocabulary-word {
+        font-size: 20px;
+    }
+
+    .vocabulary-audio-button {
+        padding: 8px;
+    }
+
+    .vocabulary-audio-button span:last-child {
+        display: none;
+    }
+}
+
+/* Bootstrap layout overrides */
+.vocabulary-toolbar.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0;
+}
+
+.vocabulary-toolbar > .vocabulary-search {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.vocabulary-search .form-control {
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    background-color: #fff;
+}
+
+.vocabulary-word-list.row {
+    display: flex;
+    grid-template-columns: none;
+    gap: 0;
+}
+
+.vocabulary-page .vocabulary-material-heading h3,
+.vocabulary-page .vocabulary-material-heading p {
+    overflow-wrap: anywhere;
+}
+
+.vocabulary-page .vocabulary-card-main {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 991.98px) {
+    .vocabulary-toolbar > .vocabulary-search,
+    .vocabulary-toolbar > .vocabulary-filter,
+    .vocabulary-page .tts-controls.row > .tts-input-wrapper.col-12 {
+        width: 100%;
+    }
+}
+
+/* Mobile: give translation fields and vocabulary controls full-width rows. */
+@media (max-width: 575.98px) {
+    .vocabulary-page .vocabulary-toolbar.row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .vocabulary-page .vocabulary-toolbar > .vocabulary-search,
+    .vocabulary-page .vocabulary-toolbar > .vocabulary-filter {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        flex: 0 0 auto;
+    }
+
+    .vocabulary-page .vocabulary-search .input-group {
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    .vocabulary-page .vocabulary-search .form-control,
+    .vocabulary-page .vocabulary-filter .form-select {
+        min-width: 0;
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    .vocabulary-page .vocabulary-filter .form-label {
+        display: block;
+        margin-bottom: 6px !important;
+    }
+}

@@ -1,0 +1,1396 @@
+/* =====================================================
+   GERM.ID - MURID
+   Layout, Sidebar, Header, Dashboard, Responsive
+===================================================== */
+
+:root {
+    --murid-black: #0d090b;
+    --murid-gold: #f2bd1d;
+    --murid-red: #a62103;
+    --murid-dark-red: #591202;
+    --murid-background: #f7f5ef;
+    --murid-white: #ffffff;
+    --murid-text: #0d090b;
+    --murid-muted: #89837b;
+    --murid-border: #ece7dc;
+    --murid-sidebar-text: #d4cfca;
+    --murid-sidebar-muted: #aaa39c;
+    --murid-radius: 15px;
+}
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--murid-background);
+    color: var(--murid-text);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.murid-app {
+    display: flex;
+    min-height: 100vh;
+    background: var(--murid-background);
+    color: var(--murid-text);
+}
+
+.murid-main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.murid-page-content {
+    width: 100%;
+    padding: 28px 32px;
+}
+
+/* =====================================================
+   SIDEBAR MURID
+   Ukuran disamakan dengan sidebar Guru
+===================================================== */
+
+.murid-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 100vh;
+    min-height: 100vh;
+    flex: 0 0 250px;
+    padding: 24px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--murid-black);
+    color: var(--murid-white);
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #393232 var(--murid-black);
+    transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), flex-basis 0.28s cubic-bezier(0.4, 0, 0.2, 1), padding 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsed Desktop (Minimized Rail / Icon-only) */
+@media (min-width: 992px) {
+    html.sidebar-collapsed .murid-sidebar,
+    body.sidebar-collapsed .murid-sidebar {
+        width: 72px;
+        flex: 0 0 72px;
+        padding: 20px 8px;
+        margin-left: 0;
+        transform: none;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-logo,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-logo {
+        padding: 0 0 16px;
+        justify-content: center;
+        gap: 0;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-brand,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-brand,
+    html.sidebar-collapsed .murid-sidebar .murid-logo-icon,
+    body.sidebar-collapsed .murid-sidebar .murid-logo-icon,
+    html.sidebar-collapsed .murid-sidebar .murid-logo-text,
+    body.sidebar-collapsed .murid-sidebar .murid-logo-text {
+        display: none !important;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .sidebar-toggle-btn,
+    body.sidebar-collapsed .murid-sidebar .sidebar-toggle-btn {
+        margin: 0 auto;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+    }
+
+    /* Divider */
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-label,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-label {
+        height: 1px;
+        margin: 14px 6px 10px;
+        padding: 0;
+        background: #302b2b;
+        color: transparent;
+        font-size: 0;
+        overflow: hidden;
+        border: none;
+    }
+
+    /* Menu Items */
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-menu,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-menu {
+        align-items: center;
+        gap: 6px;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-menu a,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-menu a,
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-bottom > a,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-bottom > a,
+    html.sidebar-collapsed .murid-sidebar .murid-logout-btn,
+    body.sidebar-collapsed .murid-sidebar .murid-logout-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        margin: 0 auto;
+        border-radius: 10px;
+        gap: 0;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .menu-text,
+    body.sidebar-collapsed .murid-sidebar .menu-text {
+        display: none !important;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .menu-icon,
+    body.sidebar-collapsed .murid-sidebar .menu-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        font-size: 20px;
+    }
+
+    /* Bottom Items */
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-bottom,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-bottom {
+        align-items: center;
+        gap: 6px;
+        padding-top: 16px;
+    }
+
+    /* User Profile */
+    html.sidebar-collapsed .murid-sidebar .murid-sidebar-user,
+    body.sidebar-collapsed .murid-sidebar .murid-sidebar-user {
+        padding: 14px 0 0;
+        justify-content: center;
+        width: 100%;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .user-info-text,
+    body.sidebar-collapsed .murid-sidebar .user-info-text {
+        display: none !important;
+    }
+
+    html.sidebar-collapsed .murid-sidebar .murid-avatar,
+    body.sidebar-collapsed .murid-sidebar .murid-avatar {
+        margin: 0 auto;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+}
+
+@media (max-width: 991px) {
+    .murid-sidebar {
+        position: fixed;
+        left: 0;
+        z-index: 100;
+        margin-left: 0;
+        width: 250px;
+        flex: 0 0 250px;
+        transform: translateX(-100%);
+    }
+    body.sidebar-open-mobile .murid-sidebar {
+        transform: translateX(0);
+    }
+}
+
+.murid-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.murid-sidebar::-webkit-scrollbar-track {
+    background: var(--murid-black);
+}
+
+.murid-sidebar::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #393232;
+}
+
+/* Logo */
+
+.murid-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 0 4px 20px;
+    border-bottom: 1px solid #302b2b;
+}
+
+.murid-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.murid-sidebar .sidebar-toggle-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    margin-left: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    color: #d6d3d1;
+    cursor: pointer;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.murid-sidebar .sidebar-toggle-btn:hover {
+    background: var(--murid-gold);
+    color: var(--murid-black);
+    border-color: var(--murid-gold);
+    transform: none;
+}
+
+.murid-logo-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 10px;
+    background: var(--murid-gold);
+    color: var(--murid-black);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.murid-logo-text {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.murid-logo-text h2 {
+    margin: 0;
+    color: var(--murid-white);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.murid-logo-text span {
+    display: block;
+    margin-top: 2px;
+    color: var(--murid-sidebar-muted);
+    font-size: 9.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    letter-spacing: -0.1px;
+}
+
+/* Label */
+
+.murid-sidebar-label {
+    flex-shrink: 0;
+    margin: 24px 10px 12px;
+    color: var(--murid-sidebar-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Menu utama */
+
+.murid-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.murid-sidebar-menu a,
+.murid-sidebar-bottom > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding: 12px;
+    border-radius: 9px;
+    color: var(--murid-sidebar-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.murid-sidebar-menu a .menu-icon,
+.murid-sidebar-bottom > a .menu-icon,
+.murid-logout-btn .menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    min-width: 20px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.murid-sidebar-menu a .menu-text,
+.murid-sidebar-bottom > a .menu-text,
+.murid-logout-btn .menu-text {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.murid-logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    color: var(--murid-sidebar-text, #b0a8a0);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.murid-sidebar-menu a:hover,
+.murid-sidebar-bottom > a:hover,
+.murid-logout-btn:hover {
+    background: #282321;
+    color: var(--murid-white);
+}
+
+.murid-sidebar-menu a.active,
+.murid-sidebar-bottom > a.active {
+    background: var(--murid-gold);
+    color: var(--murid-black);
+    font-weight: 700;
+}
+
+.murid-sidebar-menu a.active:hover,
+.murid-sidebar-bottom > a.active:hover {
+    background: #e6ae08;
+    color: var(--murid-black);
+}
+
+/* =====================================================
+   SIDEBAR BOTTOM
+   Pengaturan dan profil di bagian bawah
+===================================================== */
+
+.murid-sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 24px;
+    gap: 7px;
+}
+
+.murid-sidebar-bottom > a {
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+/* Profil murid */
+
+.murid-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    margin-top: 10px;
+    padding: 17px 7px 0;
+    border-top: 1px solid #302b2b;
+}
+
+.murid-sidebar-user .user-info-text {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.murid-avatar,
+.murid-header-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    background: var(--murid-gold);
+    color: var(--murid-black);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.murid-sidebar-user>div:last-child {
+    min-width: 0;
+}
+
+.murid-sidebar-user strong,
+.murid-sidebar-user span {
+    display: block;
+}
+
+.murid-sidebar-user strong {
+    overflow: hidden;
+    color: var(--murid-white);
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.murid-sidebar-user span {
+    margin-top: 5px;
+    color: var(--murid-sidebar-muted);
+    font-size: 11px;
+}
+
+/* =====================================================
+   HEADER MURID
+===================================================== */
+
+.murid-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 106px;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--murid-border);
+    background: var(--murid-white);
+    box-shadow: 0 2px 10px rgba(13, 9, 11, 0.04);
+}
+
+.murid-header .mobile-sidebar-trigger {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--murid-gold);
+    border-radius: 10px;
+    background: var(--murid-black);
+    color: var(--murid-gold);
+    font-size: 1.35rem;
+    box-shadow: 0 2px 6px rgba(13, 9, 11, 0.15);
+}
+
+.murid-header .mobile-sidebar-trigger:hover,
+.murid-header .mobile-sidebar-trigger:focus-visible {
+    border-color: var(--murid-black);
+    background: var(--murid-gold);
+    color: var(--murid-black);
+}
+
+@media (max-width: 991px) {
+    .murid-sidebar .sidebar-toggle-btn {
+        display: none;
+    }
+}
+
+.murid-header-title {
+    min-width: 0;
+}
+
+.murid-header-title h1 {
+    margin: 0 0 6px;
+    color: var(--murid-black);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.murid-header-title p {
+    margin: 0;
+    color: var(--murid-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.murid-header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.murid-header-level {
+    padding: 9px 12px;
+    border: 1px solid #eee4c6;
+    border-radius: 20px;
+    background: #fff8e3;
+    color: var(--murid-black);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+.murid-dashboard {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: var(--murid-black);
+}
+
+.murid-dashboard h2,
+.murid-dashboard h3,
+.murid-dashboard h4,
+.murid-dashboard p {
+    margin-top: 0;
+}
+
+.murid-dashboard .murid-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--murid-red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* Sambutan */
+
+.murid-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 1px solid #f0dfb2;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #fff8e3, #fffdf8);
+}
+
+.murid-welcome>div:first-child {
+    min-width: 0;
+}
+
+.murid-welcome h2 {
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.murid-welcome p {
+    margin-bottom: 18px;
+    color: #716960;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.murid-level {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #eee2c8;
+    border-radius: 10px;
+    background: var(--murid-white);
+    font-size: 12px;
+}
+
+.murid-level span {
+    color: #82786d;
+}
+
+.murid-level strong {
+    color: var(--murid-red);
+}
+
+.murid-welcome-icon {
+    display: grid;
+    place-items: center;
+    width: 94px;
+    height: 94px;
+    flex-shrink: 0;
+    border-radius: 25px;
+    background: var(--murid-gold);
+    font-size: 48px;
+    box-shadow: 0 8px 22px rgb(166 133 30 / 12%);
+}
+
+/* =====================================================
+   KARTU STATISTIK
+===================================================== */
+
+.murid-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.murid-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #eee9df;
+    border-radius: var(--murid-radius);
+    background: var(--murid-white);
+    box-shadow: 0 3px 12px rgb(13 9 11 / 3%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.murid-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(13 9 11 / 7%);
+}
+
+.murid-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border-radius: 13px;
+    background: #fff3c5;
+    color: #8c5900;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.murid-stat-card>span {
+    margin-bottom: 8px;
+    color: #716960;
+    font-size: 12px;
+}
+
+.murid-stat-card>strong {
+    margin-bottom: 6px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.murid-stat-card>small {
+    color: #999087;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.murid-progress-track {
+    width: 100%;
+    height: 7px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #eeeae2;
+}
+
+.murid-progress-fill {
+    width: 75%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--murid-gold);
+}
+
+/* =====================================================
+   PANEL DASHBOARD
+===================================================== */
+
+.murid-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    align-items: start;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.murid-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #eee9df;
+    border-radius: 17px;
+    background: var(--murid-white);
+    box-shadow: 0 3px 12px rgb(13 9 11 / 3%);
+}
+
+.murid-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.murid-panel-heading h3 {
+    margin-bottom: 7px;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.murid-panel-heading p {
+    margin-bottom: 0;
+    color: #8b837a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.murid-count {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #fff5d4;
+    color: #815800;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   AKTIVITAS MENDATANG
+===================================================== */
+
+.murid-activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.murid-activity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0ede7;
+}
+
+.murid-activity:first-child {
+    padding-top: 0;
+}
+
+.murid-activity:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.murid-activity-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.murid-activity-icon.latihan {
+    background: #fff0c2;
+    color: #8a5b00;
+}
+
+.murid-activity-icon.kuis {
+    background: #fbe6df;
+    color: var(--murid-red);
+}
+
+.murid-activity-icon.tugas {
+    background: #e9e8fb;
+    color: #5146a5;
+}
+
+.murid-activity-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.murid-activity-info strong {
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.murid-activity-info span {
+    color: #817970;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.murid-activity-info small {
+    color: #a09a91;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.murid-status {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.murid-status.pending {
+    background: #fff0d4;
+    color: #996000;
+}
+
+.murid-status.progress {
+    background: #e4f4e8;
+    color: #26753d;
+}
+
+/* =====================================================
+   LANJUTKAN BELAJAR
+===================================================== */
+
+.murid-course-card {
+    overflow: hidden;
+    border: 1px solid #eee8da;
+    border-radius: 14px;
+    background: var(--murid-white);
+}
+
+.murid-course-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 125px;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--murid-dark-red), var(--murid-red));
+    color: var(--murid-white);
+}
+
+.murid-course-banner>span:first-child {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.murid-course-flag {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: rgb(255 255 255 / 14%);
+    font-size: 30px;
+}
+
+.murid-course-content {
+    padding: 20px;
+}
+
+.murid-course-content h4 {
+    margin-bottom: 9px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.murid-course-content>p {
+    margin-bottom: 22px;
+    color: #817970;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.murid-course-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 0;
+    font-size: 11px;
+}
+
+.murid-course-progress span {
+    color: #817970;
+}
+
+.murid-course-progress strong {
+    color: var(--murid-red);
+}
+
+.murid-course-progress-fill {
+    width: 60%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--murid-red);
+}
+
+/* Tombol */
+
+.murid-primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 9px;
+    background: var(--murid-gold);
+    color: var(--murid-black);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.murid-primary-button:hover {
+    transform: translateY(-1px);
+    background: #e6ae08;
+    color: var(--murid-black);
+}
+
+/* =====================================================
+   PENGUMUMAN GURU
+===================================================== */
+
+.murid-announcement {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 10px;
+    border-color: #f0dfb2;
+    background: #fffaf0;
+}
+
+.murid-announcement-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #fff0bf;
+    font-size: 23px;
+}
+
+.murid-announcement h3 {
+    margin-bottom: 9px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.murid-announcement p {
+    margin-bottom: 10px;
+    color: #716960;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.murid-announcement small {
+    color: #9b8c75;
+    font-size: 10px;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 1150px) {
+    .murid-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .murid-dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .murid-page-content {
+        padding: 24px;
+    }
+
+    .murid-header {
+        padding: 22px 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .murid-sidebar {
+        width: 215px;
+        flex-basis: 215px;
+        padding: 24px 12px;
+    }
+
+    .murid-sidebar-logo {
+        gap: 10px;
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .murid-logo-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 24px;
+    }
+
+    .murid-sidebar-logo h2 {
+        font-size: 19px;
+    }
+
+    .murid-sidebar-logo span {
+        font-size: 10px;
+    }
+
+    .murid-header {
+        min-height: 90px;
+    }
+
+    .murid-header-title h1 {
+        font-size: 22px;
+    }
+
+    .murid-welcome {
+        padding: 26px;
+    }
+
+    .murid-welcome h2 {
+        font-size: 26px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+    .murid-sidebar {
+        width: 68px;
+        flex-basis: 68px;
+        padding: 20px 8px;
+    }
+
+    .murid-sidebar-logo {
+        justify-content: center;
+        padding: 0 0 20px;
+    }
+
+    .murid-sidebar-logo>div:last-child,
+    .murid-sidebar-label,
+    .murid-sidebar-user>div:last-child {
+        display: none;
+    }
+
+    .murid-logo-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 12px;
+        font-size: 24px;
+    }
+
+    .murid-sidebar-menu {
+        gap: 7px;
+    }
+
+    .murid-sidebar-menu a,
+    .murid-sidebar-bottom>a {
+        justify-content: center;
+        padding: 12px 5px;
+        font-size: 0;
+    }
+
+    .murid-sidebar-menu a>span,
+    .murid-sidebar-bottom>a>span {
+        font-size: 18px;
+    }
+
+    .murid-sidebar-bottom {
+        padding-top: 18px;
+    }
+
+    .murid-sidebar-bottom>a {
+        margin-bottom: 14px;
+    }
+
+    .murid-sidebar-user {
+        justify-content: center;
+        padding: 15px 0 0;
+    }
+
+    .murid-avatar {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .murid-header {
+        align-items: flex-start;
+        gap: 12px;
+        min-height: 76px;
+        padding: 18px 14px;
+    }
+
+    .murid-header-title h1 {
+        font-size: 18px;
+    }
+
+    .murid-header-title p {
+        display: none;
+    }
+
+    .murid-header-right {
+        gap: 8px;
+    }
+
+    .murid-header-level {
+        display: none;
+    }
+
+    .murid-page-content {
+        padding: 16px 12px;
+    }
+
+    .murid-welcome {
+        gap: 12px;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .murid-welcome h2 {
+        font-size: 22px;
+    }
+
+    .murid-welcome p {
+        font-size: 12px;
+    }
+
+    .murid-welcome-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        font-size: 28px;
+    }
+
+    .murid-level {
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .murid-stat-grid {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .murid-stat-card {
+        padding: 15px;
+    }
+
+    .murid-stat-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 12px;
+        font-size: 18px;
+    }
+
+    .murid-stat-card>span {
+        font-size: 11px;
+    }
+
+    .murid-stat-card>strong {
+        font-size: 24px;
+    }
+
+    .murid-stat-card>small {
+        font-size: 10px;
+    }
+
+    .murid-dashboard-grid {
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .murid-panel {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .murid-panel-heading {
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .murid-panel-heading h3 {
+        font-size: 15px;
+    }
+
+    .murid-panel-heading p {
+        font-size: 11px;
+    }
+
+    .murid-activity {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .murid-activity-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .murid-activity-info {
+        flex-basis: calc(100% - 52px);
+    }
+
+    .murid-activity-info strong {
+        font-size: 11px;
+    }
+
+    .murid-status {
+        margin-left: 48px;
+    }
+
+    .murid-course-banner {
+        min-height: 100px;
+        padding: 18px;
+    }
+
+    .murid-course-content {
+        padding: 17px;
+    }
+
+    .murid-announcement {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .murid-announcement-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .murid-announcement h3 {
+        font-size: 14px;
+    }
+
+    .murid-announcement p {
+        font-size: 11px;
+    }
+}
+
+/* Mobile drawer must open at full navigation width, not the desktop icon rail. */
+@media (max-width: 991.98px) {
+    .murid-sidebar {
+        width: min(260px, calc(100vw - 48px));
+        max-width: calc(100vw - 48px);
+        flex: 0 0 min(260px, calc(100vw - 48px));
+        height: 100vh;
+        height: 100dvh;
+        padding: 20px 14px;
+    }
+
+    .murid-sidebar-label,
+    .murid-sidebar-user > div:last-child {
+        display: block;
+    }
+
+    .murid-sidebar-logo {
+        justify-content: space-between;
+        padding: 0 0 20px;
+    }
+
+    .murid-sidebar-menu a,
+    .murid-sidebar-bottom > a,
+    .murid-logout-btn {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 11px 12px;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .murid-sidebar-menu a .menu-icon,
+    .murid-sidebar-bottom > a .menu-icon,
+    .murid-logout-btn .menu-icon {
+        width: 22px;
+        min-width: 22px;
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .murid-sidebar-menu a .menu-text,
+    .murid-sidebar-bottom > a .menu-text,
+    .murid-logout-btn .menu-text {
+        display: inline;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .murid-sidebar-user {
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .murid-sidebar-user > div:last-child {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09B · Vocabulary Guru — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+        .modal-backdrop.open { display: flex; }
+        .modal-box { width: 100%; max-width: 440px; background: var(--bg-white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>Subjudul Sistem</span></div>
+            </div>
+            <div class="sidebar-label">MENU PEMBELAJARAN</div>
+            <nav class="nav-list">
+                <a class="nav-item" href="07-guru-dashboard.html">Dashboard</a>
+                <a class="nav-item" href="08-guru-kelas.html">Kelas</a>
+                <a class="nav-item" href="09-guru-bank-soal.html">Bank Soal</a>
+                <a class="nav-item active" href="09b-guru-vocabulary.html">Vocabulary</a>
+                <a class="nav-item" href="10-guru-progress.html">Progress</a>
+                <a class="nav-item" href="11-kalender.html">Kalender</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><h1>Vocabulary</h1></div>
+                <div class="topbar-right">
+                    <span class="pill">Total Kosakata</span>
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Guru</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="page-header">
+                    <div>
+                        <span class="eyebrow">KAMUS KOSAKATA</span>
+                        <h2>Kelola Vocabulary</h2>
+                        <p>Deskripsi singkat halaman kelola vocabulary.</p>
+                    </div>
+                    <div class="actions">
+                        <input class="input search-input" type="text" placeholder="Cari Kosakata" style="width: 200px;">
+                        <button type="button" class="btn btn-gold" onclick="openModal('modalVocab')">+ Tambah Vocabulary</button>
+                    </div>
+                </section>
+
+                <section class="card" style="padding: 16px 20px;">
+                    <div class="card-head" style="margin-bottom: 10px;">
+                        <h3>FITUR TRANSLATE &amp; TTS</h3>
+                        <span class="pill">Bahasa</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 10px; align-items: end;">
+                        <div>
+                            <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 4px;">Input Teks Asal</label>
+                            <input class="input" type="text" placeholder="Teks Bahasa Indonesia">
+                        </div>
+                        <button type="button" class="btn btn-gold">Translate</button>
+                        <button type="button" class="btn btn-outline">Audio</button>
+                        <div>
+                            <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 4px;">Hasil Terjemahan</label>
+                            <input class="input" type="text" placeholder="Teks Bahasa Jerman" readonly>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="grid-3">
+                    <article class="card">
+                        <div class="card-head"><span class="pill">Kategori</span><button type="button" class="btn btn-gold" style="padding: 6px 10px;">Audio</button></div>
+                        <strong style="font-size: 17px;">Kosakata</strong>
+                        <p style="color: var(--gray); font-size: 13px; margin: 4px 0 12px;">Arti Kata</p>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">Edit</button>
+                            <button type="button" class="btn btn-red" style="padding: 5px 10px; font-size: 12px;">Hapus</button>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head"><span class="pill">Kategori</span><button type="button" class="btn btn-gold" style="padding: 6px 10px;">Audio</button></div>
+                        <strong style="font-size: 17px;">Kosakata</strong>
+                        <p style="color: var(--gray); font-size: 13px; margin: 4px 0 12px;">Arti Kata</p>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">Edit</button>
+                            <button type="button" class="btn btn-red" style="padding: 5px 10px; font-size: 12px;">Hapus</button>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-head"><span class="pill">Kategori</span><button type="button" class="btn btn-gold" style="padding: 6px 10px;">Audio</button></div>
+                        <strong style="font-size: 17px;">Kosakata</strong>
+                        <p style="color: var(--gray); font-size: 13px; margin: 4px 0 12px;">Arti Kata</p>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">Edit</button>
+                            <button type="button" class="btn btn-red" style="padding: 5px 10px; font-size: 12px;">Hapus</button>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="modalVocab" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div><span class="eyebrow">VOCABULARY</span><h3 style="font-size: 18px;">Tambah Vocabulary</h3></div>
+                <button type="button" class="btn btn-outline" style="padding: 4px 10px;" onclick="closeModal('modalVocab')">X</button>
+            </div>
+            <div class="form-group"><label>Kata Bahasa Jerman</label><input class="input" type="text" placeholder="Input Kosakata"></div>
+            <div class="form-group"><label>Arti Bahasa Indonesia</label><input class="input" type="text" placeholder="Input Arti Kata"></div>
+            <div class="form-group"><label>Kategori</label><select class="select"><option>Pilih Kategori</option></select></div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalVocab')">Batal</button>
+                <button type="button" class="btn btn-gold" onclick="closeModal('modalVocab')">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    </script>
+</body>
+</html>

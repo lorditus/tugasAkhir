@@ -1,0 +1,1 @@
+@include('murid.kelas.latihanDetail')

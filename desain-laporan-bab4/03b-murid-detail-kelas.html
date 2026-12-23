@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03B · Detail Kelas Murid — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>Subjudul Sistem</span></div>
+            </div>
+            <div class="sidebar-label">MENU PEMBELAJARAN</div>
+            <nav class="nav-list">
+                <a class="nav-item" href="02-murid-dashboard.html">Dashboard</a>
+                <a class="nav-item active" href="03-murid-kelas.html">Kelas Saya</a>
+                <a class="nav-item" href="04-murid-latihan.html">To-do</a>
+                <a class="nav-item" href="05-murid-vocabulary.html">Vocabulary</a>
+                <a class="nav-item" href="11-kalender.html">Kalender</a>
+                <a class="nav-item" href="06-murid-progress.html">Progres Belajar</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><h1>Detail Kelas</h1></div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Murid</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="banner">
+                    <div>
+                        <span class="eyebrow">DETAIL KELAS · LEVEL CEFR</span>
+                        <h2>Nama Kelas</h2>
+                        <p>Nama Guru · Deskripsi singkat kelas.</p>
+                        <div style="display: flex; gap: 8px; margin-top: 12px;">
+                            <a href="03-murid-kelas.html" class="btn btn-outline">← Kembali</a>
+                            <a href="06-murid-progress.html" class="btn btn-gold">Progress Report</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">
+                        <h3>Stream Kelas</h3>
+                        <span>Semua Pembaruan</span>
+                    </div>
+                    <div class="list">
+                        <div class="list-item">
+                            <div>
+                                <strong>Judul Pengumuman</strong>
+                                <small>Nama Guru · Tanggal — Isi ringkas pengumuman.</small>
+                            </div>
+                            <span class="pill">Pengumuman</span>
+                        </div>
+                        <div class="list-item">
+                            <div>
+                                <strong>Judul Materi</strong>
+                                <small>Nama Guru · Tanggal — Nama File Lampiran</small>
+                            </div>
+                            <button type="button" class="btn btn-outline" onclick="openModal('modalMateri')">Lihat Materi</button>
+                        </div>
+                        <div class="list-item">
+                            <div>
+                                <strong>Judul Latihan</strong>
+                                <small>Nama Guru · Tanggal — Jumlah Soal · Durasi</small>
+                            </div>
+                            <a href="04b-murid-pengerjaan-latihan.html" class="btn btn-gold">Kerjakan</a>
+                        </div>
+                        <div class="list-item">
+                            <div>
+                                <strong>Judul Tugas</strong>
+                                <small>Nama Guru · Tenggat Waktu — Status Tugas</small>
+                            </div>
+                            <button type="button" class="btn btn-gold" onclick="openModal('modalTugas')">Kumpulkan</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="modalMateri" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <span class="eyebrow">DETAIL MATERI</span>
+                    <h3 style="font-size: 18px;">Judul Materi</h3>
+                </div>
+                <button type="button" class="btn btn-outline" style="padding: 4px 10px;" onclick="closeModal('modalMateri')">X</button>
+            </div>
+            <p style="font-size: 13.5px; color: var(--gray); margin-bottom: 14px;">Deskripsi singkat isi materi.</p>
+            <div class="list-item" style="margin-bottom: 16px;">
+                <div><strong>Nama File Lampiran</strong><small>Format · Ukuran</small></div>
+                <span class="pill">File</span>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalMateri')">Tutup</button>
+                <button type="button" class="btn btn-gold">Unduh File</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalTugas" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <span class="eyebrow">PENGUMPULAN TUGAS</span>
+                    <h3 style="font-size: 18px;">Judul Tugas</h3>
+                </div>
+                <button type="button" class="btn btn-outline" style="padding: 4px 10px;" onclick="closeModal('modalTugas')">X</button>
+            </div>
+            <div class="form-group">
+                <label>Unggah Berkas</label>
+                <input class="input" type="file">
+            </div>
+            <div class="form-group">
+                <label>Catatan</label>
+                <textarea class="textarea" rows="3" placeholder="Input Catatan"></textarea>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalTugas')">Batal</button>
+                <button type="button" class="btn btn-gold" onclick="closeModal('modalTugas')">Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    </script>
+</body>
+</html>

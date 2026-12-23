@@ -1,0 +1,158 @@
+.login-page {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: #f7f5ef;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px;
+    background: #ffffff;
+    border: 1px solid #e9e4d8;
+    border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(13, 9, 11, 0.08);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-logo {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #f2bd1d;
+    color: #0d090b;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.login-brand h1 {
+    margin: 0;
+    color: #0d090b;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.login-brand h1 span {
+    color: #a62103;
+}
+
+.login-brand p,
+.login-heading p,
+.login-demo p {
+    color: #77716a;
+    font-size: 13px;
+}
+
+.login-heading {
+    margin-bottom: 24px;
+}
+
+.login-heading h2 {
+    margin-bottom: 8px;
+    color: #0d090b;
+    font-size: 24px;
+}
+
+.login-field {
+    margin-bottom: 18px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #292521;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd7cb;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-field input:focus {
+    border-color: #c99708;
+    box-shadow: 0 0 0 3px rgba(242, 189, 29, 0.18);
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #f2bd1d;
+    color: #0d090b;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #e4ae0c;
+}
+
+.login-demo {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #eee9df;
+}
+
+.login-demo h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.login-demo-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.login-demo-buttons button {
+    flex: 1;
+    padding: 10px 6px;
+    border: 1px solid #e5dfd3;
+    border-radius: 8px;
+    background: #faf8f3;
+    color: #292521;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-demo-buttons button:hover {
+    border-color: #f2bd1d;
+    background: #fff7d9;
+}
+
+.login-error {
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff0ed;
+    color: #a62103;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 26px 20px;
+    }
+}

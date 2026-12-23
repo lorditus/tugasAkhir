@@ -1,0 +1,1070 @@
+/* ==========================================
+   PROGRESS BELAJAR MURID - GERM.ID
+========================================== */
+
+.progress-page {
+    --progress-yellow: #f5c51b;
+    --progress-yellow-dark: #a98200;
+    --progress-ink: #24221c;
+    --progress-muted: #85827a;
+    --progress-border: #eeece5;
+    --progress-surface: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    color: var(--progress-ink);
+}
+
+.progress-page *,
+.progress-page *::before,
+.progress-page *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.progress-welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 178px;
+    padding: 30px 34px;
+    overflow: hidden;
+    border: 1px solid #f0e4a8;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #fff9df 0%, #fffdf5 65%, #fff4c6 100%);
+}
+
+.progress-welcome::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: 70px;
+    top: -140px;
+    border-radius: 50%;
+    background: rgba(245, 197, 27, 0.12);
+    pointer-events: none;
+}
+
+.progress-welcome-text {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+}
+
+.progress-eyebrow,
+.progress-section-eyebrow {
+    display: inline-block;
+    color: #957400;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.progress-welcome-text h2 {
+    margin: 10px 0 8px;
+    color: #25231d;
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.progress-welcome-text h2 span {
+    color: #d5a700;
+}
+
+.progress-welcome-text p {
+    max-width: 440px;
+    margin: 0;
+    color: #777266;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.progress-welcome-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 104px;
+    align-items: center;
+    justify-content: center;
+    width: 104px;
+    height: 104px;
+    border: 1px solid #f0df96;
+    border-radius: 30px;
+    background: #ffefad;
+    transform: rotate(5deg);
+}
+
+.progress-welcome-icon>span {
+    font-size: 47px;
+    transform: rotate(-5deg);
+}
+
+.welcome-spark {
+    position: absolute;
+    color: #c49a00;
+    font-size: 19px;
+}
+
+.spark-one {
+    top: -12px;
+    right: -7px;
+}
+
+.spark-two {
+    bottom: -5px;
+    left: -11px;
+    font-size: 14px;
+}
+
+/* ==========================================
+   RINGKASAN LEVEL / XP
+========================================== */
+
+.journey-card {
+    position: relative;
+    padding: 28px 30px;
+    overflow: hidden;
+    border: 1px solid #38352c;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #25231e 0%, #302c22 100%);
+    color: #ffffff;
+}
+
+.journey-card::after {
+    content: "";
+    position: absolute;
+    top: -110px;
+    right: -45px;
+    width: 230px;
+    height: 230px;
+    border: 35px solid rgba(245, 197, 27, 0.06);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.journey-card-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.journey-level-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 66px;
+    border-radius: 19px;
+    background: #f8d95e;
+    font-size: 32px;
+}
+
+.journey-level-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.journey-label {
+    color: #f6d75b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.journey-level-info h3 {
+    margin: 5px 0 3px;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.journey-level-info p {
+    margin: 0;
+    color: #bcb8ad;
+    font-size: 12px;
+}
+
+.journey-xp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.journey-xp>span {
+    font-size: 19px;
+}
+
+.journey-xp strong {
+    color: #f8d95e;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.journey-xp small {
+    color: #bcb8ad;
+    font-size: 11px;
+}
+
+.journey-progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 11px;
+    color: #e9e5da;
+    font-size: 12px;
+}
+
+.journey-progress-info strong {
+    color: #f8d95e;
+    font-size: 12px;
+}
+
+.journey-progress-track {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #4a463a;
+}
+
+.journey-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e7b700, #ffdf56);
+    transition: width 0.4s ease;
+}
+
+.journey-motivation {
+    margin: 13px 0 0;
+    color: #d4c9a1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   STATISTIK
+========================================== */
+
+.progress-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.progress-stat-card {
+    min-width: 0;
+    padding: 21px 20px;
+    border: 1px solid var(--progress-border);
+    border-radius: 17px;
+    background: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.progress-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(37, 33, 20, 0.06);
+}
+
+.progress-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.progress-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    border-radius: 13px;
+    background: #fff5cc;
+    font-size: 21px;
+}
+
+.progress-stat-caption {
+    color: #85827a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.progress-stat-card h3 {
+    margin: 0 0 5px;
+    color: #29271f;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.progress-stat-card h3 span {
+    color: #aaa69a;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.progress-stat-card p {
+    min-height: 32px;
+    margin: 0 0 15px;
+    color: #85827a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.stat-progress-track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f0eee8;
+}
+
+.stat-progress-track>div {
+    height: 100%;
+    border-radius: inherit;
+    background: #e9bd17;
+}
+
+.stat-exercise .progress-stat-icon {
+    background: #e6f2e7;
+}
+
+.stat-exercise .stat-progress-track>div {
+    background: #66a877;
+}
+
+.stat-concept .progress-stat-icon {
+    background: #e8edff;
+}
+
+.stat-concept .stat-progress-track>div {
+    background: #7790d9;
+}
+
+.stat-review .progress-stat-icon {
+    background: #ffebe0;
+}
+
+.stat-review .stat-progress-track>div {
+    background: #e69b6c;
+}
+
+/* ==========================================
+   PANEL UMUM
+========================================== */
+
+.progress-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.9fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.progress-panel {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--progress-border);
+    border-radius: 19px;
+    background: var(--progress-surface);
+}
+
+.progress-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+.progress-panel-header h3,
+.mission-heading h3 {
+    margin: 7px 0 6px;
+    color: #29271f;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.progress-panel-header p {
+    margin: 0;
+    color: #85827a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.journey-map-decoration,
+.category-header-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff5cc;
+    font-size: 22px;
+}
+
+/* ==========================================
+   PETA PERJALANAN
+========================================== */
+
+.journey-map-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.journey-step {
+    position: relative;
+    display: flex;
+    gap: 17px;
+    padding-bottom: 27px;
+}
+
+.journey-step:last-child {
+    padding-bottom: 0;
+}
+
+.journey-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 45px;
+    bottom: 0;
+    left: 21px;
+    width: 2px;
+    background: #e9e6dc;
+}
+
+.journey-step.step-completed:not(:last-child)::after {
+    background: #a8d7ae;
+}
+
+.journey-step-marker {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #e8e5dc;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #888479;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.step-completed .journey-step-marker {
+    border-color: #b9dfbf;
+    background: #e5f5e8;
+    color: #37804a;
+    font-size: 21px;
+}
+
+.step-active .journey-step-marker {
+    border-color: #efd45b;
+    background: #fff2b5;
+    color: #8e6b00;
+    box-shadow: 0 0 0 5px #fff9e6;
+}
+
+.step-locked .journey-step-marker {
+    background: #f6f5f1;
+    color: #aaa69b;
+}
+
+.journey-step-content {
+    min-width: 0;
+    flex: 1;
+    padding: 3px 0 0;
+}
+
+.journey-step-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.journey-step-number {
+    color: #979287;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.journey-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-completed {
+    background: #e8f5e9;
+    color: #367849;
+}
+
+.status-active {
+    background: #fff3c7;
+    color: #8d6c00;
+}
+
+.status-pending {
+    background: #f1f0ec;
+    color: #858176;
+}
+
+.journey-step-content h4 {
+    margin: 9px 0 5px;
+    color: #29271f;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.journey-step-content>p {
+    margin: 0;
+    color: #85827a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.journey-step-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 14px;
+    color: #777369;
+    font-size: 10px;
+}
+
+.journey-step-progress {
+    height: 5px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f0eee7;
+}
+
+.journey-step-progress>div {
+    height: 100%;
+    border-radius: inherit;
+    background: #e9bd17;
+}
+
+/* ==========================================
+   MISI BELAJAR
+========================================== */
+
+.learning-mission-panel {
+    background: #fffdf6;
+    border-color: #f0e8c8;
+}
+
+.mission-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.mission-icon {
+    display: flex;
+    flex: 0 0 47px;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    border-radius: 15px;
+    background: #ffedaa;
+    font-size: 23px;
+}
+
+.mission-heading h3 {
+    margin-bottom: 0;
+}
+
+.mission-intro {
+    margin: 19px 0;
+    color: #777369;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.mission-card {
+    padding: 20px;
+    border: 1px solid #eee4bf;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.mission-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: #fff4cd;
+    font-size: 25px;
+}
+
+.mission-tag {
+    color: #a18008;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.mission-card h4 {
+    margin: 9px 0;
+    color: #29271f;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.mission-card>p {
+    margin: 0;
+    color: #85827a;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.mission-reward {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 18px 0;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: #fff8df;
+    color: #866700;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.mission-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e7bd15;
+    border-radius: 10px;
+    background: #f5cf3d;
+    color: #302810;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mission-button:hover {
+    background: #f9d957;
+    transform: translateY(-1px);
+}
+
+.mission-button span {
+    font-size: 18px;
+}
+
+.mission-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px dashed #e8dbac;
+    border-radius: 13px;
+    background: #fff9e5;
+}
+
+.mission-tip>span {
+    font-size: 21px;
+}
+
+.mission-tip strong {
+    color: #6e590b;
+    font-size: 12px;
+}
+
+.mission-tip p {
+    margin: 5px 0 0;
+    color: #817653;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   PROGRESS KATEGORI
+========================================== */
+
+.category-progress-panel {
+    padding: 28px;
+}
+
+.category-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.category-progress-card {
+    display: grid;
+    grid-template-columns: 43px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 10px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #eeece5;
+    border-radius: 15px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.category-progress-card:hover {
+    border-color: #e9d477;
+    transform: translateY(-2px);
+}
+
+.category-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    font-size: 22px;
+}
+
+.category-vocabulary {
+    background: #fff1c3;
+}
+
+.category-grammar {
+    background: #e9e8ff;
+}
+
+.category-reading {
+    background: #e1efff;
+}
+
+.category-listening {
+    background: #e3f4e7;
+}
+
+.category-card-info {
+    min-width: 0;
+}
+
+.category-card-info h4 {
+    margin: 0 0 4px;
+    color: #302e27;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.category-card-info p {
+    margin: 0;
+    color: #918d82;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.category-percentage {
+    color: #927300;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.category-progress-track {
+    grid-column: 1 / -1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f0eee8;
+}
+
+.category-progress-track>div {
+    height: 100%;
+    border-radius: inherit;
+    background: #e8bf22;
+}
+
+.category-progress-card:nth-child(2) .category-progress-track>div {
+    background: #9990df;
+}
+
+.category-progress-card:nth-child(3) .category-progress-track>div {
+    background: #79a8e0;
+}
+
+.category-progress-card:nth-child(4) .category-progress-track>div {
+    background: #78b68b;
+}
+
+.category-card-note {
+    grid-column: 1 / -1;
+    color: #858176;
+    font-size: 10px;
+}
+
+.progress-demo-note {
+    margin: 21px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #eeece5;
+    color: #99958b;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   RESPONSIVE: TABLET
+========================================== */
+
+@media (max-width: 1150px) {
+    .progress-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .progress-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .category-progress-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   RESPONSIVE: MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+    .progress-page {
+        gap: 17px;
+    }
+
+    .progress-welcome {
+        min-height: auto;
+        padding: 23px 20px;
+        border-radius: 17px;
+    }
+
+    .progress-welcome-text h2 {
+        font-size: 23px;
+    }
+
+    .progress-welcome-text p {
+        font-size: 12px;
+    }
+
+    .progress-welcome-icon {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+    }
+
+    .progress-welcome-icon>span {
+        font-size: 32px;
+    }
+
+    .journey-card {
+        padding: 23px 20px;
+        border-radius: 18px;
+    }
+
+    .journey-level-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        font-size: 27px;
+    }
+
+    .journey-level-info h3 {
+        font-size: 18px;
+    }
+
+    .journey-xp strong {
+        font-size: 18px;
+    }
+
+    .journey-xp small {
+        max-width: 90px;
+        text-align: right;
+        line-height: 1.5;
+    }
+
+    .progress-stat-grid {
+        gap: 11px;
+    }
+
+    .progress-stat-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .progress-stat-card h3 {
+        font-size: 25px;
+    }
+
+    .progress-stat-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .progress-stat-caption {
+        font-size: 10px;
+    }
+
+    .progress-panel {
+        padding: 21px 17px;
+        border-radius: 16px;
+    }
+
+    .progress-panel-header h3,
+    .mission-heading h3 {
+        font-size: 17px;
+    }
+
+    .journey-step {
+        gap: 12px;
+    }
+
+    .journey-step-marker {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+    }
+
+    .journey-step:not(:last-child)::after {
+        top: 39px;
+        left: 18px;
+    }
+
+    .journey-step-content h4 {
+        font-size: 14px;
+    }
+
+    .journey-step-content>p {
+        font-size: 11px;
+    }
+
+    .journey-step-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+    }
+
+    .category-progress-panel {
+        padding: 21px 17px;
+    }
+
+    .category-progress-grid {
+        gap: 10px;
+    }
+
+    .category-progress-card {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .category-card-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 18px;
+    }
+
+    .category-percentage {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 13px;
+    }
+
+    .category-progress-track {
+        grid-column: 1 / -1;
+    }
+
+    .category-card-note {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .progress-welcome-icon {
+        display: none;
+    }
+
+    .journey-card-top {
+        flex-wrap: wrap;
+    }
+
+    .journey-xp {
+        align-items: flex-start;
+        width: 100%;
+        padding-left: 70px;
+    }
+
+    .journey-xp small {
+        text-align: left;
+    }
+
+    .journey-progress-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .category-progress-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .category-progress-card {
+        grid-template-columns: 43px minmax(0, 1fr) auto;
+    }
+
+    .category-card-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .category-percentage {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}

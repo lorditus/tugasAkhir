@@ -1,0 +1,732 @@
+/* =========================================================
+   LATIHAN & KUIS - MURID
+   ========================================================= */
+
+.latihan-page {
+    --latihan-gold: #f2bd1d;
+    --latihan-red: #a62103;
+    --latihan-dark: #0d090b;
+    --latihan-cream: #f7f5ef;
+    --latihan-muted: #77716b;
+    --latihan-border: #e9e4dc;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #211e1b;
+    min-width: 0;
+}
+
+.latihan-page [hidden] {
+    display: none !important;
+}
+
+.latihan-page button,
+.latihan-page input,
+.latihan-page select {
+    font: inherit;
+}
+
+.latihan-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px 32px;
+    background: linear-gradient(120deg, #fffdf8, #f7f0dc);
+    border: 1px solid #eee4c9;
+    border-radius: 20px;
+}
+
+.latihan-welcome-content {
+    max-width: 650px;
+}
+
+.latihan-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--latihan-red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.latihan-welcome h2 {
+    margin: 0 0 9px;
+    color: var(--latihan-dark);
+    font-size: clamp(25px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.latihan-welcome p {
+    max-width: 560px;
+    margin: 0;
+    color: #71685c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.latihan-welcome-icon {
+    display: none !important;
+}
+
+.latihan-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.latihan-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--latihan-border);
+    border-radius: 16px;
+}
+
+.latihan-summary-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+}
+
+.latihan-summary-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.icon-belum {
+    color: #8b5a00;
+    background: #fff3cf;
+}
+
+.icon-proses {
+    color: #245c98;
+    background: #e8f2ff;
+}
+
+.icon-selesai {
+    color: #28734c;
+    background: #e4f6e9;
+}
+
+.latihan-summary-card span,
+.latihan-summary-card strong {
+    display: block;
+}
+
+.latihan-summary-card span {
+    margin-bottom: 5px;
+    color: var(--latihan-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.latihan-summary-card strong {
+    color: var(--latihan-dark);
+    font-size: 27px;
+    line-height: 1.1;
+}
+
+.latihan-main-panel {
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--latihan-border);
+    border-radius: 20px;
+}
+
+.latihan-panel-heading h3 {
+    margin: 0 0 6px;
+    color: var(--latihan-dark);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.latihan-panel-heading p {
+    margin: 0;
+    color: var(--latihan-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.latihan-tabs {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    border-bottom: 1px solid var(--latihan-border);
+}
+
+.latihan-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 2px 13px;
+    color: #77716b;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+.latihan-tab.is-active {
+    color: var(--latihan-red);
+    border-bottom-color: var(--latihan-red);
+}
+
+.latihan-tab span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    color: #5d554c;
+    background: #f1eee8;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.latihan-toolbar {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(145px, 190px) minmax(135px, 165px);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.latihan-search,
+.latihan-filter {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    background: #fff;
+    border: 1px solid var(--latihan-border);
+    border-radius: 11px;
+}
+
+.latihan-search {
+    gap: 9px;
+    padding: 0 13px;
+    color: #8c857c;
+}
+
+.latihan-search svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.latihan-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    color: #211e1b;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 12px !important;
+}
+
+.latihan-search:focus-within,
+.latihan-filter:focus-within {
+    border-color: #d2a51a;
+    box-shadow: 0 0 0 3px rgb(242 189 29 / 15%);
+}
+
+.latihan-filter select {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+    color: #504940;
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+    font-size: 12px !important;
+}
+
+.latihan-class-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.latihan-class-group {
+    overflow: hidden;
+    border: 1px solid var(--latihan-border);
+    border-radius: 15px;
+}
+
+.latihan-class-toggle {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 17px;
+    text-align: left;
+    background: #fffdf9;
+    border: 0;
+    cursor: pointer;
+}
+
+.latihan-class-toggle:hover {
+    background: #fff9e9;
+}
+
+.latihan-class-symbol {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: #6d4800;
+    background: #fff0be;
+    border-radius: 12px;
+}
+
+.latihan-class-symbol svg {
+    width: 21px;
+    height: 21px;
+}
+
+.latihan-class-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.latihan-class-info strong {
+    color: #211e1b;
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.latihan-class-info small {
+    color: var(--latihan-muted);
+    font-size: 11px;
+}
+
+.latihan-class-count {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    color: #6c5c39;
+    background: #f5efdf;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.latihan-chevron {
+    width: 18px;
+    height: 18px;
+    color: #79716a;
+    transition: transform 0.2s ease;
+}
+
+.latihan-class-toggle[aria-expanded="true"] .latihan-chevron {
+    transform: rotate(180deg);
+}
+
+.latihan-class-content {
+    padding: 0 16px 12px;
+    background: #fff;
+}
+
+.latihan-activity {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 15px;
+    padding: 19px 2px;
+    border-top: 1px solid #f0ede8;
+}
+
+.latihan-activity-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+}
+
+.latihan-activity-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.jenis-latihan {
+    color: #8b5a00;
+    background: #fff3cf;
+}
+
+.jenis-kuis {
+    color: #245c98;
+    background: #e8f2ff;
+}
+
+.jenis-evaluasi {
+    color: #7344a0;
+    background: #f0e7ff;
+}
+
+.latihan-activity-body {
+    min-width: 0;
+}
+
+.latihan-activity-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.latihan-activity-title-row h4 {
+    margin: 0;
+    color: #211e1b;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.latihan-type-badge {
+    padding: 4px 7px;
+    color: #61594f;
+    background: #f3f0eb;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.latihan-activity-description {
+    margin: 7px 0 12px;
+    color: #77716b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.latihan-activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    color: #716a61;
+    font-size: 11px;
+}
+
+.latihan-activity-meta span,
+.latihan-deadline,
+.latihan-completed-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.latihan-activity-meta svg,
+.latihan-deadline svg,
+.latihan-completed-info svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.latihan-deadline {
+    flex-wrap: wrap;
+    margin-top: 13px;
+    color: #6f675e;
+    font-size: 11px;
+}
+
+.latihan-deadline.is-late {
+    color: #a62103;
+}
+
+.latihan-deadline strong {
+    padding: 4px 7px;
+    color: #a62103;
+    background: #fff0eb;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.latihan-completed-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px 16px;
+    margin-top: 13px;
+    color: #28734c;
+    font-size: 11px;
+}
+
+.latihan-completed-info strong {
+    font-size: 11px;
+}
+
+.latihan-activity-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 125px;
+}
+
+.latihan-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.status-belum {
+    color: #805500;
+    background: #fff3cf;
+}
+
+.status-proses {
+    color: #245c98;
+    background: #e8f2ff;
+}
+
+.status-terlambat {
+    color: #a62103;
+    background: #fff0eb;
+}
+
+.status-selesai {
+    color: #28734c;
+    background: #e4f6e9;
+}
+
+.latihan-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 0 12px;
+    color: #fff;
+    background: var(--latihan-dark);
+    border: 1px solid var(--latihan-dark);
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 11px !important;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.latihan-action-button:hover {
+    background: var(--latihan-red);
+    border-color: var(--latihan-red);
+    transform: translateY(-1px);
+}
+
+.latihan-action-button.is-secondary {
+    color: #51483f;
+    background: #fff;
+    border-color: #ddd6cb;
+}
+
+.latihan-action-button.is-secondary:hover {
+    color: var(--latihan-red);
+    background: #fff9f4;
+    border-color: var(--latihan-red);
+}
+
+.latihan-action-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.latihan-empty-state {
+    padding: 45px 20px;
+    color: #77716b;
+    text-align: center;
+}
+
+.latihan-empty-state>svg {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 10px;
+    color: #9b9184;
+}
+
+.latihan-empty-state h4 {
+    margin: 0 0 7px;
+    color: #211e1b;
+    font-size: 15px;
+}
+
+.latihan-empty-state p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sr-only {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 900px) {
+    .latihan-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .latihan-search {
+        grid-column: 1 / -1;
+    }
+
+    .latihan-activity {
+        grid-template-columns: 42px minmax(0, 1fr);
+    }
+
+    .latihan-activity-action {
+        grid-column: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .latihan-page {
+        gap: 16px;
+    }
+
+    .latihan-welcome {
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    .latihan-welcome-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+    }
+
+    .latihan-welcome-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .latihan-welcome p {
+        font-size: 12px;
+    }
+
+    .latihan-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .latihan-summary-card {
+        padding: 14px;
+    }
+
+    .latihan-summary-card strong {
+        font-size: 23px;
+    }
+
+    .latihan-main-panel {
+        padding: 17px 13px;
+        border-radius: 15px;
+    }
+
+    .latihan-tabs {
+        gap: 20px;
+    }
+
+    .latihan-toolbar {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .latihan-search {
+        grid-column: auto;
+    }
+
+    .latihan-class-toggle {
+        gap: 9px;
+        padding: 13px 10px;
+    }
+
+    .latihan-class-symbol {
+        width: 36px;
+        height: 36px;
+    }
+
+    .latihan-class-info strong {
+        font-size: 12px;
+    }
+
+    .latihan-class-info small {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .latihan-class-count {
+        display: none;
+    }
+
+    .latihan-class-content {
+        padding: 0 11px 8px;
+    }
+
+    .latihan-activity {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 10px;
+        padding: 16px 0;
+    }
+
+    .latihan-activity-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+
+    .latihan-activity-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .latihan-activity-title-row h4 {
+        font-size: 12px;
+    }
+
+    .latihan-activity-description {
+        font-size: 11px;
+    }
+
+    .latihan-activity-meta {
+        gap: 8px 10px;
+        font-size: 10px;
+    }
+
+    .latihan-activity-action {
+        grid-column: 2;
+        gap: 8px;
+    }
+}

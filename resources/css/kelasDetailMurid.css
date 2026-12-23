@@ -1,0 +1,953 @@
+/* =========================================
+   GERM.ID — DETAIL KELAS MURID
+   ========================================= */
+
+.kelas-detail-page {
+    --kd-ink: #0d090b;
+    --kd-gold: #f2bd1d;
+    --kd-red: #a62103;
+    --kd-red-dark: #591202;
+    --kd-cream: #f7f5ef;
+    --kd-muted: #89837b;
+    --kd-border: #ece7dc;
+    --kd-green: #247442;
+
+    width: 100%;
+    min-width: 0;
+    color: var(--kd-ink);
+}
+
+.kelas-detail-page *,
+.kelas-detail-page *::before,
+.kelas-detail-page *::after {
+    box-sizing: border-box;
+}
+
+/* KEMBALI KE KELAS */
+
+.kelas-detail-page .kd-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 18px;
+    color: #625b54;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+
+.kelas-detail-page .kd-back-link:hover {
+    color: var(--kd-red);
+}
+
+.kelas-detail-page .kd-back-link span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* HEADER KELAS */
+
+.kelas-detail-page .kd-class-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    padding: 30px 34px;
+    min-height: 220px;
+    border-radius: 18px;
+    background: linear-gradient(120deg,
+            #171013 0%,
+            #40190f 65%,
+            #591202 100%);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(45, 18, 8, .10);
+}
+
+.kelas-detail-page .kd-class-header::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: 6%;
+    top: -130px;
+    border: 1px solid rgba(242, 189, 29, .24);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 28px rgba(242, 189, 29, .04),
+        0 0 0 58px rgba(242, 189, 29, .035);
+    pointer-events: none;
+}
+
+.kelas-detail-page .kd-class-header-main {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.kelas-detail-page .kd-eyebrow,
+.kelas-detail-page .kd-section-kicker {
+    display: inline-block;
+    color: var(--kd-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.kelas-detail-page .kd-class-header h2 {
+    margin: 10px 0 8px;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.18;
+    font-weight: 800;
+}
+
+.kelas-detail-page .kd-class-header p {
+    max-width: 650px;
+    margin: 0;
+    color: rgba(255, 255, 255, .78);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.kelas-detail-page .kd-class-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.kelas-detail-page .kd-level-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: var(--kd-gold);
+    color: var(--kd-ink);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .4px;
+}
+
+.kelas-detail-page .kd-teacher-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.kelas-detail-page .kd-avatar,
+.kelas-detail-page .kd-post-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--kd-gold);
+    color: var(--kd-ink);
+    font-weight: 800;
+}
+
+.kelas-detail-page .kd-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.kelas-detail-page .kd-teacher-meta small,
+.kelas-detail-page .kd-teacher-meta strong {
+    display: block;
+}
+
+.kelas-detail-page .kd-teacher-meta small {
+    margin-bottom: 2px;
+    color: rgba(255, 255, 255, .65);
+    font-size: 10px;
+}
+
+.kelas-detail-page .kd-teacher-meta strong {
+    color: #fff;
+    font-size: 12px;
+}
+
+.kelas-detail-page .kd-class-illustration {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    border: 1px solid rgba(242, 189, 29, .4);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .07);
+    font-size: 54px;
+    transform: rotate(3deg);
+}
+
+/* KARTU RINGKASAN */
+
+.kelas-detail-page .kd-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 22px;
+}
+
+.kelas-detail-page .kd-summary-card {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 17px 18px;
+    border: 1px solid var(--kd-border);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.kelas-detail-page .kd-summary-icon {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.kelas-detail-page .kd-icon-gold {
+    background: #fff3c4;
+    color: #8a6500;
+}
+
+.kelas-detail-page .kd-icon-red {
+    background: #fbe8e3;
+    color: var(--kd-red);
+}
+
+.kelas-detail-page .kd-icon-green {
+    background: #e4f2e8;
+    color: var(--kd-green);
+}
+
+.kelas-detail-page .kd-summary-label {
+    color: var(--kd-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.kelas-detail-page .kd-summary-card strong {
+    margin-top: 2px;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+/* TAB NAVIGASI */
+
+.kelas-detail-page .kd-tabs {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 0 7px;
+    border-bottom: 1px solid var(--kd-border);
+    margin-bottom: 22px;
+}
+
+.kelas-detail-page .kd-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 7px 15px;
+    border: 0;
+    background: transparent;
+    color: #777068;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kelas-detail-page .kd-tab span {
+    font-size: 17px;
+}
+
+.kelas-detail-page .kd-tab:hover,
+.kelas-detail-page .kd-tab.is-active {
+    color: var(--kd-red);
+}
+
+.kelas-detail-page .kd-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--kd-red);
+}
+
+.kelas-detail-page .kd-tab-panel {
+    display: none;
+}
+
+.kelas-detail-page .kd-tab-panel.is-active {
+    display: block;
+}
+
+/* LAYOUT STREAM */
+
+.kelas-detail-page .kd-stream-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 265px;
+    gap: 22px;
+    align-items: start;
+}
+
+.kelas-detail-page .kd-stream-feed {
+    display: grid;
+    gap: 15px;
+    min-width: 0;
+}
+
+.kelas-detail-page .kd-section-heading {
+    margin: 0 0 2px;
+}
+
+.kelas-detail-page .kd-section-heading h3 {
+    margin: 5px 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.kelas-detail-page .kd-section-heading p {
+    margin: 0;
+    color: var(--kd-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* KARTU POSTINGAN */
+
+.kelas-detail-page .kd-post-card,
+.kelas-detail-page .kd-side-card,
+.kelas-detail-page .kd-work-group {
+    min-width: 0;
+    border: 1px solid var(--kd-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(30, 20, 12, .025);
+}
+
+.kelas-detail-page .kd-post-card {
+    overflow: hidden;
+}
+
+.kelas-detail-page .kd-post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px 0;
+}
+
+.kelas-detail-page .kd-post-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.kelas-detail-page .kd-post-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+.kelas-detail-page .kd-post-author strong,
+.kelas-detail-page .kd-post-author small {
+    display: block;
+}
+
+.kelas-detail-page .kd-post-author strong {
+    overflow: hidden;
+    color: #26201c;
+    font-size: 12px;
+    text-overflow: ellipsis;
+}
+
+.kelas-detail-page .kd-post-author small {
+    margin-top: 4px;
+    color: var(--kd-muted);
+    font-size: 10px;
+}
+
+.kelas-detail-page .kd-post-type {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.kelas-detail-page .kd-type-announcement {
+    background: #fff3c4;
+    color: #7b5a00;
+}
+
+.kelas-detail-page .kd-type-material {
+    background: #fbe8e3;
+    color: var(--kd-red);
+}
+
+.kelas-detail-page .kd-type-exercise {
+    background: #e4f2e8;
+    color: var(--kd-green);
+}
+
+.kelas-detail-page .kd-post-body {
+    padding: 16px 18px 18px;
+}
+
+.kelas-detail-page .kd-post-body h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 800;
+}
+
+.kelas-detail-page .kd-post-body>p {
+    margin: 0;
+    color: #625b54;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.kelas-detail-page .kd-post-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #0d090b;
+    box-shadow: 0 4px 14px rgba(30, 20, 12, .08);
+}
+
+.kelas-detail-page .kd-post-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* FILE MATERI */
+
+.kelas-detail-page .kd-file-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid var(--kd-border);
+    border-radius: 10px;
+    background: #fcfbf8;
+}
+
+.kelas-detail-page .kd-file-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 46px;
+    border-radius: 7px;
+    background: #fbe8e3;
+    color: var(--kd-red);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.kelas-detail-page .kd-file-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.kelas-detail-page .kd-file-details strong,
+.kelas-detail-page .kd-file-details small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.kelas-detail-page .kd-file-details strong {
+    font-size: 11px;
+}
+
+.kelas-detail-page .kd-file-details small {
+    margin-top: 4px;
+    color: var(--kd-muted);
+    font-size: 10px;
+}
+
+.kelas-detail-page .kd-file-arrow {
+    color: var(--kd-red);
+    font-size: 20px;
+}
+
+/* INFORMASI LATIHAN */
+
+.kelas-detail-page .kd-exercise-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #faf8f3;
+}
+
+.kelas-detail-page .kd-exercise-metrics div {
+    min-width: 0;
+}
+
+.kelas-detail-page .kd-exercise-metrics small,
+.kelas-detail-page .kd-exercise-metrics strong {
+    display: block;
+}
+
+.kelas-detail-page .kd-exercise-metrics small {
+    margin-bottom: 5px;
+    color: var(--kd-muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.kelas-detail-page .kd-exercise-metrics strong {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.kelas-detail-page .kd-exercise-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.kelas-detail-page .kd-exercise-footer>span {
+    color: var(--kd-green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* TOMBOL */
+
+.kelas-detail-page .kd-primary-button,
+.kelas-detail-page .kd-outline-button,
+.kelas-detail-page .kd-work-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.kelas-detail-page .kd-primary-button {
+    border: 1px solid var(--kd-red);
+    padding: 10px 13px;
+    background: var(--kd-red);
+    color: #fff;
+}
+
+.kelas-detail-page .kd-primary-button:hover {
+    background: var(--kd-red-dark);
+    transform: translateY(-1px);
+}
+
+/* PANEL SAMPING STREAM */
+
+.kelas-detail-page .kd-stream-sidebar {
+    display: grid;
+    gap: 15px;
+}
+
+.kelas-detail-page .kd-side-card {
+    padding: 18px;
+}
+
+.kelas-detail-page .kd-side-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.kelas-detail-page .kd-side-icon {
+    font-size: 20px;
+}
+
+.kelas-detail-page .kd-side-card h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.kelas-detail-page .kd-side-card>p {
+    margin: 10px 0 15px;
+    color: var(--kd-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.kelas-detail-page .kd-side-stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-top: 1px solid #f0ece5;
+    font-size: 11px;
+}
+
+.kelas-detail-page .kd-side-stat span {
+    color: #625b54;
+}
+
+.kelas-detail-page .kd-side-stat strong {
+    font-size: 12px;
+}
+
+.kelas-detail-page .kd-outline-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    border: 1px solid #dfd7ca;
+    background: #fff;
+    color: var(--kd-red);
+}
+
+.kelas-detail-page .kd-outline-button:hover,
+.kelas-detail-page .kd-work-action:hover {
+    background: #fcf5f1;
+}
+
+.kelas-detail-page .kd-side-note {
+    border-color: #f3e7bf;
+    background: #fffbef;
+}
+
+.kelas-detail-page .kd-side-note h3 {
+    margin-top: 9px;
+}
+
+.kelas-detail-page .kd-side-note>p {
+    margin-bottom: 0;
+}
+
+/* TAB MATERI & AKTIVITAS */
+
+.kelas-detail-page .kd-classwork-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.kelas-detail-page .kd-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(100%, 260px);
+    padding: 0 12px;
+    border: 1px solid #e2dbd0;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--kd-muted);
+}
+
+.kelas-detail-page .kd-search-box>span {
+    font-size: 22px;
+}
+
+.kelas-detail-page .kd-search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--kd-ink);
+    font: inherit;
+    font-size: 11px;
+}
+
+.kelas-detail-page .kd-search-box:focus-within {
+    border-color: var(--kd-gold);
+    box-shadow: 0 0 0 3px rgba(242, 189, 29, .12);
+}
+
+.kelas-detail-page .kd-classwork-list {
+    display: grid;
+    gap: 18px;
+}
+
+.kelas-detail-page .kd-work-group {
+    overflow: hidden;
+}
+
+.kelas-detail-page .kd-work-group-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 19px;
+    border-bottom: 1px solid var(--kd-border);
+    background: #fcfbf8;
+}
+
+.kelas-detail-page .kd-work-group-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.kelas-detail-page .kd-work-group-heading h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.kelas-detail-page .kd-work-group-heading p {
+    margin: 4px 0 0;
+    color: var(--kd-muted);
+    font-size: 10px;
+}
+
+.kelas-detail-page .kd-work-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 19px;
+    border-bottom: 1px solid #f0ece5;
+}
+
+.kelas-detail-page .kd-work-item:last-child {
+    border-bottom: 0;
+}
+
+.kelas-detail-page .kd-work-item[hidden],
+.kelas-detail-page .kd-search-empty[hidden] {
+    display: none !important;
+}
+
+.kelas-detail-page .kd-work-item-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.kelas-detail-page .kd-work-item-content {
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+.kelas-detail-page .kd-work-item-content strong,
+.kelas-detail-page .kd-work-item-content small,
+.kelas-detail-page .kd-work-item-content>span {
+    display: block;
+}
+
+.kelas-detail-page .kd-work-item-content strong {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.kelas-detail-page .kd-work-item-content small {
+    margin-top: 4px;
+    color: var(--kd-muted);
+    font-size: 10px;
+}
+
+.kelas-detail-page .kd-work-item-content>span {
+    margin-top: 6px;
+    color: #625b54;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Badge tipe di classwork list */
+.kd-cw-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-right: 5px;
+    vertical-align: middle;
+    letter-spacing: 0.01em;
+}
+
+.kelas-detail-page .kd-work-action {
+    flex: 0 0 auto;
+    padding: 9px 11px;
+    border: 1px solid #e5ddd0;
+    background: #fff;
+    color: var(--kd-red);
+}
+
+.kelas-detail-page .kd-search-empty {
+    margin: 0;
+    padding: 25px;
+    color: var(--kd-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .kelas-detail-page .kd-stream-layout {
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 15px;
+    }
+
+    .kelas-detail-page .kd-exercise-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .kelas-detail-page .kd-class-header {
+        padding: 25px;
+    }
+
+    .kelas-detail-page .kd-class-illustration {
+        flex-basis: 82px;
+        width: 82px;
+        height: 82px;
+        font-size: 42px;
+    }
+
+    .kelas-detail-page .kd-stream-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .kelas-detail-page .kd-stream-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 580px) {
+    .kelas-detail-page .kd-class-header {
+        padding: 22px 18px;
+    }
+
+    .kelas-detail-page .kd-class-illustration {
+        display: none;
+    }
+
+    .kelas-detail-page .kd-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .kelas-detail-page .kd-summary-card {
+        padding: 13px 15px;
+    }
+
+    .kelas-detail-page .kd-tabs {
+        gap: 15px;
+    }
+
+    .kelas-detail-page .kd-tab {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .kelas-detail-page .kd-post-header {
+        align-items: flex-start;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .kelas-detail-page .kd-post-author {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .kelas-detail-page .kd-post-type {
+        margin-left: 0;
+        white-space: nowrap;
+    }
+
+    .kelas-detail-page .kd-post-body {
+        padding: 14px 16px 16px;
+    }
+
+    .kelas-detail-page .kd-exercise-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .kelas-detail-page .kd-exercise-footer .kd-work-action {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .kelas-detail-page .kd-exercise-metrics {
+        gap: 12px;
+    }
+
+    .kelas-detail-page .kd-stream-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .kelas-detail-page .kd-classwork-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .kelas-detail-page .kd-search-box {
+        width: 100%;
+    }
+
+    .kelas-detail-page .kd-work-item {
+        align-items: flex-start;
+        gap: 9px;
+        padding: 14px 12px;
+    }
+
+    .kelas-detail-page .kd-work-item-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .kelas-detail-page .kd-work-action {
+        padding: 8px;
+        font-size: 10px;
+    }
+}

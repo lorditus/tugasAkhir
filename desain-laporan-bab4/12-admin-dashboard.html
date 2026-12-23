@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 · Dashboard Administrator — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>LMS Administrator</span></div>
+            </div>
+            <div class="sidebar-label">MENU ADMINISTRATOR</div>
+            <nav class="nav-list">
+                <a class="nav-item active" href="12-admin-dashboard.html">Dashboard</a>
+                <a class="nav-item" href="13-admin-users.html">Manajemen Pengguna</a>
+                <a class="nav-item" href="14-admin-kelas.html">Manajemen Kelas</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+                <div class="sidebar-user">
+                    <div class="avatar">Profile</div>
+                    <div><strong>Nama Admin</strong><span>Role</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <span>Panel Administrator</span>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Admin</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="banner">
+                    <div>
+                        <span class="eyebrow">PANEL ADMINISTRATOR</span>
+                        <h2>Banner Sapaan Admin</h2>
+                        <p>Deskripsi singkat dashboard administrator.</p>
+                    </div>
+                </section>
+
+                <section class="stat-grid">
+                    <div class="stat-card"><div class="stat-info"><span>Total Pengguna</span><strong>00</strong></div></div>
+                    <div class="stat-card"><div class="stat-info"><span>Total Guru</span><strong>00</strong></div></div>
+                    <div class="stat-card"><div class="stat-info"><span>Total Murid</span><strong>00</strong></div></div>
+                    <div class="stat-card"><div class="stat-info"><span>Total Kelas</span><strong>00</strong></div></div>
+                </section>
+
+                <section class="grid-2">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Aktivitas Terbaru</h3>
+                            <a href="13-admin-users.html" style="font-size: 12px; color: var(--black); text-decoration: none; font-weight: 700;">Lihat Semua</a>
+                        </div>
+                        <div class="list">
+                            <div class="list-item">
+                                <div><strong>Judul Aktivitas Sistem</strong><small>Keterangan singkat aktivitas</small></div>
+                                <span class="pill">Waktu</span>
+                            </div>
+                            <div class="list-item">
+                                <div><strong>Judul Aktivitas Sistem</strong><small>Keterangan singkat aktivitas</small></div>
+                                <span class="pill pill-dark">Status</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Ringkasan Platform</h3>
+                            <span>Status</span>
+                        </div>
+                        <div class="list">
+                            <div class="list-item"><span>Kelas Aktif</span><strong>00 Kelas</strong></div>
+                            <div class="list-item"><span>Materi Pembelajaran</span><strong>00 Materi</strong></div>
+                            <div class="list-item"><span>Aktivitas &amp; Tugas</span><strong>00 Aktivitas</strong></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

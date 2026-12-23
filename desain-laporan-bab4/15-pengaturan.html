@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 · Pengaturan Akun — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>Subjudul Sistem</span></div>
+            </div>
+            <div class="sidebar-label">MENU PEMBELAJARAN</div>
+            <nav class="nav-list">
+                <a class="nav-item" href="02-murid-dashboard.html">Dashboard</a>
+                <a class="nav-item" href="03-murid-kelas.html">Kelas Saya</a>
+                <a class="nav-item" href="04-murid-latihan.html">To-do</a>
+                <a class="nav-item" href="05-murid-vocabulary.html">Vocabulary</a>
+                <a class="nav-item" href="11-kalender.html">Kalender</a>
+                <a class="nav-item" href="06-murid-progress.html">Progres Belajar</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item active" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+                <div class="sidebar-user">
+                    <div class="avatar">Profile</div>
+                    <div><strong>Nama Pengguna</strong><span>Role</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><h1>Pengaturan</h1></div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Pengguna</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="page-header">
+                    <div>
+                        <span class="eyebrow">PENGATURAN</span>
+                        <h2>Pengaturan Akun</h2>
+                        <p>Deskripsi singkat halaman pengaturan akun.</p>
+                    </div>
+                </section>
+
+                <section class="grid-equal">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Profil &amp; Akun</h3>
+                            <span class="pill">Identitas</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+                            <div class="avatar" style="width:64px; height:48px;">Profile</div>
+                            <div>
+                                <strong style="display:block; font-size:13.5px;">Foto Profil</strong>
+                                <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px; margin-top:4px;">Ubah Foto</button>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>Username</label><input class="input" type="text" placeholder="Input Username"></div>
+                        <div class="form-group"><label>Email</label><input class="input" type="email" placeholder="Input Email"></div>
+                        <button type="button" class="btn btn-gold">Simpan Perubahan</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Keamanan &amp; Kata Sandi</h3>
+                            <span class="pill pill-dark">Password</span>
+                        </div>
+                        <div class="form-group"><label>Password Saat Ini</label><input class="input" type="password" placeholder="Input Password Lama"></div>
+                        <div class="form-group"><label>Password Baru</label><input class="input" type="password" placeholder="Input Password Baru"></div>
+                        <div class="form-group"><label>Konfirmasi Password Baru</label><input class="input" type="password" placeholder="Ulangi Password Baru"></div>
+                        <button type="button" class="btn btn-outline">Perbarui Password</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

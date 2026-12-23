@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09C · Detail Bank Soal — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .q-card { background: var(--bg-white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+        .q-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .q-num { font-size: 12px; font-weight: 800; color: var(--black); background: var(--dark-red-soft); padding: 4px 10px; border-radius: 4px; }
+        .q-opt { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; background: #FAFAFA; font-size: 13px; }
+        .q-letter { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; background: var(--gold-soft); font-weight: 700; font-size: 11px; margin-right: 8px; }
+        .q-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--gray); }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>Subjudul Sistem</span></div>
+            </div>
+            <div class="sidebar-label">MENU PEMBELAJARAN</div>
+            <nav class="nav-list">
+                <a class="nav-item" href="07-guru-dashboard.html">Dashboard</a>
+                <a class="nav-item" href="08-guru-kelas.html">Kelas</a>
+                <a class="nav-item active" href="09-guru-bank-soal.html">Bank Soal</a>
+                <a class="nav-item" href="09b-guru-vocabulary.html">Vocabulary</a>
+                <a class="nav-item" href="10-guru-progress.html">Progress</a>
+                <a class="nav-item" href="11-kalender.html">Kalender</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><h1>Detail Bank Soal</h1></div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Guru</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="page-header">
+                    <div>
+                        <a href="09-guru-bank-soal.html" style="font-size: 12.5px; color: var(--gray); text-decoration: none; font-weight: 600;">← Kembali ke Bank Soal</a>
+                        <h2 style="margin-top: 4px;">Judul Bank Soal <span class="pill" style="vertical-align: middle; margin-left: 6px;">Kategori</span></h2>
+                        <p>Deskripsi singkat bank soal.</p>
+                    </div>
+                    <a href="09d-guru-tambah-soal.html" class="btn btn-gold">+ Tambah Soal</a>
+                </section>
+
+                <section class="grid-3">
+                    <div class="stat-card" style="padding: 14px 16px;"><div class="stat-info"><span>Jumlah Soal</span><strong>00</strong></div></div>
+                    <div class="stat-card" style="padding: 14px 16px;"><div class="stat-info"><span>Jenis Soal</span><strong>Tipe Soal</strong></div></div>
+                    <div class="stat-card" style="padding: 14px 16px;"><div class="stat-info"><span>Penggunaan</span><strong>Jumlah Kelas</strong></div></div>
+                </section>
+
+                <section class="card" style="padding: 18px 20px;">
+                    <div class="card-head" style="margin-bottom: 12px;">
+                        <h3>Soal dalam Bank Soal</h3>
+                        <span class="pill pill-dark">Jumlah Ditampilkan</span>
+                    </div>
+
+                    <div class="grid-equal" style="gap: 14px;">
+                        <article class="q-card">
+                            <div class="q-top"><span class="q-num">Soal 1</span><span class="pill">Pilihan Ganda</span></div>
+                            <h4 style="font-size: 14px; margin-bottom: 10px;">Teks Pertanyaan Soal</h4>
+                            <div class="list" style="gap: 6px;">
+                                <div class="q-opt"><div><span class="q-letter">A</span> Opsi A</div><span class="pill pill-dark">0%</span></div>
+                                <div class="q-opt"><div><span class="q-letter">B</span> Opsi B</div><span class="pill pill-dark">0%</span></div>
+                                <div class="q-opt" style="background: var(--gold-soft);"><div><span class="q-letter">C</span> <strong>Opsi C</strong></div><span class="pill">100%</span></div>
+                            </div>
+                            <div class="q-footer">
+                                <span>Kategori</span>
+                                <div class="actions"><a href="09d-guru-tambah-soal.html" style="color: var(--black); text-decoration: none; font-weight: 600;">Edit</a><span style="font-weight: 600;">Hapus</span></div>
+                            </div>
+                        </article>
+
+                        <article class="q-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <div class="q-top"><span class="q-num">Soal 2</span><span class="pill pill-dark">Jawaban Singkat</span></div>
+                                <h4 style="font-size: 14px; margin-bottom: 10px;">Teks Pertanyaan Soal</h4>
+                                <div class="q-opt" style="padding: 8px 10px;"><span>Contoh jawaban: <strong>Kunci</strong></span><span class="pill">Poin</span></div>
+                            </div>
+                            <div class="q-footer">
+                                <span>Kategori</span>
+                                <div class="actions"><a href="09d-guru-tambah-soal.html" style="color: var(--black); text-decoration: none; font-weight: 600;">Edit</a><span style="font-weight: 600;">Hapus</span></div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

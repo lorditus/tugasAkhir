@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08B · Detail Kelas Guru — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tab-bar { display: flex; gap: 8px; }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border);
+            background: var(--bg-white);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--black);
+            border-color: var(--black);
+            color: #FFFFFF;
+        }
+        .code-box {
+            background: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .code-box span { display: block; font-size: 10px; font-weight: 700; color: var(--gray); }
+        .code-box strong { font-size: 16px; color: var(--black); letter-spacing: 1px; }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+        }
+        .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>Subjudul Sistem</span></div>
+            </div>
+            <div class="sidebar-label">MENU PEMBELAJARAN</div>
+            <nav class="nav-list">
+                <a class="nav-item" href="07-guru-dashboard.html">Dashboard</a>
+                <a class="nav-item active" href="08-guru-kelas.html">Kelas</a>
+                <a class="nav-item" href="09-guru-bank-soal.html">Bank Soal</a>
+                <a class="nav-item" href="09b-guru-vocabulary.html">Vocabulary</a>
+                <a class="nav-item" href="10-guru-progress.html">Progress</a>
+                <a class="nav-item" href="11-kalender.html">Kalender</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><h1>Detail Kelas</h1></div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Guru</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="banner">
+                    <div>
+                        <span class="eyebrow">KELAS · LEVEL CEFR</span>
+                        <h2>Nama Kelas</h2>
+                        <p>Deskripsi singkat kelas.</p>
+                        <div style="margin-top: 12px;">
+                            <a href="08-guru-kelas.html" class="btn btn-outline">← Kembali</a>
+                        </div>
+                    </div>
+                    <div class="code-box">
+                        <span>KODE KELAS</span>
+                        <strong>KODE-000</strong>
+                    </div>
+                </section>
+
+                <div class="toolbar" style="margin-bottom: 0;">
+                    <nav class="tab-bar">
+                        <button type="button" class="tab-btn active" onclick="switchTab('stream', this)">Stream</button>
+                        <button type="button" class="tab-btn" onclick="switchTab('materi', this)">Materi</button>
+                        <button type="button" class="tab-btn" onclick="switchTab('anggota', this)">Anggota</button>
+                    </nav>
+                    <button type="button" class="btn btn-gold" onclick="openModal('modalPost')">+ Bagikan ke Kelas</button>
+                </div>
+
+                <section id="tab-stream" class="card">
+                    <div class="card-head">
+                        <h3>Stream Kelas</h3>
+                        <span>Jumlah Aktivitas</span>
+                    </div>
+                    <div class="list">
+                        <div class="list-item">
+                            <div><strong>Judul Pengumuman</strong><small>Tanggal · Pengumuman</small></div>
+                            <button type="button" class="btn btn-red" style="padding: 6px 12px;">Hapus</button>
+                        </div>
+                        <div class="list-item">
+                            <div><strong>Judul Materi</strong><small>Tanggal · Nama File</small></div>
+                            <span class="pill pill-dark">Materi</span>
+                        </div>
+                        <div class="list-item">
+                            <div><strong>Judul Latihan</strong><small>Tanggal · Status Pengerjaan</small></div>
+                            <span class="pill">Latihan</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-materi" class="card" style="display: none;">
+                    <div class="card-head"><h3>Daftar Materi</h3><span>Jumlah</span></div>
+                    <div class="list">
+                        <div class="list-item">
+                            <div><strong>Judul Materi 1</strong><small>Format · Ukuran</small></div>
+                            <button type="button" class="btn btn-red" style="padding: 6px 12px;">Hapus</button>
+                        </div>
+                        <div class="list-item">
+                            <div><strong>Judul Materi 2</strong><small>Format · Ukuran</small></div>
+                            <button type="button" class="btn btn-red" style="padding: 6px 12px;">Hapus</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-anggota" class="card" style="display: none;">
+                    <div class="card-head"><h3>Anggota Kelas</h3><span>Jumlah Anggota</span></div>
+                    <div class="list">
+                        <div class="list-item"><div><strong>Nama Guru</strong><small>Email</small></div><span class="pill">Pengajar</span></div>
+                        <div class="list-item"><div><strong>Nama Murid</strong><small>Email</small></div><span class="pill pill-dark">Murid</span></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="modalPost" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div><span class="eyebrow">POSTINGAN BARU</span><h3 style="font-size: 18px;">Bagikan ke Kelas</h3></div>
+                <button type="button" class="btn btn-outline" style="padding: 4px 10px;" onclick="closeModal('modalPost')">X</button>
+            </div>
+            <div class="form-group"><label>Jenis Postingan</label><select class="select"><option>Pengumuman</option><option>Materi</option><option>Tugas</option></select></div>
+            <div class="form-group"><label>Judul</label><input class="input" type="text" placeholder="Input Judul"></div>
+            <div class="form-group"><label>Deskripsi</label><textarea class="textarea" rows="3" placeholder="Input Deskripsi"></textarea></div>
+            <div class="form-group"><label>Lampiran</label><input class="input" type="file"></div>
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="btn btn-outline" onclick="closeModal('modalPost')">Batal</button>
+                <button type="button" class="btn btn-gold" onclick="closeModal('modalPost')">Posting</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(name, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-stream').style.display = name === 'stream' ? 'block' : 'none';
+            document.getElementById('tab-materi').style.display = name === 'materi' ? 'block' : 'none';
+            document.getElementById('tab-anggota').style.display = name === 'anggota' ? 'block' : 'none';
+        }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    </script>
+</body>
+</html>

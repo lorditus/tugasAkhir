@@ -1,0 +1,139 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* =========================================================
+   GERM.ID — BOOTSTRAP 5 THEME & COMPATIBILITY LAYER
+   Palette:
+     Black    : #0D090B
+     Gold     : #F2BD1D
+     Dark Red : #A62103
+     Brown    : #591202
+     Cream    : #FAF7F2
+     Border   : #E8E3DC
+========================================================= */
+
+:root {
+    --bs-primary: #F2BD1D;
+    --bs-primary-rgb: 242, 189, 29;
+    --bs-secondary: #591202;
+    --bs-secondary-rgb: 89, 18, 2;
+    --bs-danger: #A62103;
+    --bs-danger-rgb: 166, 33, 3;
+    --bs-warning: #F2BD1D;
+    --bs-warning-rgb: 242, 189, 29;
+    --bs-body-bg: #FAF7F2;
+    --bs-body-color: #0D090B;
+    --bs-border-color: #E8E3DC;
+    --bs-link-color: #A62103;
+    --bs-link-hover-color: #591202;
+    --bs-font-sans-serif: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Preserve clean link & typography behavior from custom LMS */
+a {
+    text-decoration: none;
+}
+
+/* Bootstrap Icons alignment & theme harmony */
+.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: -0.125em;
+}
+
+.icon-theme-gold { color: #D99B00; }
+.icon-theme-red { color: #A62103; }
+.icon-theme-dark { color: #0D090B; }
+.icon-theme-brown { color: #591202; }
+.icon-theme-muted { color: #777777; }
+
+/* Bootstrap Button theme overrides */
+.btn-primary {
+    --bs-btn-bg: #F2BD1D;
+    --bs-btn-border-color: #F2BD1D;
+    --bs-btn-color: #0D090B;
+    --bs-btn-hover-bg: #E0AC12;
+    --bs-btn-hover-border-color: #E0AC12;
+    --bs-btn-hover-color: #0D090B;
+    --bs-btn-active-bg: #C9980B;
+    --bs-btn-active-border-color: #C9980B;
+    --bs-btn-active-color: #0D090B;
+    font-weight: 600;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #0D090B;
+    --bs-btn-border-color: #F2BD1D;
+    --bs-btn-hover-bg: #F2BD1D;
+    --bs-btn-hover-border-color: #F2BD1D;
+    --bs-btn-hover-color: #0D090B;
+}
+
+/* Mobile Sidebar Trigger inside Topbar (visible only <= 991px) */
+.mobile-sidebar-trigger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #E8E3DC;
+    background: #FFFFFF;
+    color: #0D090B;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-sidebar-trigger:hover {
+    background: #FAF7F2;
+    border-color: #F2BD1D;
+}
+
+/* Responsive safeguards for all LMS pages */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 991.98px) {
+    .mobile-sidebar-trigger {
+        display: inline-flex;
+    }
+
+    .topbar,
+    .murid-header {
+        gap: 12px;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .topbar-left,
+    .murid-header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .page-content,
+    .murid-page-content {
+        padding: 18px 16px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .topbar h1,
+    .murid-header-title h1 {
+        font-size: 18px !important;
+    }
+
+    .topbar-user-info,
+    .murid-header-title p {
+        display: none;
+    }
+}

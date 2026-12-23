@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 · Dashboard Murid — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text">
+                    <strong>Nama Aplikasi</strong>
+                    <span>Subjudul Sistem</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MENU PEMBELAJARAN</div>
+            <nav class="nav-list">
+                <a class="nav-item active" href="02-murid-dashboard.html">Dashboard</a>
+                <a class="nav-item" href="03-murid-kelas.html">Kelas Saya</a>
+                <a class="nav-item" href="04-murid-latihan.html">To-do</a>
+                <a class="nav-item" href="05-murid-vocabulary.html">Vocabulary</a>
+                <a class="nav-item" href="11-kalender.html">Kalender</a>
+                <a class="nav-item" href="06-murid-progress.html">Progres Belajar</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+                <div class="sidebar-user">
+                    <div class="avatar">Profile</div>
+                    <div>
+                        <strong>Nama Murid</strong>
+                        <span>Level CEFR</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><h1>Dashboard</h1></div>
+                <div class="topbar-right">
+                    <div class="notif-pill">Notif</div>
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div>
+                            <strong>Nama Murid</strong>
+                            <span>Role</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="banner">
+                    <div>
+                        <span class="eyebrow">DASHBOARD MURID</span>
+                        <h2>Banner Sapaan Pengguna</h2>
+                        <p>Deskripsi singkat dashboard murid.</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">
+                        <h3>FITUR TRANSLATE &amp; TTS</h3>
+                        <span class="pill">Bahasa</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 12px; align-items: end;">
+                        <div>
+                            <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 6px;">Input Teks Asal</label>
+                            <input class="input" type="text" placeholder="Teks Bahasa Indonesia">
+                        </div>
+                        <button type="button" class="btn btn-gold">Translate</button>
+                        <button type="button" class="btn btn-outline">Audio</button>
+                        <div>
+                            <label style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 6px;">Hasil Terjemahan</label>
+                            <input class="input" type="text" placeholder="Teks Bahasa Jerman" readonly>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stat-grid">
+                    <div class="stat-card"><div class="stat-info"><span>Statistik 1</span><strong>00</strong></div></div>
+                    <div class="stat-card"><div class="stat-info"><span>Statistik 2</span><strong>00</strong></div></div>
+                    <div class="stat-card"><div class="stat-info"><span>Statistik 3</span><strong>00</strong></div></div>
+                    <div class="stat-card">
+                        <div class="stat-info" style="flex:1;">
+                            <span>Progres Belajar</span>
+                            <strong>00%</strong>
+                            <div class="progress-track"><div class="progress-fill" style="width:60%;"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="grid-2">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Aktivitas Mendatang</h3>
+                            <span>Jumlah</span>
+                        </div>
+                        <div class="list">
+                            <div class="list-item">
+                                <div>
+                                    <strong>Judul Latihan</strong>
+                                    <small>Nama Kelas · Tenggat Waktu</small>
+                                </div>
+                                <a class="btn btn-gold" href="04b-murid-pengerjaan-latihan.html">Kerjakan</a>
+                            </div>
+                            <div class="list-item">
+                                <div>
+                                    <strong>Judul Tugas</strong>
+                                    <small>Nama Kelas · Tenggat Waktu</small>
+                                </div>
+                                <a class="btn btn-outline" href="03b-murid-detail-kelas.html">Lihat</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Daftar Kelas Aktif</h3>
+                            <span>Status</span>
+                        </div>
+                        <div class="list">
+                            <div class="list-item">
+                                <div>
+                                    <strong>Nama Kelas</strong>
+                                    <small>Jumlah Materi · Jumlah Latihan</small>
+                                </div>
+                                <span class="pill">Level</span>
+                            </div>
+                            <div class="list-item">
+                                <div>
+                                    <strong>Nama Kelas</strong>
+                                    <small>Jumlah Materi · Jumlah Latihan</small>
+                                </div>
+                                <span class="pill">Level</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

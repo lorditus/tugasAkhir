@@ -1,0 +1,316 @@
+/* =====================================================
+   HALAMAN KELAS SAYA
+===================================================== */
+
+.murid-kelas-page .kelas-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.murid-kelas-page .kelas-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--murid-border);
+    border-radius: var(--murid-radius);
+    background: var(--murid-white);
+    box-shadow: 0 3px 12px rgb(13 9 11 / 3%);
+}
+
+.murid-kelas-page .kelas-summary-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 13px;
+    background: #fff3c5;
+    font-size: 23px;
+}
+
+.murid-kelas-page .kelas-summary-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--murid-muted);
+    font-size: 12px;
+}
+
+.murid-kelas-page .kelas-summary-card h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* Judul daftar kelas */
+
+.murid-kelas-page .kelas-list-section {
+    margin-bottom: 25px;
+}
+
+.murid-kelas-page .kelas-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.murid-kelas-page .kelas-section-heading h3 {
+    margin-bottom: 7px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.murid-kelas-page .kelas-section-heading p {
+    margin-bottom: 0;
+    color: var(--murid-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.murid-kelas-page .kelas-total-badge {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid #eee4c6;
+    border-radius: 20px;
+    background: #fff8e3;
+    color: #815800;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Grid dan kartu kelas */
+
+.murid-kelas-page .kelas-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.murid-kelas-page .kelas-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--murid-border);
+    border-radius: 17px;
+    background: var(--murid-white);
+    box-shadow: 0 3px 12px rgb(13 9 11 / 3%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.murid-kelas-page .kelas-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgb(13 9 11 / 8%);
+}
+
+.murid-kelas-page .kelas-card-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 145px;
+    padding: 23px;
+}
+
+.murid-kelas-page .kelas-banner-german {
+    background: linear-gradient(135deg, #fff6d8, #ffe89a);
+    color: var(--murid-black);
+}
+
+.murid-kelas-page .kelas-banner-vocabulary {
+    background: linear-gradient(135deg, #fff1bd, #f2bd1d);
+    color: var(--murid-black);
+}
+
+.murid-kelas-page .kelas-level-badge {
+    padding: 8px 11px;
+    border: 1px solid rgb(13 9 11 / 14%);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 48%);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.murid-kelas-page .kelas-banner-emoji {
+    font-size: 43px;
+    line-height: 1.2;
+    color: #a62103;
+}
+
+.murid-kelas-page .kelas-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 23px;
+}
+
+.murid-kelas-page .kelas-card-category {
+    margin-bottom: 10px;
+    color: var(--murid-red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+.murid-kelas-page .kelas-card-body h4 {
+    margin-bottom: 11px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.murid-kelas-page .kelas-card-description {
+    min-height: 63px;
+    margin-bottom: 22px;
+    color: #716960;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.murid-kelas-page .kelas-teacher {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: auto;
+}
+
+.murid-kelas-page .kelas-teacher-avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    background: #fff0bf;
+    color: var(--murid-dark-red);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.murid-kelas-page .kelas-teacher>div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.murid-kelas-page .kelas-meta-label {
+    color: var(--murid-muted);
+    font-size: 10px;
+}
+
+.murid-kelas-page .kelas-teacher strong {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+.murid-kelas-page .kelas-card-divider {
+    height: 1px;
+    margin: 20px 0 15px;
+    background: var(--murid-border);
+}
+
+.murid-kelas-page .kelas-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #716960;
+    font-size: 11px;
+}
+
+.murid-kelas-page .kelas-detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 15px;
+    border-radius: 9px;
+    background: var(--murid-gold);
+    color: var(--murid-black);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.murid-kelas-page .kelas-detail-button:hover {
+    background: #e6ae08;
+    color: var(--murid-black);
+}
+
+.murid-kelas-page .kelas-detail-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* Responsive halaman Kelas Saya */
+
+@media (max-width: 1150px) {
+    .murid-kelas-page .kelas-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .murid-kelas-page .kelas-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .murid-kelas-page .kelas-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .murid-kelas-page .kelas-summary-card {
+        padding: 17px;
+    }
+
+    .murid-kelas-page .kelas-summary-card h3 {
+        font-size: 19px;
+    }
+
+    .murid-kelas-page .kelas-section-heading h3 {
+        font-size: 17px;
+    }
+
+    .murid-kelas-page .kelas-section-heading p {
+        font-size: 11px;
+    }
+
+    .murid-kelas-page .kelas-card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .murid-kelas-page .kelas-card-banner {
+        min-height: 115px;
+        padding: 19px;
+    }
+
+    .murid-kelas-page .kelas-banner-emoji {
+        font-size: 35px;
+    }
+
+    .murid-kelas-page .kelas-card-body {
+        padding: 19px;
+    }
+
+    .murid-kelas-page .kelas-card-body h4 {
+        font-size: 16px;
+    }
+
+    .murid-kelas-page .kelas-card-description {
+        min-height: 0;
+    }
+}

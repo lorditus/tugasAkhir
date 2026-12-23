@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 · Manajemen Kelas Admin — Wireframe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">Logo</div>
+                <div class="brand-text"><strong>Nama Aplikasi</strong><span>LMS Administrator</span></div>
+            </div>
+            <div class="sidebar-label">MENU ADMINISTRATOR</div>
+            <nav class="nav-list">
+                <a class="nav-item" href="12-admin-dashboard.html">Dashboard</a>
+                <a class="nav-item" href="13-admin-users.html">Manajemen Pengguna</a>
+                <a class="nav-item active" href="14-admin-kelas.html">Manajemen Kelas</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a class="nav-item" href="15-pengaturan.html">Pengaturan</a>
+                <a class="nav-item" href="01-login.html">Log out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-title"><span>Panel Administrator</span><h1>Manajemen Kelas</h1></div>
+                <div class="topbar-right">
+                    <div class="topbar-profile">
+                        <div class="avatar">Profile</div>
+                        <div><strong>Nama Admin</strong><span>Role</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page">
+                <section class="page-header">
+                    <div>
+                        <span class="eyebrow">RUANG KELAS</span>
+                        <h2>Manajemen Kelas</h2>
+                        <p>Deskripsi singkat halaman manajemen kelas.</p>
+                    </div>
+                    <button type="button" class="btn btn-gold">+ Buat Kelas Baru</button>
+                </section>
+
+                <section class="card">
+                    <div class="toolbar">
+                        <input class="input search-input" type="text" placeholder="Cari Kelas">
+                        <div class="actions">
+                            <select class="select" style="width: 150px;"><option>Filter Level</option></select>
+                            <select class="select" style="width: 150px;"><option>Filter Status</option></select>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr><th>No</th><th>Nama Kelas</th><th>Kode</th><th>Level</th><th>Pengajar</th><th>Anggota</th><th>Status</th><th style="text-align:right;">Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td><td><strong>Nama Kelas</strong></td><td>Kode</td>
+                                <td><span class="pill">Level</span></td><td>Nama Guru</td><td>Jumlah</td>
+                                <td><span class="pill pill-dark">Status</span></td>
+                                <td style="text-align:right;"><button type="button" class="btn btn-outline">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td><td><strong>Nama Kelas</strong></td><td>Kode</td>
+                                <td><span class="pill">Level</span></td><td>Nama Guru</td><td>Jumlah</td>
+                                <td><span class="pill pill-dark">Status</span></td>
+                                <td style="text-align:right;"><button type="button" class="btn btn-outline">Detail</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
