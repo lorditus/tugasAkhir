@@ -57,6 +57,95 @@
     });
 })();
 
+(() => {
+    const STORAGE_KEY = 'germ_tts_settings';
+    const defaults = { rate: 0.9, pitch: 1, volume: 1 };
+    const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+
+    function readSettings() {
+        try {
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            return {
+                rate: Number(stored.rate) || defaults.rate,
+                pitch: Number(stored.pitch) || defaults.pitch,
+                volume: Number.isFinite(Number(stored.volume)) ? Number(stored.volume) : defaults.volume,
+            };
+        } catch {
+            return { ...defaults };
+        }
+    }
+
+    function germanVoices() {
+        return supported ? window.speechSynthesis.getVoices().filter(voice => voice.lang.toLowerCase().startsWith('de')) : [];
+    }
+
+    function findGermanVoice() {
+        const voices = germanVoices();
+        return voices.find(voice => voice.lang.toLowerCase() === 'de-de') || voices[0] || null;
+    }
+
+    function speak(text) {
+        if (!supported || !String(text || '').trim()) return false;
+        const settings = readSettings();
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(String(text).trim());
+        utterance.lang = 'de-DE';
+        utterance.rate = Number(settings.rate) || defaults.rate;
+        utterance.pitch = Number(settings.pitch) || defaults.pitch;
+        utterance.volume = Math.min(1, Math.max(0, Number(settings.volume)));
+        const voice = findGermanVoice();
+        if (voice) utterance.voice = voice;
+        window.speechSynthesis.speak(utterance);
+        return true;
+    }
+
+    window.GermTTS = { speak, supported, germanVoices, readSettings };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const panel = document.querySelector('[data-tts-settings]');
+        if (!panel) return;
+
+        const rate = panel.querySelector('#ttsRate');
+        const pitch = panel.querySelector('#ttsPitch');
+        const volume = panel.querySelector('#ttsVolume');
+        const preview = panel.querySelector('#ttsPreviewButton');
+        const saved = panel.querySelector('#ttsSettingsSaved');
+
+        const settings = readSettings();
+        rate.value = settings.rate;
+        pitch.value = settings.pitch;
+        volume.value = settings.volume;
+
+        function updateLabels() {
+            panel.querySelector('#ttsRateValue').textContent = `${Number(rate.value).toFixed(1)}×`;
+            panel.querySelector('#ttsPitchValue').textContent = Number(pitch.value).toFixed(1);
+            panel.querySelector('#ttsVolumeValue').textContent = `${Math.round(Number(volume.value) * 100)}%`;
+        }
+
+        function save() {
+            const next = {
+                rate: Number(rate.value),
+                pitch: Number(pitch.value),
+                volume: Number(volume.value),
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+                saved.textContent = 'Tersimpan di browser ini';
+            } catch {
+                saved.textContent = 'Browser tidak mengizinkan penyimpanan';
+            }
+            updateLabels();
+        }
+
+        [rate, pitch, volume].forEach(input => input.addEventListener('input', save));
+        preview.addEventListener('click', () => {
+            save();
+            speak('Guten Tag. Wie geht es Ihnen?');
+        });
+        updateLabels();
+    });
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     const translateSpeakButton = document.getElementById('translateSpeakButton');
     const replayGermanButton = document.getElementById('replayGermanButton');
@@ -102,48 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!germanText) return;
 
         // Hentikan suara sebelumnya
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(germanText);
-
-        utterance.lang = 'de-DE';
-        utterance.rate = 0.9;
-        utterance.pitch = 1;
-        utterance.volume = 1;
-
-        // Pilih voice bahasa Jerman jika tersedia
-        const voices = window.speechSynthesis.getVoices();
-
-        const germanVoice =
-            voices.find(voice =>
-                voice.lang.toLowerCase() === 'de-de'
-            ) ||
-            voices.find(voice =>
-                voice.lang.toLowerCase().startsWith('de')
-            );
-
-        if (germanVoice) {
-            utterance.voice = germanVoice;
-        }
-
-        utterance.onstart = () => {
-            console.log('TTS mulai berbicara:', germanText);
-        };
-
-        utterance.onend = () => {
-            console.log('TTS selesai.');
-        };
-
-        utterance.onerror = event => {
-            if (
-                event.error !== 'canceled' &&
-                event.error !== 'interrupted'
-            ) {
-                console.error('TTS Error:', event.error);
-            }
-        };
-
-        window.speechSynthesis.speak(utterance);
+        window.GermTTS?.speak(germanText);
     }
 
     // Tombol replay hanya memutar hasil yang sudah diterjemahkan

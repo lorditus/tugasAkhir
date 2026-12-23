@@ -28,6 +28,67 @@
     font-size: 13px;
 }
 
+/* TTS voice preferences */
+.tts-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tts-settings-grid .form-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tts-settings-grid label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tts-settings-grid small {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.tts-settings-grid .form-select {
+    min-height: 44px;
+}
+
+.tts-range-group input[type="range"] {
+    width: 100%;
+    accent-color: #d6a900;
+}
+
+.tts-settings-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.tts-settings-saved {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .tts-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tts-settings-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
 
 /* ==========================================
    PROFILE

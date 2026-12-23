@@ -534,14 +534,7 @@
                     alert('Browser ini belum mendukung Text-to-Speech.');
                     return;
                 }
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(button.dataset.speak);
-                utterance.lang = 'de-DE';
-                utterance.rate = 0.85;
-                const voices = window.speechSynthesis.getVoices();
-                const germanVoice = voices.find(v => v.lang.toLowerCase().startsWith('de'));
-                if (germanVoice) utterance.voice = germanVoice;
-                window.speechSynthesis.speak(utterance);
+                window.GermTTS?.speak(button.dataset.speak);
             });
         });
 

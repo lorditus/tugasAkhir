@@ -409,21 +409,7 @@
                 }
 
                 if (!text) return;
-
-                window.speechSynthesis.cancel();
-
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'de-DE';
-                utterance.rate = 0.85;
-                utterance.pitch = 1;
-
-                const voices = window.speechSynthesis.getVoices();
-                const germanVoice = voices.find(v => v.lang.toLowerCase() === 'de-de') ||
-                    voices.find(v => v.lang.toLowerCase().startsWith('de'));
-
-                if (germanVoice) utterance.voice = germanVoice;
-
-                window.speechSynthesis.speak(utterance);
+                window.GermTTS?.speak(text);
             }
 
             container.addEventListener('click', function(event) {
