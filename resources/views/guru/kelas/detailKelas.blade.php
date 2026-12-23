@@ -538,13 +538,14 @@
             <div class="row g-3 p-3">
                 @forelse ($class->students as $student)
                     @php
-                        $sName       = $student->studentProfile->full_name ?? $student->username;
+                        $profile     = $student->studentProfile;
+                        $sName       = $profile?->full_name ?? $student->username;
                         $sInit       = collect(explode(' ', $sName))->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->join('');
-                        $sPhone      = $student->studentProfile->phone ?? '';
-                        $sBio        = $student->studentProfile->bio ?? '';
-                        $sPhoto      = $student->studentProfile->photo ? asset('storage/'.$student->studentProfile->photo) : '';
-                        $sCefrId     = $student->studentProfile->cefr_level_id ?? 1;
-                        $sCefrCode   = $student->studentProfile?->cefrLevel?->code ?? 'A1';
+                        $sPhone      = $profile?->phone ?? '';
+                        $sBio        = $profile?->bio ?? '';
+                        $sPhoto      = $profile?->photo ? asset('storage/'.$profile->photo) : '';
+                        $sCefrId     = $profile?->cefr_level_id ?? 1;
+                        $sCefrCode   = $profile?->cefrLevel?->code ?? 'A1';
                         $sJoined     = isset($memberMap[$student->id])
                                         ? \Carbon\Carbon::parse($memberMap[$student->id])->format('d M Y')
                                         : \Carbon\Carbon::parse($student->created_at)->format('d M Y');
