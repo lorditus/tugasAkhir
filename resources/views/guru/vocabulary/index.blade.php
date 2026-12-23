@@ -161,7 +161,7 @@
                 <label class="form-label mb-1" for="filterWordType">Pilih materi</label>
                 <select class="form-select" id="filterWordType">
                     <option value="all">Semua Materi</option>
-                    @foreach ($vocabulariesByMaterial as $mGroup)
+                    @foreach ($materials as $mGroup)
                         <option value="mat-{{ $mGroup->id }}">{{ $mGroup->title }}</option>
                     @endforeach
                 </select>
