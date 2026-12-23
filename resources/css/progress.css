@@ -579,8 +579,10 @@
 ========================= */
 
 .report-identity-card {
-    display: grid;
-    grid-template-columns: 1.5fr 1px 1.2fr 1fr;
+    /* The identity row and the materials progress are separate children.
+       Keep them stacked so the progress panel can use the full card width. */
+    display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 28px;
 
@@ -590,6 +592,11 @@
     background: #fff;
     border: 1px solid #e6e6e6;
     border-radius: 17px;
+}
+
+.report-identity-card > :first-child,
+.report-identity-card > .report-material-progress {
+    width: 100%;
 }
 
 .report-student-profile {
