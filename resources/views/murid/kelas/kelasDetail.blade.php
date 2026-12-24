@@ -68,13 +68,6 @@
 
                     <span class="kd-level-badge">CEFR {{ $kelas['level'] }}</span>
 
-                    <span class="kd-teacher-meta">
-                        <span class="kd-avatar">{{ $teacherInitials }}</span>
-                        <span>
-                            <small>Pengajar</small>
-                            <strong>{{ $kelas['pengajar'] ?? 'Guru Bahasa Jerman' }}</strong>
-                        </span>
-                    </span>
                 </div>
             </div>
 

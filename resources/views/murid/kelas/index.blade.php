@@ -163,7 +163,7 @@
     </div>
 
     {{-- MODAL GABUNG KELAS UNTUK MURID --}}
-    <div class="modal-overlay" id="joinClassModal" onclick="closeModalOnOverlay(event, 'joinClassModal')">
+    <div class="modal-overlay" id="joinClassModal" aria-hidden="true" onclick="closeModalOnOverlay(event, 'joinClassModal')">
         <div class="modal-card join-modal"
             style="background:#fff; border-radius:16px; max-width:440px; width:90%; padding:24px; position:relative; box-shadow:0 20px 40px rgba(0,0,0,0.15);">
             <button type="button" class="modal-close" onclick="closeJoinModal()"
@@ -225,16 +225,7 @@
             const modal = document.getElementById('joinClassModal');
             if (modal) {
                 modal.classList.add('show');
-                modal.style.display = 'flex';
-                modal.style.position = 'fixed';
-                modal.style.top = '0';
-                modal.style.left = '0';
-                modal.style.width = '100vw';
-                modal.style.height = '100vh';
-                modal.style.background = 'rgba(15, 23, 42, 0.6)';
-                modal.style.alignItems = 'center';
-                modal.style.justifyContent = 'center';
-                modal.style.zIndex = '9999';
+                modal.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('modal-open');
                 document.getElementById('classCode')?.focus();
             }
@@ -244,7 +235,7 @@
             const modal = document.getElementById('joinClassModal');
             if (modal) {
                 modal.classList.remove('show');
-                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden', 'true');
                 document.body.classList.remove('modal-open');
             }
         }

@@ -5,34 +5,35 @@
 
 @section('content')
 
-    {{-- HEADER HALAMAN & IDENTITAS KELAS --}}
-    <section class="admin-page-header">
-        <div class="admin-page-title">
-            <div style="margin-bottom: 8px;">
-                <a href="{{ route('admin.kelas.index') }}" class="btn-white btn-sm" style="text-decoration: none;">
-                    <i class="bi bi-arrow-left"></i>
-                    <span>Kembali ke Daftar Kelas</span>
-                </a>
-            </div>
-            <span class="section-label">MANAJEMEN RUANG KELAS & ANGGOTA</span>
-            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px;">
-                <span class="badge-level" style="font-size: 13px; padding: 4px 10px; background: #fff3d0; color: #854d0e; font-weight: 800; border-radius: 6px; border: 1px solid #fde68a;">
-                    CEFR {{ $classroom->level }}
-                </span>
-                <h2 style="margin: 0; font-size: 24px; font-weight: 800; color: var(--admin-black);">{{ $classroom->name }}</h2>
+    {{-- IDENTITAS KELAS --}}
+    <div class="admin-class-detail-back">
+        <a href="{{ route('admin.kelas.index') }}" class="btn-white btn-sm">
+            <i class="bi bi-arrow-left"></i>
+            <span>Kembali ke Daftar Kelas</span>
+        </a>
+    </div>
+
+    <section class="admin-class-overview">
+        <div class="admin-class-overview-info">
+            <span class="section-label">MANAJEMEN RUANG KELAS</span>
+            <div class="admin-class-title-row">
+                <h2>{{ $classroom->name }}</h2>
+                <span class="admin-class-level">CEFR {{ $classroom->level }}</span>
                 <span class="admin-badge {{ $classroom->status === 'active' ? 'badge-status-active' : 'badge-status-archived' }}">
                     <i class="bi {{ $classroom->status === 'active' ? 'bi-circle-fill' : 'bi-circle' }} me-1" style="font-size: 8px;"></i>
                     {{ $classroom->status === 'active' ? 'Kelas Aktif' : 'Arsip' }}
                 </span>
             </div>
-
-            <p style="margin: 6px 0 0; font-size: 13.5px; color: var(--admin-gray);">
-                Kode Kelas: <strong style="font-family: monospace; color: var(--admin-black); background: #eee8e0; padding: 2px 7px; border-radius: 5px; font-size: 12.5px;">{{ $classroom->class_code }}</strong> ·
-                {{ $classroom->description ?: 'Tidak ada deskripsi khusus untuk kelas ini.' }}
-            </p>
+            <div class="admin-class-meta">
+                <span class="admin-class-code-label">Kode Kelas</span>
+                <strong class="admin-class-code">{{ $classroom->class_code }}</strong>
+                @if ($classroom->description)
+                    <span class="admin-class-description">{{ $classroom->description }}</span>
+                @endif
+            </div>
         </div>
 
-        <div class="admin-header-actions">
+        <div class="admin-header-actions admin-class-overview-actions">
             <button type="button" class="btn-white" onclick="openEditClassModal()">
                 <i class="bi bi-pencil-square"></i>
                 <span>Edit Informasi Kelas</span>
@@ -41,7 +42,7 @@
     </section>
 
     {{-- STAT RINGKASAN ANGGOTA KELAS --}}
-    <div class="admin-stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+    <div class="admin-stat-grid admin-class-stat-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
         <div class="admin-stat-card">
             <div class="admin-stat-icon-wrap" style="background: #fff7d9; color: #591202;">
                 <i class="bi bi-person-workspace"></i>
