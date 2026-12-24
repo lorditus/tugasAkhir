@@ -77,8 +77,7 @@ class LatihanController extends Controller
             'duration_minutes'     => ['nullable', 'integer', 'min:1', 'max:300'],
             'max_attempts'         => ['nullable', 'integer', 'min:0'],
             'show_correct_answers' => ['nullable', 'boolean'],
-            'deadline'             => ['nullable'],
-            'measures_cefr'        => ['nullable'],
+            'deadline'             => ['nullable', 'date_format:Y-m-d\\TH:i', 'after:now'],
             'selected_questions'   => ['required', 'array', 'min:1'],
             'selected_questions.*' => ['exists:questions,id'],
             'question_points'      => ['nullable', 'array'],
@@ -87,6 +86,8 @@ class LatihanController extends Controller
             'title.required'              => 'Judul latihan wajib diisi.',
             'selected_questions.required' => 'Pilih minimal 1 soal dari bank soal.',
             'selected_questions.min'      => 'Pilih minimal 1 soal dari bank soal.',
+            'deadline.date_format'        => 'Format deadline tidak valid.',
+            'deadline.after'              => 'Deadline harus berada di masa depan.',
         ]);
 
         $questionPoints = $validated['question_points'] ?? [];
@@ -115,7 +116,6 @@ class LatihanController extends Controller
                 'max_attempts'         => $validated['max_attempts'] ?? 0,
                 'show_correct_answers' => $validated['show_correct_answers'] ?? true,
                 'deadline'             => $deadlineVal,
-                'measures_cefr'        => !empty($validated['measures_cefr']) ? 1 : 0,
             ]);
 
             foreach ($validated['selected_questions'] as $order => $questionId) {

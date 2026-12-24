@@ -6,6 +6,18 @@
 
 @section('content')
 
+@if ($errors->any())
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 mb-4" role="alert">
+        <strong>Latihan belum berhasil disimpan.</strong>
+        <ul class="mb-0 mt-1">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
+
 <style>
 /* =============================================
    BUAT LATIHAN PAGE
@@ -595,6 +607,7 @@
     <input type="hidden" name="activity_type"    id="hType">
     <input type="hidden" name="type"             id="hTypeLegacy">
     <input type="hidden" name="duration_minutes"     id="hDuration">
+    <input type="hidden" name="deadline"              id="hDeadline">
     <input type="hidden" name="max_attempts"         id="hAttempts">
     <input type="hidden" name="show_correct_answers" id="hShowCorrectAnswers" value="1">
     <input type="hidden" name="total_points"         id="hTotalPoints" value="0">
@@ -679,6 +692,12 @@
                             <option value="10">10 kali kesempatan</option>
                         </select>
                         <small id="attemptsHint" class="text-muted d-block mt-1" style="font-size:12px;">Latihan dapat diulang sesuai batas yang dipilih; Kuis otomatis dibatasi 1 kali.</small>
+                    </div>
+
+                    <div class="bl-field full-width">
+                        <label for="fieldDeadline">Deadline <span style="color:#6b7280;font-weight:400;">(opsional)</span></label>
+                        <input class="form-control" type="datetime-local" id="fieldDeadline">
+                        <small class="text-muted d-block mt-1" style="font-size:12px;">Kosongkan jika latihan tidak memiliki deadline. Jika diisi, waktunya harus di masa depan.</small>
                     </div>
 
                     <div class="bl-field full-width">
@@ -980,6 +999,16 @@
     fieldTypeEl.addEventListener('change', syncAttemptsByType);
     syncAttemptsByType();
 
+    const fieldDeadlineEl = document.getElementById('fieldDeadline');
+    function updateDeadlineMinimum() {
+        const earliest = new Date();
+        earliest.setMinutes(earliest.getMinutes() + 1);
+        earliest.setSeconds(0, 0);
+        const pad = value => String(value).padStart(2, '0');
+        fieldDeadlineEl.min = `${earliest.getFullYear()}-${pad(earliest.getMonth() + 1)}-${pad(earliest.getDate())}T${pad(earliest.getHours())}:${pad(earliest.getMinutes())}`;
+    }
+    updateDeadlineMinimum();
+
     // ── Final form submission ───────────────────────────────
     window.submitLatihan = function () {
         const validMsg = document.getElementById('validationMsg');
@@ -1001,6 +1030,15 @@
         }
         const durRaw = parseInt(document.getElementById('fieldDuration').value, 10);
         document.getElementById('hDuration').value           = (!isNaN(durRaw) && durRaw >= 1) ? durRaw : 30;
+        updateDeadlineMinimum();
+        if (fieldDeadlineEl.value && new Date(fieldDeadlineEl.value) <= new Date()) {
+            fieldDeadlineEl.setCustomValidity('Deadline harus berada di masa depan.');
+            fieldDeadlineEl.reportValidity();
+            fieldDeadlineEl.focus();
+            return;
+        }
+        fieldDeadlineEl.setCustomValidity('');
+        document.getElementById('hDeadline').value = fieldDeadlineEl.value;
         document.getElementById('hAttempts').value           = document.getElementById('fieldAttempts').value || '0';
         document.getElementById('hShowCorrectAnswers').value = document.getElementById('fieldShowAnswers').value || '1';
 

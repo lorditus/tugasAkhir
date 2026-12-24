@@ -21,12 +21,10 @@ class Assessment extends Model
         'duration_minutes',
         'max_attempts',
         'show_correct_answers',
-        'measures_cefr',
     ];
 
     protected $casts = [
         'deadline'             => 'datetime',
-        'measures_cefr'        => 'boolean',
         'show_correct_answers' => 'boolean',
     ];
 

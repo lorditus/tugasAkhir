@@ -290,7 +290,7 @@
                         <div class="exercise-footer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                             <div>
                                 <span>{{ $ex->deadline ? 'Deadline: ' . \Carbon\Carbon::parse($ex->deadline)->format('d M Y') : 'Tidak Ada Tenggat' }}</span>
-                                <span style="font-weight:600;color:#252a34;margin-left:10px;">{{ $ex->measures_cefr ? 'CEFR ' . ($class->level ?? 'A1') : 'Latihan Kelas' }}</span>
+                                <span style="font-weight:600;color:#252a34;margin-left:10px;">{{ $ex->activity_type_label }}</span>
                                 <span style="margin-left:10px; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:4px; {{ $ex->show_correct_answers ? 'background:#dcfce7;color:#15803d;' : 'background:#fee2e2;color:#b91c1c;' }}">
                                     <i class="bi {{ $ex->show_correct_answers ? 'bi-check-lg' : 'bi-x-lg' }} me-1"></i>{{ $ex->show_correct_answers ? 'Kunci Jawaban Dibuka' : 'Kunci Jawaban Ditutup' }}
                                 </span>
