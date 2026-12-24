@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Mail\DeadlineReminderMail;
+use App\Mail\NewClassActivityMail;
 use App\Models\Assessment;
 use App\Models\AssessmentAttempt;
 use App\Models\Assignment;
@@ -45,9 +46,11 @@ class SendDeadlineReminders extends Command
         $hours = max(1, (int) $this->option('hours'));
         $now = now();
         $until = now()->addHours($hours);
+        $recentSince = $now->copy()->subHours($hours);
 
         $sentCount = 0;
-        $skippedCount = 0;
+        $missingEmailCount = 0;
+        $duplicateCount = 0;
         $failedCount = 0;
 
         // 1. Cek Tugas (Assignment) dengan deadline antara sekarang s/d +X jam
@@ -85,13 +88,7 @@ class SendDeadlineReminders extends Command
                     ]),
                 );
 
-                if ($result === 'sent') {
-                    $sentCount++;
-                } elseif ($result === 'skipped') {
-                    $skippedCount++;
-                } else {
-                    $failedCount++;
-                }
+                $this->countResult($result, $sentCount, $missingEmailCount, $duplicateCount, $failedCount);
             }
         }
 
@@ -133,24 +130,58 @@ class SendDeadlineReminders extends Command
                     ]),
                 );
 
-                if ($result === 'sent') {
-                    $sentCount++;
-                } elseif ($result === 'skipped') {
-                    $skippedCount++;
-                } else {
-                    $failedCount++;
+                $this->countResult($result, $sentCount, $missingEmailCount, $duplicateCount, $failedCount);
+            }
+        }
+
+        // 2b. Beri tahu murid tentang latihan/kuis/evaluasi yang baru diposting,
+        // termasuk latihan yang tidak memiliki deadline.
+        $newAssessments = Assessment::with(['classroom.students.studentProfile'])
+            ->whereBetween('created_at', [$recentSince, $now])
+            ->whereNull('deadline')
+            ->get();
+
+        foreach ($newAssessments as $assessment) {
+            if (!$assessment->classroom) {
+                continue;
+            }
+
+            $completedStudentIds = AssessmentAttempt::where('assessment_id', $assessment->id)
+                ->whereNotNull('submitted_at')
+                ->pluck('student_id')
+                ->unique()
+                ->toArray();
+
+            foreach ($assessment->classroom->students as $student) {
+                if (in_array($student->id, $completedStudentIds, true)) {
+                    continue;
                 }
+
+                $result = $this->notifyNewActivity(
+                    student: $student,
+                    notifTitle: "[Aktivitas Baru #{$assessment->id}] Latihan: {$assessment->title}",
+                    className: $assessment->classroom->name,
+                    itemType: $assessment->activity_type_label ?? 'Latihan',
+                    itemTitle: $assessment->title,
+                    description: $assessment->description,
+                    publishedAt: $assessment->created_at ?? $now,
+                    actionUrl: route('murid.kelas.latihanDetail', [
+                        'id' => $assessment->classroom_id,
+                        'latihanId' => $assessment->id,
+                    ]),
+                );
+
+                $this->countResult($result, $sentCount, $missingEmailCount, $duplicateCount, $failedCount);
             }
         }
 
         // 3. Cek Materi (Material) yang baru diposting dalam X jam terakhir
-        $since = now()->subHours($hours);
         $materials = Material::with(['classroom.students.studentProfile'])
-            ->where(function ($q) use ($since, $now) {
-                $q->whereBetween('published_at', [$since, $now])
-                  ->orWhere(function ($q2) use ($since, $now) {
+            ->where(function ($q) use ($recentSince, $now) {
+                $q->whereBetween('published_at', [$recentSince, $now])
+                  ->orWhere(function ($q2) use ($recentSince, $now) {
                       $q2->whereNull('published_at')
-                         ->whereBetween('created_at', [$since, $now]);
+                         ->whereBetween('created_at', [$recentSince, $now]);
                   });
             })
             ->get();
@@ -186,17 +217,11 @@ class SendDeadlineReminders extends Command
                     ]),
                 );
 
-                if ($result === 'sent') {
-                    $sentCount++;
-                } elseif ($result === 'skipped') {
-                    $skippedCount++;
-                } else {
-                    $failedCount++;
-                }
+                $this->countResult($result, $sentCount, $missingEmailCount, $duplicateCount, $failedCount);
             }
         }
 
-        $this->info("Reminder selesai. Terkirim: {$sentCount}, Dilewati (sudah pernah): {$skippedCount}, Gagal: {$failedCount}.");
+        $this->info("Reminder selesai. Terkirim: {$sentCount}, Dilewati (email kosong): {$missingEmailCount}, Dilewati (notifikasi sudah tercatat): {$duplicateCount}, Gagal: {$failedCount}.");
 
         return self::SUCCESS;
     }
@@ -204,7 +229,7 @@ class SendDeadlineReminders extends Command
     private function notifyStudent($student, string $notifTitle, string $className, string $itemType, string $itemTitle, $deadline, string $actionUrl): string
     {
         if (empty($student->email)) {
-            return 'skipped';
+            return 'no_email';
         }
 
         // Anti-duplikasi: cek apakah pengingat untuk item ini sudah pernah dibuat untuk murid ini
@@ -213,7 +238,7 @@ class SendDeadlineReminders extends Command
             ->exists();
 
         if ($alreadySent) {
-            return 'skipped';
+            return 'duplicate';
         }
 
         $studentName = $student->studentProfile?->full_name ?? $student->username;
@@ -243,6 +268,54 @@ class SendDeadlineReminders extends Command
             Log::warning("Gagal mengirim email reminder ke {$student->email}: " . $e->getMessage());
             $this->warn("Gagal kirim ke {$student->email}: {$e->getMessage()}");
             return 'failed';
+        }
+    }
+
+    private function notifyNewActivity($student, string $notifTitle, string $className, string $itemType, string $itemTitle, ?string $description, $publishedAt, string $actionUrl): string
+    {
+        if (empty($student->email)) {
+            return 'no_email';
+        }
+
+        if (Notification::where('user_id', $student->id)->where('title', $notifTitle)->exists()) {
+            return 'duplicate';
+        }
+
+        try {
+            Mail::to($student->email)->send(new NewClassActivityMail(
+                studentName: $student->studentProfile?->full_name ?? $student->username,
+                className: $className,
+                itemType: $itemType,
+                itemTitle: $itemTitle,
+                description: $description,
+                actionUrl: $actionUrl,
+                publishedAt: $publishedAt,
+            ));
+
+            Notification::create([
+                'user_id' => $student->id,
+                'title' => $notifTitle,
+                'message' => "{$itemType} baru '{$itemTitle}' telah diposting di kelas {$className}.",
+            ]);
+
+            return 'sent';
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim email aktivitas baru ke {$student->email}: " . $e->getMessage());
+            $this->warn("Gagal kirim aktivitas baru ke {$student->email}: {$e->getMessage()}");
+            return 'failed';
+        }
+    }
+
+    private function countResult(string $result, int &$sent, int &$missingEmail, int &$duplicate, int &$failed): void
+    {
+        if ($result === 'sent') {
+            $sent++;
+        } elseif ($result === 'no_email') {
+            $missingEmail++;
+        } elseif ($result === 'duplicate') {
+            $duplicate++;
+        } else {
+            $failed++;
         }
     }
 }

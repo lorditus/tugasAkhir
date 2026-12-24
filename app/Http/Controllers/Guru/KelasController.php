@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Guru;
 
 use App\Http\Controllers\Controller;
+use App\Mail\NewClassActivityMail;
 use App\Models\Classroom;
 use App\Models\Notification;
 use App\Models\Material;
@@ -11,6 +12,8 @@ use App\Models\MaterialMedia;
 use App\Models\ClassTeacher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class KelasController extends Controller
@@ -351,7 +354,7 @@ class KelasController extends Controller
     public function storeAnnouncement(Request $request, int $id)
     {
         $teacher = Auth::user();
-        $class = Classroom::with('students')->findOrFail($id);
+        $class = Classroom::with('students.studentProfile')->findOrFail($id);
 
         $isTeacher = $class->classTeachers()->where('teacher_id', $teacher->id)->exists();
         abort_unless($isTeacher, 403);
@@ -370,13 +373,32 @@ class KelasController extends Controller
             'message' => $content,
         ]);
 
-        // 2. Kirim notifikasi ke setiap murid aktif di kelas
+        // 2. Kirim notifikasi aplikasi dan email ke setiap murid di kelas
+        $publishedAt = now();
         foreach ($class->students as $student) {
             Notification::create([
                 'user_id' => $student->id,
                 'title'   => "[Kelas #{$id}] {$title}",
                 'message' => $content,
             ]);
+
+            if (empty($student->email)) {
+                continue;
+            }
+
+            try {
+                Mail::to($student->email)->send(new NewClassActivityMail(
+                    studentName: $student->studentProfile?->full_name ?? $student->username,
+                    className: $class->name,
+                    itemType: 'Pengumuman',
+                    itemTitle: $title,
+                    description: $content,
+                    actionUrl: route('murid.kelas.kelasDetail', $id),
+                    publishedAt: $publishedAt,
+                ));
+            } catch (\Throwable $e) {
+                Log::warning("Gagal mengirim email pengumuman ke {$student->email}: " . $e->getMessage());
+            }
         }
 
         return redirect()->route('guru.kelas.detail', $id)
