@@ -261,7 +261,7 @@ class LatihanController extends Controller
         $totalEarned = 0;
         $totalMax = 0;
 
-        DB::transaction(function () use ($assessment, $attempt, $answers, &$totalEarned, &$totalMax) {
+        DB::transaction(function () use ($student, $assessment, $attempt, $answers, &$totalEarned, &$totalMax) {
             foreach ($assessment->assessmentQuestions as $aq) {
                 $question = $aq->question;
                 if (!$question) continue;
