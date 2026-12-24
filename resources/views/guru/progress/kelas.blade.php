@@ -97,37 +97,42 @@
                         </div>
 
                         <div class="student-info">
-                            <strong>{{ $student['name'] }}</strong>
-                            <span>
-                                Student ID: {{ $student['student_id'] }}
-                            </span>
-                            @if (($student['not_done'] ?? 0) > 0)
-                                <span style="margin-top:5px;color:#64748b;">{{ $student['not_done'] }} latihan belum dikerjakan</span>
-                            @endif
-                            @if (($student['overdue_not_done'] ?? 0) > 0)
-                                <span style="margin-top:4px;color:#b54708;font-weight:600;">{{ $student['overdue_not_done'] }} lewat tenggat tanpa dikerjakan</span>
-                            @endif
-                            @if (($student['late_exercises'] ?? 0) > 0)
-                                <span style="margin-top:4px;color:#b54708;font-weight:600;">{{ $student['late_exercises'] }} dikerjakan terlambat</span>
-                            @endif
-                            @if (($student['not_done'] ?? 0) === 0 && ($student['late_exercises'] ?? 0) === 0)
-                                <span style="margin-top:5px;color:#15803d;">Tidak ada latihan lewat tenggat</span>
-                            @endif
+                            <div class="student-identity">
+                                <strong>{{ $student['name'] }}</strong>
+                                <span>Student ID: {{ $student['student_id'] }}</span>
+                            </div>
+
+                            <div class="student-exercise-stats">
+                                @if (($student['not_done'] ?? 0) > 0)
+                                    <span class="exercise-stat pending"><i class="bi bi-hourglass-split"></i>{{ $student['not_done'] }} belum dikerjakan</span>
+                                @endif
+                                @if (($student['overdue_not_done'] ?? 0) > 0)
+                                    <span class="exercise-stat overdue"><i class="bi bi-calendar-x"></i>{{ $student['overdue_not_done'] }} lewat tenggat</span>
+                                @endif
+                                @if (($student['late_exercises'] ?? 0) > 0)
+                                    <span class="exercise-stat overdue"><i class="bi bi-clock-history"></i>{{ $student['late_exercises'] }} dikerjakan terlambat</span>
+                                @endif
+                                @if (($student['not_done'] ?? 0) === 0 && ($student['late_exercises'] ?? 0) === 0)
+                                    <span class="exercise-stat clear"><i class="bi bi-check-circle"></i>Tidak ada latihan lewat tenggat</span>
+                                @endif
+                            </div>
                         </div>
 
-                        <div class="student-report-status {{ $student['status'] }}">
-                            <span></span>
-                            {{ $student['status'] === 'completed' ? 'Sudah Dibuat' : 'Belum Dibuat' }}
-                        </div>
+                        <div class="student-card-actions">
+                            <div class="student-report-status {{ $student['status'] }}">
+                                <span></span>
+                                {{ $student['status'] === 'completed' ? 'Rapor sudah dibuat' : 'Rapor belum dibuat' }}
+                            </div>
 
-                        <a href="{{ route('guru.progress.report', [
-                            'classId' => $class['id'],
-                            'studentId' => $student['id'],
-                        ]) }}"
-                            class="student-report-link"
-                            title="Buka laporan murid">
-                            <i class="bi bi-book-half"></i>
-                        </a>
+                            <a href="{{ route('guru.progress.report', [
+                                'classId' => $class['id'],
+                                'studentId' => $student['id'],
+                            ]) }}" class="student-report-link" title="Buka laporan murid">
+                                <i class="bi bi-book-half"></i>
+                                <span>Lihat rapor</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
                 @endforeach
             </div>

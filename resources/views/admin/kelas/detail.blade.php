@@ -17,20 +17,19 @@
         <div class="admin-class-overview-info">
             <span class="section-label">MANAJEMEN RUANG KELAS</span>
             <div class="admin-class-title-row">
-                <h2>{{ $classroom->name }}</h2>
-                <span class="admin-class-level">CEFR {{ $classroom->level }}</span>
-                <span class="admin-badge {{ $classroom->status === 'active' ? 'badge-status-active' : 'badge-status-archived' }}">
-                    <i class="bi {{ $classroom->status === 'active' ? 'bi-circle-fill' : 'bi-circle' }} me-1" style="font-size: 8px;"></i>
-                    {{ $classroom->status === 'active' ? 'Kelas Aktif' : 'Arsip' }}
-                </span>
+                <div class="admin-class-title-main">
+                    <h2>{{ $classroom->name }}</h2>
+                    <span class="admin-class-level">CEFR {{ $classroom->level }}</span>
+                    <span class="admin-badge {{ $classroom->status === 'active' ? 'badge-status-active' : 'badge-status-archived' }}">
+                        <i class="bi {{ $classroom->status === 'active' ? 'bi-circle-fill' : 'bi-circle' }} me-1" style="font-size: 8px;"></i>
+                        {{ $classroom->status === 'active' ? 'Kelas Aktif' : 'Arsip' }}
+                    </span>
+                </div>
+                <strong class="admin-class-code" title="Kode kelas">{{ $classroom->class_code }}</strong>
             </div>
-            <div class="admin-class-meta">
-                <span class="admin-class-code-label">Kode Kelas</span>
-                <strong class="admin-class-code">{{ $classroom->class_code }}</strong>
-                @if ($classroom->description)
-                    <span class="admin-class-description">{{ $classroom->description }}</span>
-                @endif
-            </div>
+            @if ($classroom->description)
+                <p class="admin-class-description">{{ $classroom->description }}</p>
+            @endif
         </div>
 
         <div class="admin-header-actions admin-class-overview-actions">

@@ -65,15 +65,16 @@
 }
 
 .admin-class-overview {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
     gap: 28px;
-    margin-bottom: 28px;
+    margin-bottom: 38px;
 }
 
 .admin-class-overview-info {
     min-width: 0;
+    width: 100%;
 }
 
 .admin-class-overview-info > .section-label {
@@ -88,8 +89,16 @@
 .admin-class-title-row {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.admin-class-title-main {
+    display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 10px 12px;
+    min-width: 0;
 }
 
 .admin-class-title-row h2 {
@@ -127,32 +136,41 @@
 }
 
 .admin-class-code {
-    padding: 3px 8px;
-    border-radius: 5px;
-    background: #eee8e0;
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border: 1px solid #e6dfd4;
+    border-radius: 8px;
+    background: #fff;
     color: var(--admin-black);
     font-family: monospace;
     font-size: 12px;
+    letter-spacing: .3px;
 }
 
 .admin-class-description {
-    max-width: 620px;
+    max-width: 760px;
+    margin: 12px 0 0;
     overflow-wrap: anywhere;
+    color: var(--admin-gray);
+    font-size: 14px;
+    line-height: 1.55;
 }
 
 .admin-class-overview-actions {
     flex-shrink: 0;
+    align-self: end;
 }
 
 .admin-class-stat-grid {
-    margin-bottom: 30px;
+    margin-bottom: 36px;
 }
 
 @media (max-width: 760px) {
     .admin-class-overview {
-        align-items: stretch;
-        flex-direction: column;
-        gap: 16px;
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 20px;
+        margin-bottom: 30px;
     }
 
     .admin-class-overview-actions,
@@ -162,6 +180,20 @@
 
     .admin-class-title-row h2 {
         font-size: 26px;
+    }
+
+    .admin-class-title-row {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .admin-class-title-main {
+        align-items: flex-start;
+    }
+
+    .admin-class-code {
+        align-self: flex-end;
     }
 }
 
