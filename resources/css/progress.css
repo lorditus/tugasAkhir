@@ -1138,6 +1138,12 @@
     border-radius: 15px;
 }
 
+.report-edit-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+}
+
 .report-note-box textarea {
     width: 100%;
 
@@ -1384,6 +1390,11 @@
 
     .report-header-actions button {
         flex: 1;
+    }
+
+    .report-edit-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
     }
 
     .report-identity-card {

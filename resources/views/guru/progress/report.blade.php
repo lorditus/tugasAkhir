@@ -28,9 +28,6 @@
 
             <div class="report-header-actions" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
                 <button type="button" class="secondary-button" onclick="printRaporPdf()" style="margin: 0; height: 42px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;">Cetak / Unduh PDF Rapor</button>
-                @unless ($isAdmin)
-                    <button type="button" class="primary-button" onclick="document.getElementById('noteForm').submit()" style="margin: 0; height: 42px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;">Simpan Report</button>
-                @endunless
             </div>
         </section>
 
@@ -247,7 +244,7 @@
             <form id="noteForm" action="{{ route('guru.progress.report.simpan', ['classId' => $class->id, 'studentId' => $student['id']]) }}" method="POST">
                 @csrf
                 <div class="report-note-box" style="display: flex; flex-direction: column; gap: 16px;">
-                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px;">
+                    <div class="report-edit-fields">
                         <div>
                             <label style="display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px;">Judul Laporan</label>
                             <input type="text" id="inputReportTitle" name="title" value="{{ old('title', $student['title']) }}" required
@@ -291,7 +288,7 @@
                         </span>
 
                         <button type="submit" class="primary-button">
-                            Simpan Catatan ke DB
+                            Simpan Laporan
                         </button>
                     </div>
                 </div>
