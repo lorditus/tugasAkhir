@@ -783,4 +783,39 @@
         display: block;
         margin-bottom: 6px !important;
     }
+
+    .vocabulary-page .vocabulary-material-heading {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 10px;
+    }
+
+    .vocabulary-page .vocabulary-material-heading > div:nth-child(2) {
+        min-width: 0;
+        flex-basis: auto;
+    }
+
+    .vocabulary-page .vocabulary-material-count {
+        align-self: start;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .vocabulary-page .vocabulary-card-main {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .vocabulary-page .vocabulary-card-main > .vocabulary-word-info {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .vocabulary-page .vocabulary-card-main > .vocabulary-audio-button {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 100%;
+        margin: 4px 0 0 auto;
+    }
 }
