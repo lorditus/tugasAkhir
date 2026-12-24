@@ -23,7 +23,7 @@
 
         $upcomingItems = collect();
         foreach ($latihan as $ex) {
-            if (empty($ex['is_completed'])) {
+            if (empty($ex['is_completed']) && empty($ex['is_expired'])) {
                 $upcomingItems->push([
                     'title' => $ex['title'],
                     'meta'  => ($ex['type'] ?? 'Latihan') . ' · ' . ($ex['questions'] ?? 0) . ' soal',
@@ -47,6 +47,12 @@
     @endphp
 
     <div class="murid-dashboard kelas-detail-page">
+        @if (session('error'))
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
         <a href="{{ route('murid.kelas.index') }}" class="kd-back-link">
             <i class="bi bi-arrow-left me-1"></i>
             Kembali ke Kelas Saya
@@ -237,11 +243,22 @@
                                                         Kerjakan Ulang <i class="bi bi-arrow-repeat ms-1"></i>
                                                     </a>
                                                 @endif
+                                            @if (!empty($ex['is_expired']))
+                                                <span class="kd-work-action" aria-disabled="true" style="opacity:.65;cursor:not-allowed;">
+                                                    Tenggat latihan lewat
+                                                </span>
+                                            @endif
+                                            @else
+                                            @if (!empty($ex['is_expired']))
+                                                <span class="kd-work-action" aria-disabled="true" style="opacity:.65;cursor:not-allowed;">
+                                                    Tenggat latihan lewat
+                                                </span>
                                             @else
                                                 <a href="{{ route('murid.kelas.latihanDetail', ['id' => $kelas['id'], 'latihanId' => $ex['id']]) }}"
                                                     class="kd-work-action">
                                                     Kerjakan <i class="bi bi-arrow-right ms-1"></i>
                                                 </a>
+                                            @endif
                                             @endif
                                         </div>
                                     </div>

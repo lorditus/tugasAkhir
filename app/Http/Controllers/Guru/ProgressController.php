@@ -114,8 +114,12 @@ class ProgressController extends Controller
                 'material'   => $assessment->material?->title ?? 'Materi Kelas',
                 'attempt'      => $attempt,
                 'score'        => $attempt ? round($attempt->score) : null,
-                'status'       => $attempt ? 'Selesai' : 'Belum Selesai',
-                'status_class' => $attempt ? 'completed' : 'pending',
+                'status'       => $attempt && $attempt->submitted_at && $assessment->deadline && $attempt->submitted_at->gt($assessment->deadline)
+                    ? 'Dikerjakan Terlambat'
+                    : ($attempt ? 'Selesai' : 'Belum Selesai'),
+                'status_class' => $attempt && $attempt->submitted_at && $assessment->deadline && $attempt->submitted_at->gt($assessment->deadline)
+                    ? 'late'
+                    : ($attempt ? 'completed' : 'pending'),
                 'submitted_at' => $attempt?->submitted_at ? $attempt->submitted_at->format('d M Y') : null,
             ];
         });
@@ -134,8 +138,12 @@ class ProgressController extends Controller
                 'material'     => 'Upload Berkas',
                 'submission'   => $sub,
                 'score'        => $sub && $sub->score !== null ? round($sub->score) : null,
-                'status'       => $sub ? ($sub->isGraded() ? 'Dinilai' : 'Menunggu Nilai') : 'Belum Kumpul',
-                'status_class' => $sub && $sub->isGraded() ? 'completed' : 'pending',
+                'status'       => $sub && $sub->submitted_at && $assignment->deadline && $sub->submitted_at->gt($assignment->deadline)
+                    ? 'Dikumpulkan Terlambat'
+                    : ($sub ? ($sub->isGraded() ? 'Dinilai' : 'Menunggu Nilai') : 'Belum Kumpul'),
+                'status_class' => $sub && $sub->submitted_at && $assignment->deadline && $sub->submitted_at->gt($assignment->deadline)
+                    ? 'late'
+                    : ($sub && $sub->isGraded() ? 'completed' : 'pending'),
                 'submitted_at' => $sub?->submitted_at ? date('d M Y', strtotime($sub->submitted_at)) : null,
             ];
         });

@@ -59,6 +59,9 @@ class LatihanController extends Controller
                     'durasi'          => $assessment->duration_minutes ?? 15,
                     'tenggat'         => $assessment->deadline ? date('Y-m-d H:i', strtotime($assessment->deadline)) : '2026-12-31 23:59',
                     'status'          => $status,
+                    'terlambat'       => $latestAttempt?->submitted_at && $assessment->deadline
+                        ? $latestAttempt->submitted_at->gt($assessment->deadline)
+                        : false,
                     'percobaan'       => $assessment->max_attempts === 0 || $assessment->max_attempts === null ? 'Bisa diulang' : $assessment->max_attempts . ' kesempatan',
                     'nilai'           => $latestAttempt?->score ? round($latestAttempt->score) : null,
                     'tanggal_selesai' => $latestAttempt?->submitted_at ? date('d M Y', strtotime($latestAttempt->submitted_at)) : null,
@@ -91,6 +94,9 @@ class LatihanController extends Controller
                     'durasi'          => 60,
                     'tenggat'         => $assignment->deadline ? date('Y-m-d H:i', strtotime($assignment->deadline)) : '2026-12-31 23:59',
                     'status'          => $status,
+                    'terlambat'       => $submission?->submitted_at && $assignment->deadline
+                        ? $submission->submitted_at->gt($assignment->deadline)
+                        : false,
                     'percobaan'       => 'Upload ' . ($assignment->allowed_file_types ?? 'Berkas'),
                     'nilai'           => $submission && $submission->score !== null ? round($submission->score) : null,
                     'tanggal_selesai' => $submission?->submitted_at ? date('d M Y', strtotime($submission->submitted_at)) : null,
@@ -160,6 +166,20 @@ class LatihanController extends Controller
             ->whereNotNull('submitted_at')
             ->latest('id')
             ->first();
+
+        // Tutup latihan setelah tenggat. Hasil yang sudah dikumpulkan tetap bisa dibuka.
+        if ($assessment->deadline && now()->isAfter($assessment->deadline) && $request->query('mode') !== 'review') {
+            if ($latestSubmittedAttempt) {
+                return redirect()->route('murid.kelas.latihanDetail', [
+                    'id' => $classId,
+                    'latihanId' => $latihanId,
+                    'mode' => 'review',
+                ])->with('error', 'Tenggat latihan sudah lewat. Kamu hanya bisa melihat hasil yang sudah dikumpulkan.');
+            }
+
+            return redirect()->route('murid.kelas.kelasDetail', $classId)
+                ->with('error', 'Latihan sudah melewati tenggat dan tidak bisa dikerjakan lagi.');
+        }
 
         $isReview = false;
         $studentAnswers = collect();
@@ -235,6 +255,11 @@ class LatihanController extends Controller
             ->where('status', 'active')
             ->exists();
         abort_unless($isMember, 403, 'Anda tidak terdaftar di kelas ini.');
+
+        if ($assessment->deadline && now()->isAfter($assessment->deadline)) {
+            return redirect()->route('murid.kelas.kelasDetail', $classId)
+                ->with('error', 'Tenggat latihan sudah lewat. Jawaban tidak dapat dikumpulkan.');
+        }
 
         $maxAttempts = $assessment->activity_type === 'quiz'
             ? 1

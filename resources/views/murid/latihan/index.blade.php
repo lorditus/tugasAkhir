@@ -147,7 +147,8 @@
                                     } catch (\Exception $e) {
                                         $tenggat = \Carbon\Carbon::now()->addDays(7);
                                     }
-                                    $terlambat = $aktivitas['status'] !== 'selesai' && $tenggat->isPast();
+                                    $terlambat = ($aktivitas['terlambat'] ?? false)
+                                        || ($aktivitas['status'] !== 'selesai' && $tenggat->isPast());
 
                                     $statusTampil = $terlambat ? 'terlambat' : $aktivitas['status'];
 
@@ -155,7 +156,9 @@
                                         'belum' => 'Belum dikerjakan',
                                         'proses' => ($isTask ? 'Menunggu Penilaian' : 'Sedang dikerjakan'),
                                         'selesai' => 'Selesai',
-                                        'terlambat' => 'Terlambat',
+                                        'terlambat' => $aktivitas['status'] === 'selesai'
+                                            ? ($isTask ? 'Dikumpulkan Terlambat' : 'Dikerjakan Terlambat')
+                                            : (($isTask && ($aktivitas['terlambat'] ?? false)) ? 'Dikumpulkan Terlambat' : 'Tenggat Lewat'),
                                     ][$statusTampil];
                                 @endphp
 
@@ -210,7 +213,17 @@
                                             @endif
                                         </div>
 
-                                        @if ($aktivitas['status'] === 'selesai')
+                                        @if ($terlambat && ($aktivitas['terlambat'] ?? false))
+                                            <div class="latihan-completed-info">
+                                                <span>
+                                                    <i data-lucide="clock-alert"></i>
+                                                    {{ $isTask ? 'Dikumpulkan terlambat' : 'Dikerjakan terlambat' }} {{ $aktivitas['tanggal_selesai'] }}
+                                                </span>
+                                                @if ($aktivitas['nilai'] !== null)
+                                                    <strong>Nilai: {{ $aktivitas['nilai'] }}</strong>
+                                                @endif
+                                            </div>
+                                        @elseif ($aktivitas['status'] === 'selesai')
                                             <div class="latihan-completed-info">
                                                 <span>
                                                     <i data-lucide="calendar-check"></i>
@@ -244,6 +257,10 @@
                                                 Lihat hasil
                                                 <i data-lucide="arrow-up-right"></i>
                                             </a>
+                                        @elseif ($terlambat && !$isTask)
+                                            <span class="latihan-action-button is-secondary" aria-disabled="true" style="opacity:.6;cursor:not-allowed;">
+                                                Tenggat lewat
+                                            </span>
                                         @else
                                             <a href="{{ $aktivitas['url'] }}"
                                                class="latihan-action-button" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">

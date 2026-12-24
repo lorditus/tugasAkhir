@@ -843,6 +843,11 @@
     color: #5d8a67;
 }
 
+.report-status.late {
+    background: #fff1e8;
+    color: #b54708;
+}
+
 
 /* =========================
    MATERIAL

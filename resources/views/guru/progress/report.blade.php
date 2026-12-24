@@ -134,6 +134,9 @@
                                 </td>
                                 <td>
                                     <strong>{{ $item['title'] }}</strong>
+                                    @if (!empty($item['status']))
+                                        <span class="report-status {{ $item['status_class'] ?? 'pending' }}">{{ $item['status'] }}</span>
+                                    @endif
                                     @if (!empty($item['material']) && $item['material'] !== '-')
                                         <small class="d-block text-muted">{{ $item['material'] }}</small>
                                     @endif
@@ -191,6 +194,9 @@
                                 </td>
                                 <td>
                                     <strong>{{ $item['title'] }}</strong>
+                                    @if (!empty($item['status']))
+                                        <span class="report-status {{ $item['status_class'] ?? 'pending' }}">{{ $item['status'] }}</span>
+                                    @endif
                                     @if (!empty($item['material']) && $item['material'] !== '-')
                                         <small class="d-block text-muted">{{ $item['material'] }}</small>
                                     @endif

@@ -9,6 +9,10 @@
     $showKeyAnswers = !empty($showCorrect);
     $studentAnswersMap = $studentAnswers ?? collect();
     $scoreVal = round($attempt?->score ?? 0);
+    $attemptWasLate = $isReviewMode
+        && $attempt?->submitted_at
+        && $assessment->deadline
+        && $attempt->submitted_at->gt($assessment->deadline);
 @endphp
 
 <div class="murid-dashboard kl-page">
@@ -32,6 +36,9 @@
             <span><i class="bi bi-card-text me-1"></i> {{ $assessment->assessmentQuestions->count() }} soal</span>
             <span><i class="bi bi-stopwatch me-1"></i> {{ $assessment->duration_minutes ?? 15 }} menit @if(!$isReviewMode) (<span id="klHeroTimer">--:--</span>) @endif</span>
             <span><i class="bi bi-arrow-repeat me-1"></i> {{ $isReviewMode ? 'Selesai (' . ($completedAttempts ?? 1) . 'x percobaan)' : 'Percobaan ke-' . ($attempt->attempt_number ?? 1) }}</span>
+            @if ($attemptWasLate)
+                <span style="color:#b54708;font-weight:700;"><i class="bi bi-clock-history me-1"></i> Dikerjakan Terlambat</span>
+            @endif
         </div>
     </header>
 

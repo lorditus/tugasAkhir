@@ -175,7 +175,8 @@ class KelasController extends Controller
             $completedCount = $attemptsForEx->count();
             $attempt = $attemptsForEx->last();
             $maxAttempts = (int) ($a->max_attempts ?? 0);
-            $canRetry = $maxAttempts === 0 || $completedCount < $maxAttempts;
+            $isExpired = $a->deadline && now()->isAfter($a->deadline);
+            $canRetry = !$isExpired && ($maxAttempts === 0 || $completedCount < $maxAttempts);
 
             $typeLabel = match ($a->activity_type) {
                 'quiz'       => 'Quiz',
@@ -194,6 +195,8 @@ class KelasController extends Controller
                 'status'             => $attempt ? 'Selesai (Nilai: ' . round($attempt->score) . ')' : ($maxAttempts === 1 ? '1 kesempatan' : 'Bisa diulang'),
                 'date'               => $a->created_at?->format('d F Y') ?? 'Baru',
                 'raw_created_at'     => $a->created_at,
+                'deadline'           => $a->deadline,
+                'is_expired'         => (bool) $isExpired,
                 'is_completed'       => $completedCount > 0,
                 'can_retry'          => $canRetry,
                 'completed_attempts' => $completedCount,
@@ -214,7 +217,9 @@ class KelasController extends Controller
                 'max_size'       => ($t->max_file_size_mb ?? 10) . ' MB',
                 'raw_created_at' => $t->created_at,
                 'is_submitted'   => (bool) $sub,
-                'status'         => $sub ? ($sub->isGraded() ? 'Dinilai: ' . round($sub->score) . '/' . round($t->max_points) : 'Menunggu Penilaian') : 'Belum Dikumpulkan',
+                'status'         => $sub && $sub->submitted_at && $t->deadline && $sub->submitted_at->gt($t->deadline)
+                    ? 'Dikumpulkan Terlambat'
+                    : ($sub ? ($sub->isGraded() ? 'Dinilai: ' . round($sub->score) . '/' . round($t->max_points) : 'Menunggu Penilaian') : 'Belum Dikumpulkan'),
             ];
         })->toArray();
 

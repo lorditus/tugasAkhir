@@ -4,6 +4,12 @@
 @section('page-title', 'Pengumpulan Tugas')
 
 @section('content')
+@php
+    $submissionWasLate = !empty($mySubmission)
+        && !empty($task['deadline'])
+        && !empty($mySubmission['submitted_at'])
+        && \Carbon\Carbon::parse($mySubmission['submitted_at'])->gt(\Carbon\Carbon::parse($task['deadline']));
+@endphp
 
 @if (session('success'))
     <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 rounded-3 mb-4" role="alert">
@@ -93,7 +99,12 @@
                 <section style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
                         <h3 style="margin:0;font-size:17px;font-weight:700;color:#111827;">Berkas yang Dikumpulkan</h3>
-                        @if ($mySubmission['status'] === 'graded')
+                        @if ($submissionWasLate)
+                            <span style="background:#fff7ed;color:#c2410c;padding:5px 12px;border-radius:20px;font-size:12.5px;font-weight:700;">
+                                <i class="bi bi-clock-history me-1"></i> Dikumpulkan Terlambat
+                                @if ($mySubmission['status'] === 'graded') · Sudah Dinilai @endif
+                            </span>
+                        @elseif ($mySubmission['status'] === 'graded')
                             <span style="background:#dcfce7;color:#15803d;padding:5px 12px;border-radius:20px;font-size:12.5px;font-weight:700;">
                                 <i class="bi bi-check-circle-fill me-1"></i> Sudah Dinilai: {{ $mySubmission['score'] }}/{{ $task['total_points'] ?? 100 }}
                             </span>
@@ -239,8 +250,8 @@
                     <div style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #f3f4f6;">
                         <span style="color:#6b7280;">Status</span>
                         @if (!empty($mySubmission))
-                            <strong style="color:{{ $mySubmission['status'] === 'graded' ? '#15803d' : '#0284c7' }};">
-                                {{ $mySubmission['status'] === 'graded' ? 'Sudah Dinilai' : 'Sudah Dikumpulkan' }}
+                            <strong style="color:{{ $submissionWasLate ? '#c2410c' : ($mySubmission['status'] === 'graded' ? '#15803d' : '#0284c7') }};">
+                                {{ $submissionWasLate ? 'Dikumpulkan Terlambat' : ($mySubmission['status'] === 'graded' ? 'Sudah Dinilai' : 'Sudah Dikumpulkan') }}
                             </strong>
                         @else
                             <strong style="color:#eab308;">Belum Mengumpulkan</strong>
