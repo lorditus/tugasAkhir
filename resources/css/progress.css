@@ -365,10 +365,11 @@
 
 .progress-student-section {
     margin-top: 0;
-    padding-top: 42px;
+    padding-top: 0;
 }
 
 .progress-student-header {
+    padding-top: 38px;
     margin-bottom: 18px;
 }
 
@@ -1306,7 +1307,11 @@
 @media (max-width: 600px) {
 
     .progress-student-section {
-        padding-top: 32px;
+        padding-top: 0;
+    }
+
+    .progress-student-header {
+        padding-top: 30px;
     }
 
     .progress-class-summary-stats {

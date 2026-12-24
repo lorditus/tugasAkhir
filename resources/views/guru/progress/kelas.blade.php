@@ -129,7 +129,7 @@
                                 'studentId' => $student['id'],
                             ]) }}" class="student-report-link" title="Buka laporan murid">
                                 <i class="bi bi-book-half"></i>
-                                <span>Lihat saja</span>
+                                <span>Lihat</span>
                             </a>
                         </div>
                     </div>
