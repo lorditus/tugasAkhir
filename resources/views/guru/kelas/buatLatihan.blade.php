@@ -731,10 +731,10 @@
                         <div class="bl-q-card"
                              id="qcard-{{ $q['id'] }}"
                              data-qid="{{ $q['id'] }}"
-                             data-bank="{{ $q['bank_id'] }}"
+                             data-bank="{{ $q->question_bank_id }}"
                              data-text="{{ mb_strtolower($q['question']) }}"
                              data-type="{{ $q['type'] }}"
-                             data-default="{{ $q['default_points'] }}"
+                             data-default="{{ $q['points'] ?? 10 }}"
                              onclick="toggleQuestion('{{ $q['id'] }}', event)">
 
                             {{-- Checkbox indicator --}}
@@ -760,9 +760,10 @@
                                 <input type="number"
                                        class="bl-q-points-input form-control"
                                        id="pts-{{ $q['id'] }}"
-                                       value="{{ $q['default_points'] }}"
+                                       value="{{ $q['points'] ?? 10 }}"
                                        min="0"
                                        max="1000"
+                                       step="0.01"
                                        onclick="event.stopPropagation()"
                                        oninput="recalcTotal()">
                             </div>
@@ -862,15 +863,31 @@
         toggleSubmit();
     };
 
+    // Blank means the question's bank weight (normally 10); an explicit 0 stays 0.
+    function getQuestionPoints(qid) {
+        const input = document.getElementById('pts-' + qid);
+        const card = document.getElementById('qcard-' + qid);
+        const parsedDefault = Number(card?.dataset.default);
+        const defaultPoints = Number.isFinite(parsedDefault) ? parsedDefault : 10;
+
+        if (!input || input.value.trim() === '') return defaultPoints;
+
+        const points = Number(input.value);
+        return Number.isFinite(points) && points >= 0 ? points : 0;
+    }
+
+    function formatPoints(points) {
+        return Number.isInteger(points) ? String(points) : points.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    }
+
     // ── Recalculate total points ────────────────────────────
     window.recalcTotal = function () {
         let total = 0;
         selectedIds.forEach(qid => {
-            const inp = document.getElementById('pts-' + qid);
-            if (inp) total += Math.max(0, parseInt(inp.value, 10) || 0);
+            total += getQuestionPoints(qid);
         });
-        document.getElementById('displayTotal').textContent = total;
-        document.getElementById('hTotalPoints').value       = total;
+        document.getElementById('displayTotal').textContent = formatPoints(total);
+        document.getElementById('hTotalPoints').value       = total.toFixed(2);
     };
 
     // ── Rebuild sidebar selected-questions list ─────────────
@@ -887,13 +904,12 @@
         selectedIds.forEach(qid => {
             const card = document.getElementById('qcard-' + qid);
             const text = card ? card.querySelector('.bl-q-text').textContent.trim() : qid;
-            const pts  = document.getElementById('pts-' + qid);
-            const ptsVal = pts ? (parseInt(pts.value, 10) || 0) : 0;
+            const ptsVal = getQuestionPoints(qid);
 
             html += `
                 <div class="bl-sel-item" id="sel-item-${qid}">
                     <span class="bl-sel-item-text" title="${escHtml(text)}">${escHtml(text)}</span>
-                    <span class="bl-sel-item-pts">${ptsVal} poin</span>
+                    <span class="bl-sel-item-pts">${formatPoints(ptsVal)} poin</span>
                     <button class="bl-sel-remove"
                             title="Hapus"
                             onclick="removeQuestion('${qid}')">✕</button>
@@ -1007,7 +1023,7 @@
             const ptsInp = document.createElement('input');
             ptsInp.type  = 'hidden';
             ptsInp.name  = 'question_points[' + qid + ']';
-            ptsInp.value = parseInt(document.getElementById('pts-' + qid)?.value || 0);
+            ptsInp.value = getQuestionPoints(qid).toFixed(2);
             container.appendChild(ptsInp);
         });
 

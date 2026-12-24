@@ -34,6 +34,6 @@ class AssessmentQuestion extends Model
     /** Poin efektif: points_override jika diset, fallback ke question.points */
     public function getEffectivePointsAttribute(): float
     {
-        return $this->points_override ?? ($this->question->points ?? 0);
+        return (float) ($this->points_override ?? $this->points ?? $this->question?->points ?? 0);
     }
 }

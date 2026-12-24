@@ -16,6 +16,7 @@ class Assessment extends Model
         'title',
         'description',
         'activity_type',   // exercise | quiz | assessment
+        'total_points',
         'deadline',
         'duration_minutes',
         'max_attempts',
@@ -83,7 +84,7 @@ class Assessment extends Model
             ->with('question')
             ->get()
             ->sum(function ($aq) {
-                return $aq->points_override ?? $aq->question->points ?? 0;
+                return $aq->points_override ?? $aq->points ?? $aq->question?->points ?? 0;
             });
     }
 

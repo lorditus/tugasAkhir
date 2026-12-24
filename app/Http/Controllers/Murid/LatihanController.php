@@ -266,7 +266,7 @@ class LatihanController extends Controller
                 $question = $aq->question;
                 if (!$question) continue;
 
-                $effectivePoints = (float) ($aq->points ?? $question->points ?? 1);
+                $effectivePoints = (float) ($aq->points_override ?? $aq->points ?? $question->points ?? 0);
                 $totalMax += $effectivePoints;
 
                 $userAnswer = $answers[$question->id] ?? null;
@@ -328,7 +328,8 @@ class LatihanController extends Controller
             }
 
             // Hitung skor akhir skala 100
-            $finalScore = $totalMax > 0 ? round(($totalEarned / $totalMax) * 100, 2) : 100.00;
+            // A zero-point legacy assessment must never grant a perfect score.
+            $finalScore = $totalMax > 0 ? round(($totalEarned / $totalMax) * 100, 2) : 0.00;
 
             $attempt->update([
                 'score'         => $finalScore,

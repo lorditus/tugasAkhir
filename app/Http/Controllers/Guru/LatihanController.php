@@ -89,15 +89,19 @@ class LatihanController extends Controller
             'selected_questions.min'      => 'Pilih minimal 1 soal dari bank soal.',
         ]);
 
-        $assessment = DB::transaction(function () use ($validated, $classId, $teacher) {
-            $totalPoints = 0;
-            foreach ($validated['selected_questions'] as $qid) {
-                $p = isset($validated['question_points'][$qid]) && $validated['question_points'][$qid] !== '' 
-                    ? (float) $validated['question_points'][$qid] 
-                    : 10.0;
-                $totalPoints += $p;
-            }
+        $questionPoints = $validated['question_points'] ?? [];
+        $totalPoints = collect($validated['selected_questions'])->sum(function ($questionId) use ($questionPoints) {
+            $input = $questionPoints[$questionId] ?? null;
+            return $input === null || $input === '' ? 10.0 : (float) $input;
+        });
 
+        if ($totalPoints <= 0) {
+            return back()->withInput()->withErrors([
+                'question_points' => 'Total bobot poin harus lebih dari 0. Isi bobot soal atau kosongkan agar memakai bobot default 10 poin.',
+            ]);
+        }
+
+        $assessment = DB::transaction(function () use ($validated, $questionPoints, $totalPoints, $classId, $teacher) {
             $deadlineVal = !empty($validated['deadline']) ? date('Y-m-d H:i:s', strtotime($validated['deadline'])) : null;
 
             $assessment = Assessment::create([
@@ -106,7 +110,7 @@ class LatihanController extends Controller
                 'title'                => $validated['title'],
                 'description'          => $validated['description'] ?? null,
                 'activity_type'        => $validated['activity_type'],
-                'total_points'         => $totalPoints > 0 ? $totalPoints : 100.00,
+                'total_points'         => $totalPoints,
                 'duration_minutes'     => $validated['duration_minutes'] ?? 15,
                 'max_attempts'         => $validated['max_attempts'] ?? 0,
                 'show_correct_answers' => $validated['show_correct_answers'] ?? true,
@@ -115,9 +119,8 @@ class LatihanController extends Controller
             ]);
 
             foreach ($validated['selected_questions'] as $order => $questionId) {
-                $points = isset($validated['question_points'][$questionId]) && $validated['question_points'][$questionId] !== ''
-                    ? (float) $validated['question_points'][$questionId]
-                    : 10.0;
+                $inputPoints = $questionPoints[$questionId] ?? null;
+                $points = $inputPoints === null || $inputPoints === '' ? 10.0 : (float) $inputPoints;
 
                 AssessmentQuestion::create([
                     'assessment_id'  => $assessment->id,
