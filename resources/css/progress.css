@@ -364,7 +364,8 @@
 ========================= */
 
 .progress-student-section {
-    margin-top: 64px;
+    margin-top: 0;
+    padding-top: 64px;
 }
 
 .progress-student-header {
@@ -1302,6 +1303,10 @@
 }
 
 @media (max-width: 600px) {
+
+    .progress-student-section {
+        padding-top: 38px;
+    }
 
     .progress-class-summary-stats {
         flex-wrap: wrap;
