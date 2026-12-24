@@ -14,6 +14,14 @@
         </div>
     @endif
 
+    @if ($errors->has('media_file'))
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 rounded-3 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+            <span class="fw-semibold">Gagal menyimpan materi: {{ $errors->first('media_file') }}</span>
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     {{-- CLASS HEADER --}}
     <section class="class-detail-header d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3 mb-4">
 
@@ -795,7 +803,7 @@
                                 <input type="checkbox" name="allowed_types[]" value="DOCX" checked> Dokumen Word (.docx)
                             </label>
                             <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-                                <input type="checkbox" name="allowed_types[]" value="MP3" checked> Audio Suara (.mp3, .wav)
+                                <input type="checkbox" name="allowed_types[]" value="MP3"> Audio Suara (.mp3, .wav)
                             </label>
                             <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
                                 <input type="checkbox" name="allowed_types[]" value="JPG/PNG"> Gambar/Foto (.jpg, .png)

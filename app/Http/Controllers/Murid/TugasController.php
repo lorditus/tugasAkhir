@@ -56,16 +56,28 @@ class TugasController extends Controller
         if (empty($allowedTypes)) {
             $allowedTypes = ['PDF', 'DOCX', 'DOC', 'PPT', 'PPTX', 'ZIP', 'JPG', 'PNG'];
         }
-        $allowedMimes = $this->mimeFromTypes($allowedTypes);
+        $allowedExtensions = $task->allowed_extensions_array;
+        if (empty($allowedExtensions)) {
+            return back()->withErrors([
+                'file' => 'Guru belum menentukan format berkas yang valid untuk tugas ini.',
+            ]);
+        }
 
         $maxSizeKb = ($task->max_file_size_mb ?: 10) * 1024;
 
         $validated = $request->validate([
-            'file'  => ['required', 'file', 'max:' . $maxSizeKb, 'mimes:' . implode(',', $allowedMimes)],
+            'file'  => [
+                'required',
+                'file',
+                'max:' . $maxSizeKb,
+                'extensions:' . implode(',', $allowedExtensions),
+                'mimes:' . implode(',', $allowedExtensions),
+            ],
             'notes' => ['nullable', 'string', 'max:1000'],
         ], [
             'file.required' => 'Pilih berkas untuk dikumpulkan.',
-            'file.mimes'    => 'Format berkas tidak diizinkan. Format yang diizinkan: ' . implode(', ', $allowedTypes),
+            'file.extensions' => 'Format berkas tidak diizinkan. Format yang diizinkan: ' . implode(', ', $allowedTypes),
+            'file.mimes'      => 'Isi berkas tidak sesuai dengan formatnya. Format yang diizinkan: ' . implode(', ', $allowedTypes),
             'file.max'      => 'Ukuran berkas melebihi batas ' . ($task->max_file_size_mb ?: 10) . ' MB.',
         ]);
 
@@ -102,37 +114,4 @@ class TugasController extends Controller
         return back()->with('success', 'Tugas berhasil dikumpulkan!' . ($isLate ? ' (Terkirim Terlambat)' : ''));
     }
 
-    /** Map tipe file ke mime type Laravel */
-    private function mimeFromTypes(array $types): array
-    {
-        $map = [
-            'PDF'  => ['pdf'],
-            'DOCX' => ['docx'],
-            'DOC'  => ['doc'],
-            'PPT'  => ['ppt'],
-            'PPTX' => ['pptx'],
-            'MP3'  => ['mp3'],
-            'WAV'  => ['wav'],
-            'M4A'  => ['m4a'],
-            'MP4'  => ['mp4'],
-            'JPG'  => ['jpg', 'jpeg'],
-            'JPEG' => ['jpg', 'jpeg'],
-            'PNG'  => ['png'],
-            'ZIP'  => ['zip'],
-            'RAR'  => ['rar'],
-            'TXT'  => ['txt'],
-        ];
-
-        $mimes = [];
-        foreach ($types as $type) {
-            $upper = strtoupper(trim($type));
-            if (isset($map[$upper])) {
-                $mimes = array_merge($mimes, $map[$upper]);
-            } else {
-                $mimes[] = strtolower($upper);
-            }
-        }
-
-        return array_unique($mimes) ?: ['pdf', 'docx', 'doc', 'jpg', 'png', 'zip'];
-    }
 }

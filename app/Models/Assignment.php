@@ -57,4 +57,38 @@ class Assignment extends Model
         }
         return array_map('trim', explode(',', strtoupper($this->allowed_file_types)));
     }
+
+    /** Ekstensi file konkret untuk validasi upload dan file picker. */
+    public function getAllowedExtensionsArrayAttribute(): array
+    {
+        $types = $this->allowed_types_array;
+        if (empty($types)) {
+            $types = ['PDF', 'DOCX', 'DOC', 'PPT', 'PPTX', 'ZIP', 'JPG', 'PNG'];
+        }
+
+        $map = [
+            'PDF' => ['pdf'],
+            'DOCX' => ['docx'],
+            'DOC' => ['doc'],
+            'PPT' => ['ppt'],
+            'PPTX' => ['pptx'],
+            'MP3' => ['mp3', 'wav'],
+            'WAV' => ['wav'],
+            'M4A' => ['m4a'],
+            'MP4' => ['mp4'],
+            'JPG' => ['jpg', 'jpeg'],
+            'JPEG' => ['jpg', 'jpeg'],
+            'PNG' => ['png'],
+            'JPG/PNG' => ['jpg', 'jpeg', 'png'],
+            'ZIP' => ['zip'],
+            'RAR' => ['rar'],
+            'TXT' => ['txt'],
+        ];
+
+        return collect($types)
+            ->flatMap(fn ($type) => $map[strtoupper(trim($type))] ?? [])
+            ->unique()
+            ->values()
+            ->all();
+    }
 }

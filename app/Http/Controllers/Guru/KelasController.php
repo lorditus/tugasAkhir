@@ -201,7 +201,15 @@ class KelasController extends Controller
             'content'     => ['nullable', 'string'],
             'media_type'  => ['nullable', 'string'],
             'media_url'   => ['nullable'],
-            'media_file'  => ['nullable', 'file', 'max:51200'], // maks 50 MB
+            'media_file'  => [
+                'nullable', 'file', 'max:51200',
+                'extensions:pdf,doc,docx,ppt,pptx',
+                'mimes:pdf,doc,docx,ppt,pptx',
+            ], // maks 50 MB; hanya format materi yang ditampilkan di form
+        ], [
+            'media_file.extensions' => 'Format file materi tidak diizinkan. Gunakan PDF, DOC, DOCX, PPT, atau PPTX.',
+            'media_file.mimes'      => 'Isi file tidak sesuai dengan formatnya. Gunakan PDF, DOC, DOCX, PPT, atau PPTX.',
+            'media_file.max'        => 'Ukuran file materi maksimal 50 MB.',
         ]);
 
         $catId = $validated['category_id'] ?? null;
@@ -270,7 +278,15 @@ class KelasController extends Controller
             'category'    => ['nullable', 'string'],
             'content'     => ['nullable', 'string'],
             'media_url'   => ['nullable'],
-            'media_file'  => ['nullable', 'file', 'max:51200'],
+            'media_file'  => [
+                'nullable', 'file', 'max:51200',
+                'extensions:pdf,doc,docx,ppt,pptx',
+                'mimes:pdf,doc,docx,ppt,pptx',
+            ],
+        ], [
+            'media_file.extensions' => 'Format file materi tidak diizinkan. Gunakan PDF, DOC, DOCX, PPT, atau PPTX.',
+            'media_file.mimes'      => 'Isi file tidak sesuai dengan formatnya. Gunakan PDF, DOC, DOCX, PPT, atau PPTX.',
+            'media_file.max'        => 'Ukuran file materi maksimal 50 MB.',
         ]);
 
         $catId = $material->category_id;

@@ -156,7 +156,7 @@
                             <form action="{{ route('murid.kelas.tugas.kumpulkan', ['id' => $kelasId, 'tugasId' => $task['id']]) }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div style="display:flex;flex-direction:column;gap:12px;">
-                                    <input type="file" name="file" required style="font-size:13px;">
+                                    <input type="file" name="file" accept="{{ implode(',', array_map(fn ($extension) => '.' . $extension, $task->allowed_extensions_array)) }}" required style="font-size:13px;">
                                     <input type="text" name="notes" placeholder="Catatan revisi (opsional)" style="padding:8px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:13.5px;">
                                     <div>
                                         <button type="submit" style="background:#252a34;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;">
@@ -182,7 +182,7 @@
                         {{-- DROPZONE AREA --}}
                         <div id="dropZone" style="border:2px dashed #cbd5e1;border-radius:14px;padding:36px 20px;text-align:center;background:#f8fafc;cursor:pointer;transition:border-color .2s, background .2s;"
                              onclick="document.getElementById('taskFileInput').click()">
-                            <input type="file" name="file" id="taskFileInput" style="display:none;" onchange="handleFileSelected(this)">
+                            <input type="file" name="file" id="taskFileInput" accept="{{ implode(',', array_map(fn ($extension) => '.' . $extension, $task->allowed_extensions_array)) }}" style="display:none;" onchange="handleFileSelected(this)">
                             
                             <div style="font-size:40px;margin-bottom:10px;"><i class="bi bi-cloud-arrow-up icon-theme-gold"></i></div>
                             <strong style="display:block;font-size:15px;color:#1e293b;margin-bottom:4px;">
