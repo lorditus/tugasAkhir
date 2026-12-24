@@ -150,6 +150,12 @@
     gap: 20px;
 }
 
+.settings-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
 .settings-form .form-group {
     display: flex;
     flex-direction: column;
@@ -476,6 +482,11 @@
 
     .settings-card {
         padding: 22px 20px;
+    }
+
+    .settings-form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .security-item {

@@ -12,6 +12,7 @@
         'resources/css/lms.css',
         'resources/css/kelas.css',
         'resources/css/progress.css',
+        'resources/css/pengaturan.css',
         'resources/css/admin.css',
         'resources/js/app.js',
         'resources/js/lms.js'

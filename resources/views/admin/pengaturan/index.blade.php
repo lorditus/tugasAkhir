@@ -1,98 +1,101 @@
 @extends('layouts.appAdmin')
 
-@section('title', 'Pengaturan Administrator - Germ.id')
-@section('page-title', 'Pengaturan Akun')
+@section('title', 'Pengaturan')
+@section('page-title', 'Pengaturan')
 
 @section('content')
-
-    <section class="admin-page-header">
-        <div class="admin-page-title">
-            <span class="section-label">AKUN & KEAMANAN SISTEM</span>
-            <h2>Pengaturan Administrator</h2>
-            <p>Kelola profil akun, data kredensial, dan perbarui kata sandi akun administrator Germ.id.</p>
+    <section class="page-header">
+        <div>
+            <span class="section-label">PENGATURAN</span>
+            <h2>Pengaturan</h2>
+            <p>Kelola profil dan keamanan akun administrator Germ.id.</p>
         </div>
     </section>
 
-    <div class="row g-4">
+    @if (session('success'))
+        <div class="alert alert-success d-flex align-items-center gap-2 rounded-3 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill fs-5"></i>
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
 
-        {{-- PROFIL ADMIN --}}
-        <div class="col-12 col-lg-6">
-        <div class="admin-card h-100">
-            <div class="admin-card-header">
-                <div>
-                    <h3>
-                        <i class="bi bi-person-circle me-2 icon-theme-brown"></i><span>Profil Akun</span>
-                    </h3>
-                    <p>Perbarui identitas username dan alamat email akun admin.</p>
+    @if (session('error') || $errors->any())
+        <div class="alert alert-danger rounded-3 mb-4" role="alert">
+            <strong>Terjadi kesalahan:</strong>
+            <ul class="mb-0 mt-1">
+                @if (session('error'))
+                    <li>{{ session('error') }}</li>
+                @endif
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <section class="settings-card">
+        <div class="settings-card-header">
+            <div>
+                <h3>Profil &amp; Akun</h3>
+                <p>Kelola username dan email administrator yang digunakan di Germ.id.</p>
+            </div>
+        </div>
+
+        <form action="{{ route('admin.pengaturan.update') }}" method="POST">
+            @csrf
+            <div class="settings-form">
+                <div class="settings-form-row">
+                    <div class="form-group">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" name="username" value="{{ old('username', $user->username) }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminEmail">Email</label>
+                        <input type="email" id="adminEmail" name="email" value="{{ old('email', $user->email) }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminRole">Peran Pengguna</label>
+                    <input type="text" id="adminRole" value="Administrator Sistem" disabled>
+                </div>
+
+                <div class="settings-form-actions">
+                    <button type="submit" class="primary-button">Simpan Perubahan</button>
                 </div>
             </div>
+        </form>
+    </section>
 
-            <form method="POST" action="{{ route('admin.pengaturan.update') }}" style="padding: 24px;">
-                @csrf
-                <div class="admin-form-group">
-                    <label>Username</label>
-                    <input type="text" name="username" class="admin-form-control" value="{{ old('username', $user->username) }}" required>
-                </div>
-
-                <div class="admin-form-group" style="margin-top: 16px;">
-                    <label>Email Administrator</label>
-                    <input type="email" name="email" class="admin-form-control" value="{{ old('email', $user->email) }}" required>
-                </div>
-
-                <div class="admin-form-group" style="margin-top: 16px;">
-                    <label>Peran Pengguna</label>
-                    <input type="text" class="admin-form-control" value="Administrator Sistem (Super Admin)" disabled style="background: #f1ede8; cursor: not-allowed; color: #5a544f;">
-                </div>
-
-                <div style="margin-top: 24px;">
-                    <button type="submit" class="btn-gold">
-                        <i class="bi bi-floppy"></i>
-                        <span>Simpan Profil</span>
-                    </button>
-                </div>
-            </form>
-        </div>
+    <section class="settings-card">
+        <div class="settings-card-header">
+            <div>
+                <h3>Keamanan Akun</h3>
+                <p>Perbarui password untuk menjaga keamanan akun administrator.</p>
+            </div>
         </div>
 
-        {{-- UBAH PASSWORD --}}
-        <div class="col-12 col-lg-6">
-        <div class="admin-card h-100">
-            <div class="admin-card-header">
-                <div>
-                    <h3>
-                        <i class="bi bi-lock-fill me-2 icon-theme-red"></i><span>Ubah Kata Sandi</span>
-                    </h3>
-                    <p>Pastikan menggunakan kata sandi yang aman dan sulit ditebak.</p>
+        <form action="{{ route('admin.pengaturan.password') }}" method="POST">
+            @csrf
+            <div class="settings-form">
+                <div class="form-group">
+                    <label for="adminCurrentPassword">Password Saat Ini</label>
+                    <input type="password" id="adminCurrentPassword" name="current_password" autocomplete="current-password" required placeholder="Masukkan password saat ini">
+                </div>
+                <div class="settings-form-row">
+                    <div class="form-group">
+                        <label for="adminNewPassword">Password Baru</label>
+                        <input type="password" id="adminNewPassword" name="password" minlength="8" autocomplete="new-password" required placeholder="Minimal 8 karakter">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminConfirmPassword">Konfirmasi Password Baru</label>
+                        <input type="password" id="adminConfirmPassword" name="password_confirmation" minlength="8" autocomplete="new-password" required placeholder="Ulangi password baru">
+                    </div>
+                </div>
+                <div class="settings-form-actions">
+                    <button type="submit" class="primary-button">Perbarui Password</button>
                 </div>
             </div>
-
-            <form method="POST" action="{{ route('admin.pengaturan.password') }}" style="padding: 24px;">
-                @csrf
-                <div class="admin-form-group">
-                    <label>Password Saat Ini</label>
-                    <input type="password" name="current_password" class="admin-form-control" placeholder="Masukkan password saat ini" required>
-                </div>
-
-                <div class="admin-form-group" style="margin-top: 16px;">
-                    <label>Password Baru</label>
-                    <input type="password" name="password" class="admin-form-control" placeholder="Minimal 6 karakter" required>
-                </div>
-
-                <div class="admin-form-group" style="margin-top: 16px;">
-                    <label>Konfirmasi Password Baru</label>
-                    <input type="password" name="password_confirmation" class="admin-form-control" placeholder="Ketik ulang password baru" required>
-                </div>
-
-                <div style="margin-top: 24px;">
-                    <button type="submit" class="btn-gold">
-                        <i class="bi bi-key-fill"></i>
-                        <span>Perbarui Kata Sandi</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-        </div>
-
-    </div>
-
+        </form>
+    </section>
 @endsection
