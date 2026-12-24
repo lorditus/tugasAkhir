@@ -116,9 +116,10 @@
                             </div>
                         </div>
 
-                        <a href="javascript:void(0)" onclick="alert('File {{ addslashes($mySubmission['file_name']) }} siap diunduh / dilihat.')"
+                        <a href="{{ asset('storage/' . $mySubmission['file_path']) }}"
+                           download="{{ $mySubmission['file_name'] }}"
                            style="background:#fff;border:1px solid #d1d5db;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#374151;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
-                            <i class="bi bi-eye"></i> Lihat Berkas
+                            <i class="bi bi-download"></i> Unduh Berkas
                         </a>
                     </div>
 
