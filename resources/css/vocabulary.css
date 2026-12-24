@@ -815,15 +815,6 @@
 
 /* Keep vocabulary actions compact and align the material count on mobile. */
 @media (max-width: 575.98px) {
-    .vocabulary-page .vocabulary-header .vocabulary-add-wrap {
-        width: auto !important;
-        align-self: flex-end;
-    }
-
-    .vocabulary-page .vocabulary-add-button {
-        width: auto !important;
-    }
-
     .vocabulary-page .vocabulary-material-heading {
         display: grid;
         grid-template-columns: 48px minmax(0, 1fr) auto;
@@ -843,21 +834,26 @@
     }
 
     .vocabulary-page .vocabulary-card-main {
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
         gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .vocabulary-page .vocabulary-card-main > .vocabulary-word-info {
-        flex: 1 1 100%;
-        width: 100%;
+        grid-column: 1 / -1;
+        min-width: 0;
     }
 
     .vocabulary-page .vocabulary-card-main > .vocabulary-audio-button,
     .vocabulary-page .vocabulary-card-main > .d-flex {
-        flex: 0 0 auto;
-        width: auto;
+        grid-column: 2;
+        justify-self: end;
         max-width: 100%;
-        margin: 4px 0 0 auto;
+        margin: 4px 0 0;
+        box-sizing: border-box;
     }
 
     .vocabulary-page .vocabulary-card-main > .d-flex {
