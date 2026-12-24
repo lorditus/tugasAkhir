@@ -364,7 +364,7 @@
 ========================= */
 
 .progress-student-section {
-    margin-top: 42px;
+    margin-top: 64px;
 }
 
 .progress-student-header {
@@ -580,14 +580,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 0 12px;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 9px;
     border: 1px solid #e4e0d9;
-    border-radius: 9px;
+    border-radius: 8px;
     background: #fff;
     color: #263142;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     text-decoration: none;
     transition: background 0.2s ease, border-color 0.2s ease;
@@ -599,15 +599,11 @@
     color: #171717;
 }
 
-.student-report-link i:last-child {
-    font-size: 13px;
-}
-
 .student-card-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 11px;
+    gap: 8px;
     flex-shrink: 0;
 }
 

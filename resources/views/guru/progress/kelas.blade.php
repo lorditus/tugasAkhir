@@ -130,7 +130,6 @@
                             ]) }}" class="student-report-link" title="Buka laporan murid">
                                 <i class="bi bi-book-half"></i>
                                 <span>Lihat rapor</span>
-                                <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>
                     </div>
