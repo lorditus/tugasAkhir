@@ -75,8 +75,8 @@
             </article>
         </section>
 
-        {{-- PETA PERJALANAN DAN CATATAN GURU --}}
-        <div class="progress-main-grid">
+        {{-- PETA PERJALANAN MATERI --}}
+        <div class="progress-main-grid progress-main-grid-single">
             <section class="progress-panel journey-map-panel">
                 <div class="progress-panel-header">
                     <div>
@@ -128,60 +128,7 @@
                 </div>
             </section>
 
-            {{-- SIDEBAR: CATATAN GURU TERKINI DARI DB --}}
-            <aside class="progress-panel mission-panel">
-                <div class="progress-panel-header">
-                    <div>
-                        <span class="progress-section-eyebrow">PROGRESS REPORT</span>
-                        <h3>Catatan Guru</h3>
-                    </div>
-                    <span class="mission-header-icon"><i class="bi bi-clipboard-check icon-theme-gold"></i></span>
-                </div>
 
-                @if ($latestReport)
-                    <div class="mission-card" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 18px; border-radius: 12px;">
-                        <span class="mission-tag">{{ $latestReport->classroom->name ?? 'Kelas' }}</span>
-                        <h4 style="margin-top: 8px;">{{ $latestReport->title }}</h4>
-                        <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-top: 8px;">
-                            "{{ $latestReport->note }}"
-                        </p>
-                        <div class="mission-reward" style="margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
-                            <span><i class="bi bi-person-workspace me-1"></i> {{ $latestReport->teacher?->teacherProfile?->full_name ?? 'Guru' }}</span>
-                            <small>{{ $latestReport->updated_at?->format('d M Y') }}</small>
-                        </div>
-                        <div style="margin-top: 14px;">
-                            <a href="{{ route('murid.progress.classReport', $latestReport->classroom_id) }}" class="mission-button" style="text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                                <span>Lihat Rapor Lengkap</span>
-                                <i class="bi bi-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                @else
-                    <div class="mission-card">
-                        <div class="mission-card-icon"><i class="bi bi-lightbulb-fill icon-theme-gold"></i></div>
-                        <span class="mission-tag">BELAJAR</span>
-                        <h4>Terus Belajar & Selesaikan Aktivitas</h4>
-                        <p>
-                            Guru akan memberikan progress report dan catatan evaluasi
-                            setelah kamu menyelesaikan aktivitas pembelajaran.
-                        </p>
-                        <a href="{{ route('murid.kelas.index') }}" class="mission-button">
-                            Buka Kelas Saya <i class="bi bi-arrow-right ms-1"></i>
-                        </a>
-                    </div>
-                @endif
-
-                <div class="mission-tip" style="margin-top: 16px;">
-                    <span><i class="bi bi-lightbulb-fill icon-theme-gold"></i></span>
-                    <div>
-                        <strong>Tips belajar</strong>
-                        <p>
-                            Pelajari materi kosakata dan ulangi latihan secara konsisten
-                            agar ingatan bahasa Jermanmu semakin kuat.
-                        </p>
-                    </div>
-                </div>
-            </aside>
         </div>
 
         {{-- DAFTAR RAPOR PER KELAS --}}
@@ -189,7 +136,7 @@
             <div class="progress-panel-header">
                 <div>
                     <span class="progress-section-eyebrow">DOKUMEN RESMI</span>
-                    <h3>Rapor Perkembangan per Kelas</h3>
+                    <h3>Laporan Progress per Kelas</h3>
                     <p>Pilih kelas untuk melihat rincian capaian belajar, rekapitulasi nilai, dan catatan resmi guru.</p>
                 </div>
                 <span class="category-header-icon"><i class="bi bi-file-earmark-bar-graph icon-theme-brown"></i></span>
