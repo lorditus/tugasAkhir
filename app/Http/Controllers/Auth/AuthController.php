@@ -30,9 +30,13 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+        // Status is part of the authentication query so inactive accounts never
+        // receive an authenticated session.
+        $loginCredentials = $credentials + ['status' => 'active'];
+
+        if (!Auth::attempt($loginCredentials, $request->boolean('remember'))) {
             return back()
-                ->withErrors(['email' => 'Email atau password salah.'])
+                ->withErrors(['email' => 'Email/password salah atau akun tidak aktif.'])
                 ->withInput($request->only('email'));
         }
 

@@ -18,7 +18,17 @@ class RoleMiddleware
             return redirect()->route('login');
         }
 
-        $userRole = auth()->user()->role;
+        $user = auth()->user();
+        if ($user->status !== 'active') {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Akun Anda tidak aktif. Hubungi administrator.']);
+        }
+
+        $userRole = $user->role;
 
         if (!in_array($userRole, $roles)) {
             // Redirect ke dashboard sesuai role

@@ -103,7 +103,7 @@
 
                         <div class="form-group">
                             <label for="profilePhone">Nomor Telepon</label>
-                            <input type="text" id="profilePhone" name="phone" value="{{ old('phone', $profile?->phone) }}" placeholder="Contoh: 08123456789">
+                            <input type="tel" id="profilePhone" name="phone" value="{{ old('phone', $profile?->phone) }}" placeholder="Contoh: 08123456789" maxlength="30" pattern="[+]?[0-9][0-9 ().-]*" title="Gunakan angka dan format umum seperti +, spasi, tanda kurung, titik, atau strip.">
                         </div>
                     </div>
 

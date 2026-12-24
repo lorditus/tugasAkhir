@@ -31,7 +31,7 @@ class PengaturanController extends Controller
             'username'  => ['required', 'string', 'max:50', 'alpha_dash', Rule::unique('users', 'username')->ignore($teacher->id)],
             'full_name' => ['required', 'string', 'max:255'],
             'email'     => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($teacher->id)],
-            'phone'     => ['nullable', 'string', 'max:30'],
+            'phone'     => ['nullable', 'string', 'max:30', 'regex:/^\\+?[0-9][0-9\\s().-]*$/'],
             'bio'       => ['nullable', 'string'],
             'photo'     => ['nullable', 'image', 'max:2048'],
         ], [
@@ -39,6 +39,7 @@ class PengaturanController extends Controller
             'username.alpha_dash' => 'Username hanya boleh berupa huruf, angka, tanda strip (-), atau garis bawah (_).',
             'username.unique'     => 'Username ini sudah digunakan oleh pengguna lain.',
             'email.unique'        => 'Email ini sudah digunakan oleh akun lain.',
+            'phone.regex'         => 'Nomor telepon hanya boleh berisi angka dan format umum seperti +, spasi, tanda kurung, titik, atau strip.',
         ]);
 
         $userUpdate = [];
