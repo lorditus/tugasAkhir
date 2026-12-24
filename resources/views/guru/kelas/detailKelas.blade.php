@@ -574,7 +574,13 @@
                         )"
                         class="student-member-card card h-100 w-100 border text-center p-3"
                     >
-                        <span class="member-avatar mx-auto mb-2" style="width:48px;height:48px;font-size:16px;">{{ $sInit ?: 'MD' }}</span>
+                        @if ($sPhoto)
+                            <img src="{{ $sPhoto }}" alt="Foto profil {{ $sName }}"
+                                 class="member-avatar mx-auto mb-2"
+                                 style="width:48px;height:48px;object-fit:cover;font-size:16px;">
+                        @else
+                            <span class="member-avatar mx-auto mb-2" style="width:48px;height:48px;font-size:16px;">{{ $sInit ?: 'MD' }}</span>
+                        @endif
                         <strong class="small text-dark text-break">{{ $sName }}</strong>
                         <span class="small text-secondary">{{ $student->username }}</span>
                         <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis align-self-center mt-2">CEFR {{ $sCefrCode }}</span>
