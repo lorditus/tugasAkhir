@@ -19,7 +19,7 @@
         </div>
     </section>
 
-    <section class="progress-student-section" style="padding-top:42px;margin-top:0;">
+    <section class="progress-student-section">
 
         {{-- Ringkasan kelas --}}
         <div class="progress-class-summary">
@@ -102,18 +102,18 @@
                                 <span>Student ID: {{ $student['student_id'] }}</span>
                             </div>
 
-                            <div class="student-exercise-stats" style="display:flex;flex-wrap:wrap;gap:6px;margin-left:10px;">
+                            <div class="student-exercise-stats">
                                 @if (($student['not_done'] ?? 0) > 0)
-                                    <span class="exercise-stat pending" style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:#f3f6fa;color:#53657b;font-size:11px;font-weight:600;line-height:1.25;"><i class="bi bi-hourglass-split"></i>{{ $student['not_done'] }} belum dikerjakan</span>
+                                    <span class="exercise-stat pending"><i class="bi bi-hourglass-split"></i>{{ $student['not_done'] }} belum dikerjakan</span>
                                 @endif
                                 @if (($student['overdue_not_done'] ?? 0) > 0)
-                                    <span class="exercise-stat overdue" style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:#fff2e9;color:#ad4b12;font-size:11px;font-weight:600;line-height:1.25;"><i class="bi bi-calendar-x"></i>{{ $student['overdue_not_done'] }} lewat tenggat</span>
+                                    <span class="exercise-stat overdue"><i class="bi bi-calendar-x"></i>{{ $student['overdue_not_done'] }} lewat tenggat</span>
                                 @endif
                                 @if (($student['late_exercises'] ?? 0) > 0)
-                                    <span class="exercise-stat overdue" style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:#fff2e9;color:#ad4b12;font-size:11px;font-weight:600;line-height:1.25;"><i class="bi bi-clock-history"></i>{{ $student['late_exercises'] }} dikerjakan terlambat</span>
+                                    <span class="exercise-stat overdue"><i class="bi bi-clock-history"></i>{{ $student['late_exercises'] }} dikerjakan terlambat</span>
                                 @endif
                                 @if (($student['not_done'] ?? 0) === 0 && ($student['late_exercises'] ?? 0) === 0)
-                                    <span class="exercise-stat clear" style="display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:#edf8f0;color:#39804e;font-size:11px;font-weight:600;line-height:1.25;"><i class="bi bi-check-circle"></i>Tidak ada latihan lewat tenggat</span>
+                                    <span class="exercise-stat clear"><i class="bi bi-check-circle"></i>Tidak ada latihan lewat tenggat</span>
                                 @endif
                             </div>
                         </div>
@@ -127,7 +127,7 @@
                             <a href="{{ route('guru.progress.report', [
                                 'classId' => $class['id'],
                                 'studentId' => $student['id'],
-                            ]) }}" class="student-report-link" title="Buka laporan murid" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 9px;border:1px solid #e4e0d9;border-radius:8px;background:#fff;color:#263142;font-size:11px;font-weight:600;text-decoration:none;">
+                            ]) }}" class="student-report-link" title="Buka laporan murid">
                                 <i class="bi bi-book-half"></i>
                                 <span>Lihat saja</span>
                             </a>

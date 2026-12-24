@@ -365,7 +365,7 @@
 
 .progress-student-section {
     margin-top: 0;
-    padding-top: 64px;
+    padding-top: 42px;
 }
 
 .progress-student-header {
@@ -504,6 +504,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    margin-left: 10px;
 }
 
 .exercise-stat {
@@ -1305,7 +1306,7 @@
 @media (max-width: 600px) {
 
     .progress-student-section {
-        padding-top: 38px;
+        padding-top: 32px;
     }
 
     .progress-class-summary-stats {
