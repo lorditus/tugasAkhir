@@ -6,15 +6,15 @@
 @section('content')
 
     {{-- IDENTITAS KELAS --}}
-    <div class="admin-class-detail-back">
+    <div class="admin-class-detail-back" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding-bottom:30px;margin-bottom:0;">
         <a href="{{ route('admin.kelas.index') }}" class="btn-white btn-sm">
             <i class="bi bi-arrow-left"></i>
             <span>Kembali ke Daftar Kelas</span>
         </a>
-        <strong class="admin-class-code" title="Kode kelas">{{ $classroom->class_code }}</strong>
+        <strong class="admin-class-code" title="Kode kelas" style="margin-left:auto;">{{ $classroom->class_code }}</strong>
     </div>
 
-    <section class="admin-class-overview">
+    <section class="admin-class-overview" style="margin-top:0;margin-bottom:68px;">
         <div class="admin-class-overview-info">
             <span class="section-label">MANAJEMEN RUANG KELAS</span>
             <div class="admin-class-title-row">
