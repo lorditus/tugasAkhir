@@ -11,6 +11,7 @@
         'resources/css/bootstrap-theme.css',
         'resources/css/lms.css',
         'resources/css/kelas.css',
+        'resources/css/progress.css',
         'resources/css/admin.css',
         'resources/js/app.js',
         'resources/js/lms.js'

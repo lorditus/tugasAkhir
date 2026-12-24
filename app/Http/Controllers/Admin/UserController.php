@@ -82,8 +82,10 @@ class UserController extends Controller
             'role'      => ['required', 'in:teacher,student,admin'],
             'status'    => ['required', 'in:active,inactive'],
             'full_name' => ['nullable', 'string', 'max:150'],
-            'phone'     => ['nullable', 'string', 'max:30'],
+            'phone'     => ['nullable', 'string', 'max:30', 'regex:/^\\+?[0-9][0-9\\s().-]*$/'],
             'bio'       => ['nullable', 'string', 'max:500'],
+        ], [
+            'phone.regex' => 'Nomor telepon hanya boleh berisi angka dan format umum seperti +, spasi, tanda kurung, titik, atau strip.',
         ]);
 
         $user = User::create([
@@ -287,6 +289,11 @@ class UserController extends Controller
             $phone = !empty($headerMap['phone']) ? trim((string)($row[$headerMap['phone']] ?? '')) : null;
             $bio = !empty($headerMap['bio']) ? trim((string)($row[$headerMap['bio']] ?? '')) : null;
 
+            if ($phone !== null && $phone !== '' && !preg_match('/^\\+?[0-9][0-9\\s().-]*$/', $phone)) {
+                $skipped[] = "Baris {$rowNum}: Nomor telepon hanya boleh berisi angka dan format umum (+, spasi, tanda kurung, titik, atau strip).";
+                continue;
+            }
+
             $user = User::create([
                 'username' => $username,
                 'email'    => $email,
@@ -338,8 +345,10 @@ class UserController extends Controller
             'role'      => ['required', 'in:teacher,student,admin'],
             'status'    => ['required', 'in:active,inactive'],
             'full_name' => ['nullable', 'string', 'max:150'],
-            'phone'     => ['nullable', 'string', 'max:30'],
+            'phone'     => ['nullable', 'string', 'max:30', 'regex:/^\\+?[0-9][0-9\\s().-]*$/'],
             'bio'       => ['nullable', 'string', 'max:500'],
+        ], [
+            'phone.regex' => 'Nomor telepon hanya boleh berisi angka dan format umum seperti +, spasi, tanda kurung, titik, atau strip.',
         ]);
 
         if ($user->id === Auth::id() && $validated['status'] === 'inactive') {

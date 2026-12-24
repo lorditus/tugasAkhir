@@ -72,16 +72,18 @@ class ProgressController extends Controller
     /** Laporan detail progress satu murid di satu kelas */
     public function showReport(int $classId, int $studentId)
     {
-        $teacher = Auth::user();
+        $viewer = Auth::user();
+        $isAdmin = $viewer->role === 'admin';
 
         $class = Classroom::with([
             'materials.category',
             'assessments.assessmentQuestions',
             'assignments',
+            'teachers.teacherProfile',
         ])->findOrFail($classId);
 
-        $isTeacher = $class->classTeachers()->where('teacher_id', $teacher->id)->exists();
-        abort_unless($isTeacher, 403);
+        $isTeacher = !$isAdmin && $class->classTeachers()->where('teacher_id', $viewer->id)->exists();
+        abort_unless($isAdmin || $isTeacher, 403);
 
         $student = User::with('studentProfile')->findOrFail($studentId);
 
@@ -160,7 +162,13 @@ class ProgressController extends Controller
         $allScores = $assessments->pluck('score')->filter()->merge($assignments->pluck('score')->filter());
         $finalScore = $allScores->isNotEmpty() ? round($allScores->avg()) : 0;
 
-        $teacherName = $teacher->teacherProfile?->full_name ?? $teacher->username;
+        $reportTeacher = $report?->teacher;
+        $classTeacher = $class->teachers->first();
+        $teacherName = $reportTeacher?->teacherProfile?->full_name
+            ?? $reportTeacher?->username
+            ?? $classTeacher?->teacherProfile?->full_name
+            ?? $classTeacher?->username
+            ?? 'Belum ditentukan';
 
         $fullName = $student->studentProfile?->full_name ?? $student->username;
         $initials = collect(explode(' ', $fullName))->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->join('');
@@ -204,6 +212,7 @@ class ProgressController extends Controller
             'evalAvg'            => $evalAvg ? round($evalAvg) : 0,
             'finalScore'         => $finalScore,
             'teacherName'        => $teacherName,
+            'isAdmin'            => $isAdmin,
             'cefrLevels'         => \App\Models\CefrLevel::orderBy('id')->get(),
         ]);
     }

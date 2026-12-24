@@ -258,7 +258,7 @@
                             <td style="text-align: right;">
                                 <div style="display: inline-flex; gap: 6px; align-items: center;">
                                     {{-- Tautan Progress Report Murid --}}
-                                    <a href="{{ route('guru.progress.report', ['classId' => $classroom->id, 'studentId' => $s->id]) }}" target="_blank" class="btn-white btn-sm" title="Lihat Progress Report Siswa">
+                                    <a href="{{ route('admin.kelas.students.report', ['classId' => $classroom->id, 'studentId' => $s->id]) }}" target="_blank" class="btn-white btn-sm" title="Lihat Progress Report Siswa">
                                         <i class="bi bi-bar-chart-line me-1"></i><span>Rapor</span>
                                     </a>
 

@@ -329,7 +329,7 @@
                     <div class="admin-form-grid">
                         <div class="admin-form-group">
                             <label>Nomor Telepon / WhatsApp</label>
-                            <input type="text" name="phone" class="admin-form-control" placeholder="+62 812...">
+                            <input type="tel" name="phone" class="admin-form-control" placeholder="+62 812..." maxlength="30" pattern="[+]?[0-9][0-9 ().-]*" title="Gunakan angka dan format umum seperti +, spasi, tanda kurung, titik, atau strip.">
                         </div>
 
                         <div class="admin-form-group">
@@ -405,7 +405,7 @@
                     <div class="admin-form-grid">
                         <div class="admin-form-group">
                             <label>Nomor Telepon / WhatsApp</label>
-                            <input type="text" id="edit_phone" name="phone" class="admin-form-control">
+                            <input type="tel" id="edit_phone" name="phone" class="admin-form-control" maxlength="30" pattern="[+]?[0-9][0-9 ().-]*" title="Gunakan angka dan format umum seperti +, spasi, tanda kurung, titik, atau strip.">
                         </div>
 
                         <div class="admin-form-group">

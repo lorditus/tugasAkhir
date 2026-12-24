@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends(!empty($isAdmin) ? 'layouts.appAdmin' : 'layouts.app')
 
 @section('title', 'Progress Report — ' . $student['name'])
 @section('page-title', 'Progress Report')
@@ -15,7 +15,7 @@
 
         <section class="page-header report-page-header">
             <div>
-                <a href="{{ route('guru.progress.class', $class->id) }}" class="progress-back-link">
+                <a href="{{ $isAdmin ? route('admin.kelas.show', $class->id) : route('guru.progress.class', $class->id) }}" class="progress-back-link">
                     <i class="bi bi-arrow-left me-1"></i> Kembali ke {{ $class->name }}
                 </a>
 
@@ -28,7 +28,9 @@
 
             <div class="report-header-actions" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
                 <button type="button" class="secondary-button" onclick="printRaporPdf()" style="margin: 0; height: 42px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;">Cetak / Unduh PDF Rapor</button>
-                <button type="button" class="primary-button" onclick="document.getElementById('noteForm').submit()" style="margin: 0; height: 42px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;">Simpan Report</button>
+                @unless ($isAdmin)
+                    <button type="button" class="primary-button" onclick="document.getElementById('noteForm').submit()" style="margin: 0; height: 42px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;">Simpan Report</button>
+                @endunless
             </div>
         </section>
 
@@ -213,7 +215,20 @@
             </div>
         </section>
 
-        {{-- CATATAN GURU (FORM SUBMIT KE DB) --}}
+        {{-- CATATAN GURU --}}
+        @if ($isAdmin)
+            <section class="report-section">
+                <div class="report-section-heading">
+                    <div>
+                        <span class="section-label">EVALUASI GURU</span>
+                        <h3>Catatan Perkembangan Pembelajaran</h3>
+                    </div>
+                </div>
+                <div class="report-note-box">
+                    {{ $report?->note ?: 'Belum ada catatan evaluasi dari guru untuk siswa ini.' }}
+                </div>
+            </section>
+        @else
         <section class="report-section">
             <div class="report-section-heading">
                 <div>
@@ -276,6 +291,7 @@
                 </div>
             </form>
         </section>
+        @endif
 
         {{-- PROFIL --}}
         <section class="report-profile-grid">

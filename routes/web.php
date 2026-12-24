@@ -73,6 +73,9 @@ Route::prefix('admin')
         Route::get('/kelas', [AdminKelas::class, 'index'])->name('kelas.index');
         Route::post('/kelas', [AdminKelas::class, 'store'])->name('kelas.store');
         Route::get('/kelas/{id}', [AdminKelas::class, 'show'])->whereNumber('id')->name('kelas.show');
+        Route::get('/kelas/{classId}/murid/{studentId}/rapor', [GuruProgress::class, 'showReport'])
+            ->whereNumber(['classId', 'studentId'])
+            ->name('kelas.students.report');
         Route::put('/kelas/{id}', [AdminKelas::class, 'update'])->whereNumber('id')->name('kelas.update');
         Route::delete('/kelas/{id}', [AdminKelas::class, 'destroy'])->whereNumber('id')->name('kelas.destroy');
 
