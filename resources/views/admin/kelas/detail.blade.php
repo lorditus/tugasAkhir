@@ -11,6 +11,7 @@
             <i class="bi bi-arrow-left"></i>
             <span>Kembali ke Daftar Kelas</span>
         </a>
+        <strong class="admin-class-code" title="Kode kelas">{{ $classroom->class_code }}</strong>
     </div>
 
     <section class="admin-class-overview">
@@ -25,7 +26,6 @@
                         {{ $classroom->status === 'active' ? 'Kelas Aktif' : 'Arsip' }}
                     </span>
                 </div>
-                <strong class="admin-class-code" title="Kode kelas">{{ $classroom->class_code }}</strong>
             </div>
             @if ($classroom->description)
                 <p class="admin-class-description">{{ $classroom->description }}</p>

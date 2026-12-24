@@ -57,7 +57,11 @@
 
 /* Class detail overview */
 .admin-class-detail-back {
-    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 28px;
 }
 
 .admin-class-detail-back .btn-white {
@@ -65,13 +69,11 @@
 }
 
 .admin-class-overview {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: 28px;
-    margin-top: 14px;
-    margin-bottom: 44px;
+    margin-bottom: 64px;
 }
 
 .admin-class-overview-info {
@@ -135,9 +137,7 @@
 }
 
 .admin-class-code {
-    position: absolute;
-    top: 28px;
-    right: 0;
+    display: inline-block;
     flex-shrink: 0;
     padding: 7px 11px;
     border: 1px solid #e6dfd4;
@@ -147,11 +147,12 @@
     font-family: monospace;
     font-size: 12px;
     letter-spacing: .3px;
+    white-space: nowrap;
 }
 
 .admin-class-description {
     max-width: 760px;
-    margin: 12px 0 0;
+    margin: 16px 0 0;
     overflow-wrap: anywhere;
     color: var(--admin-gray);
     font-size: 14px;
@@ -164,16 +165,25 @@
 }
 
 .admin-class-stat-grid {
-    margin-bottom: 36px;
+    margin-bottom: 40px;
 }
 
 @media (max-width: 760px) {
+    .admin-class-detail-back {
+        align-items: flex-start;
+        padding-bottom: 30px;
+    }
+
+    .admin-class-detail-back .btn-white {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
     .admin-class-overview {
         grid-template-columns: 1fr;
         align-items: start;
         gap: 18px;
-        margin-top: 18px;
-        margin-bottom: 46px;
+        margin-bottom: 58px;
     }
 
     .admin-class-overview-actions,
@@ -187,14 +197,13 @@
 
     .admin-class-title-main {
         align-items: flex-start;
-        padding-right: 118px;
         gap: 10px 8px;
     }
 
     .admin-class-code {
-        top: 30px;
-        right: 0;
-        max-width: 116px;
+        max-width: 110px;
+        padding: 6px 8px;
+        font-size: 11px;
         overflow: hidden;
         text-overflow: ellipsis;
     }
