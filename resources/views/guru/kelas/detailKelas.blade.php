@@ -777,7 +777,7 @@
                     <div class="assignment-fields-row">
                         <div>
                             <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#374151;">Tenggat Waktu (Deadline) <span style="color:#ef4444;">*</span></label>
-                            <input class="form-control" type="datetime-local" name="deadline" required style="width:100%;box-sizing:border-box;">
+                            <input class="form-control" type="datetime-local" id="assignmentDeadline" name="deadline" required style="width:100%;box-sizing:border-box;">
                         </div>
                         <div>
                             <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#374151;">Nilai Maksimal (Bobot)</label>
@@ -1528,6 +1528,15 @@
 
         function openAssignmentModal() {
             closePostModal();
+
+            const deadlineInput = document.getElementById('assignmentDeadline');
+            if (deadlineInput) {
+                const earliest = new Date();
+                earliest.setMinutes(earliest.getMinutes() + 1);
+                earliest.setSeconds(0, 0);
+                const pad = value => String(value).padStart(2, '0');
+                deadlineInput.min = `${earliest.getFullYear()}-${pad(earliest.getMonth() + 1)}-${pad(earliest.getDate())}T${pad(earliest.getHours())}:${pad(earliest.getMinutes())}`;
+            }
 
             document
                 .getElementById('assignmentModal')

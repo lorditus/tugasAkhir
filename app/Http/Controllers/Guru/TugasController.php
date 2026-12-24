@@ -24,7 +24,11 @@ class TugasController extends Controller
         $request->validate([
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'deadline'    => ['nullable'],
+            'deadline'    => ['required', 'date_format:Y-m-d\\TH:i', 'after:now'],
+        ], [
+            'deadline.required'    => 'Tenggat waktu wajib diisi.',
+            'deadline.date_format' => 'Format tenggat waktu tidak valid.',
+            'deadline.after'       => 'Tenggat waktu harus berada di masa depan.',
         ]);
 
         $maxPoints = (float) $request->input('max_points', $request->input('total_points', 100));
