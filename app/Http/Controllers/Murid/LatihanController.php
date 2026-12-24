@@ -280,8 +280,18 @@ class LatihanController extends Controller
                         // Simpan JSON array of option IDs agar mode review dapat mendeteksi semua pilihan murid
                         $answerText = json_encode(array_values(array_map('intval', $selectedOptionIds)));
                         
+                        $correctOptions = $question->options->filter(
+                            fn ($option) => (float) $option->score_percentage > 0
+                        );
                         $sumPercentage = $selectedOptions->sum('score_percentage');
-                        $pointsEarned = max(0, min($effectivePoints, ($sumPercentage / 100) * $effectivePoints));
+                        $wrongSelections = $selectedOptions->filter(
+                            fn ($option) => (float) $option->score_percentage <= 0
+                        )->count();
+                        $wrongPenalty = $correctOptions->count() > 0
+                            ? $correctOptions->sum('score_percentage') / $correctOptions->count()
+                            : 0;
+                        $netPercentage = max(0, $sumPercentage - ($wrongSelections * $wrongPenalty));
+                        $pointsEarned = min($effectivePoints, ($netPercentage / 100) * $effectivePoints);
 
                         AssessmentAnswer::create([
                             'attempt_id'    => $attempt->id,
