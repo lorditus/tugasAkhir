@@ -351,7 +351,7 @@
                                                 class="answer-percentage-input"
                                                 min="0"
                                                 max="100"
-                                                step="5"
+                                                step="0.01"
                                                 value="${pct}"
                                                 placeholder="%"
                                                 oninput="handlePercentageInputChange(this)"
