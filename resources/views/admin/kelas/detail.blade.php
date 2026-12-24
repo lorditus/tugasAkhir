@@ -14,7 +14,7 @@
         <strong class="admin-class-code" title="Kode kelas" style="margin-left:auto;">{{ $classroom->class_code }}</strong>
     </div>
 
-    <section class="admin-class-overview" style="margin-top:0;margin-bottom:68px;">
+    <section class="admin-class-overview" style="margin-top:0;margin-bottom:32px;">
         <div class="admin-class-overview-info">
             <span class="section-label">MANAJEMEN RUANG KELAS</span>
             <div class="admin-class-title-row">
