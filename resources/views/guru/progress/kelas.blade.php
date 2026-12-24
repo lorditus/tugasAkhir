@@ -101,6 +101,18 @@
                             <span>
                                 Student ID: {{ $student['student_id'] }}
                             </span>
+                            @if (($student['not_done'] ?? 0) > 0)
+                                <span style="margin-top:5px;color:#64748b;">{{ $student['not_done'] }} latihan belum dikerjakan</span>
+                            @endif
+                            @if (($student['overdue_not_done'] ?? 0) > 0)
+                                <span style="margin-top:4px;color:#b54708;font-weight:600;">{{ $student['overdue_not_done'] }} lewat tenggat tanpa dikerjakan</span>
+                            @endif
+                            @if (($student['late_exercises'] ?? 0) > 0)
+                                <span style="margin-top:4px;color:#b54708;font-weight:600;">{{ $student['late_exercises'] }} dikerjakan terlambat</span>
+                            @endif
+                            @if (($student['not_done'] ?? 0) === 0 && ($student['late_exercises'] ?? 0) === 0)
+                                <span style="margin-top:5px;color:#15803d;">Tidak ada latihan lewat tenggat</span>
+                            @endif
                         </div>
 
                         <div class="student-report-status {{ $student['status'] }}">

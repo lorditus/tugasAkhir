@@ -48,10 +48,35 @@ class ProgressController extends Controller
 
         $reports = ProgressReport::where('classroom_id', $classId)->get()->keyBy('student_id');
 
-        $students = $class->students->map(function ($student) use ($reports) {
+        $studentIds = $class->students->pluck('id');
+        $assessmentIds = $class->assessments->pluck('id');
+        $latestAttempts = AssessmentAttempt::whereIn('student_id', $studentIds)
+            ->whereIn('assessment_id', $assessmentIds)
+            ->whereNotNull('submitted_at')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('student_id')
+            ->map(fn ($studentAttempts) => $studentAttempts->groupBy('assessment_id')->map->last());
+
+        $expiredAssessments = $class->assessments
+            ->filter(fn ($assessment) => $assessment->deadline && now()->isAfter($assessment->deadline));
+        $classAssessments = $class->assessments;
+
+        $students = $class->students->map(function ($student) use ($reports, $latestAttempts, $expiredAssessments, $classAssessments) {
             $hasReport = $reports->has($student->id);
             $fullName = $student->studentProfile?->full_name ?? $student->username;
             $initials = collect(explode(' ', $fullName))->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->join('');
+            $studentAttempts = $latestAttempts->get($student->id, collect());
+            $notDoneCount = $classAssessments->filter(
+                fn ($assessment) => !$studentAttempts->has($assessment->id)
+            )->count();
+            $overdueNotDoneCount = $expiredAssessments->filter(
+                fn ($assessment) => !$studentAttempts->has($assessment->id)
+            )->count();
+            $lateCount = $expiredAssessments->filter(function ($assessment) use ($studentAttempts) {
+                $attempt = $studentAttempts->get($assessment->id);
+                return $attempt && $attempt->submitted_at && $attempt->submitted_at->gt($assessment->deadline);
+            })->count();
 
             return [
                 'id'         => $student->id,
@@ -60,6 +85,9 @@ class ProgressController extends Controller
                 'avatar'     => $initials ?: 'ST',
                 'status'     => $hasReport ? 'completed' : 'pending',
                 'email'      => $student->email,
+                'not_done'         => $notDoneCount,
+                'overdue_not_done' => $overdueNotDoneCount,
+                'late_exercises'   => $lateCount,
             ];
         });
 
@@ -116,10 +144,10 @@ class ProgressController extends Controller
                 'score'        => $attempt ? round($attempt->score) : null,
                 'status'       => $attempt && $attempt->submitted_at && $assessment->deadline && $attempt->submitted_at->gt($assessment->deadline)
                     ? 'Dikerjakan Terlambat'
-                    : ($attempt ? 'Selesai' : 'Belum Selesai'),
+                    : ($attempt ? 'Selesai' : (($assessment->deadline && now()->isAfter($assessment->deadline)) ? 'Tidak Dikerjakan · Tenggat Lewat' : 'Belum Selesai')),
                 'status_class' => $attempt && $attempt->submitted_at && $assessment->deadline && $attempt->submitted_at->gt($assessment->deadline)
                     ? 'late'
-                    : ($attempt ? 'completed' : 'pending'),
+                    : ($attempt ? 'completed' : (($assessment->deadline && now()->isAfter($assessment->deadline)) ? 'late' : 'pending')),
                 'submitted_at' => $attempt?->submitted_at ? $attempt->submitted_at->format('d M Y') : null,
             ];
         });
