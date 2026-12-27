@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class MateriController extends Controller
 {
-    /** Tampilkan detail materi (Google Classroom style) */
     public function show(int $classId, int $materiId)
     {
         $student = Auth::user();
@@ -30,7 +29,7 @@ class MateriController extends Controller
             ->exists();
         abort_unless($isMember, 403, 'Anda tidak terdaftar di kelas ini.');
 
-        // Catat mulai dipelajari tanpa langsung menandai selesai 100%
+        // Catat mulai dipelajari
         $progress = MaterialProgress::firstOrCreate(
             ['material_id' => $materiId, 'student_id' => $student->id],
             ['started_at' => now(), 'progress_percent' => 0]
@@ -51,7 +50,6 @@ class MateriController extends Controller
         ]);
     }
 
-    /** Update progress persen untuk materi */
     public function updateProgress(Request $request, int $classId, int $materiId)
     {
         $student = Auth::user();
