@@ -152,10 +152,10 @@
                     @foreach($material->vocabularies as $vocab)
                         <div class="gc-vocab-card">
                             <div class="gc-vocab-content">
-                                <strong>{{ $vocab->word_german }}</strong>
-                                <span>{{ $vocab->word_indonesian }}</span>
+                                <strong>{{ $vocab->german_word }}</strong>
+                                <span>{{ $vocab->translation }}</span>
                             </div>
-                            <button type="button" class="gc-tts-btn" data-speak="{{ $vocab->word_german }}" title="Dengarkan pengucapan">
+                            <button type="button" class="gc-tts-btn" data-speak="{{ $vocab->german_word }}" title="Dengarkan pengucapan">
                                 <i class="bi bi-volume-up-fill"></i>
                             </button>
                         </div>
