@@ -204,7 +204,7 @@
         {{-- PAGINASI --}}
         @if ($users->hasPages())
             <div style="padding: 16px 20px; border-top: 1px solid var(--admin-border);">
-                {{ $users->links() }}
+                {{ $users->links('pagination::bootstrap-5') }}
             </div>
         @endif
 

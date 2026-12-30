@@ -184,7 +184,7 @@
         {{-- PAGINASI --}}
         @if ($classes->hasPages())
             <div style="padding: 16px 20px; border-top: 1px solid var(--admin-border);">
-                {{ $classes->links() }}
+                {{ $classes->links('pagination::bootstrap-5') }}
             </div>
         @endif
 

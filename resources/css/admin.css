@@ -781,3 +781,38 @@
     display: block;
     margin-top: 3px;
 }
+
+/* ==========================================
+   PAGINATION (BOOTSTRAP 5 OVERRIDE)
+========================================== */
+.admin-card .pagination {
+    margin-bottom: 0;
+    gap: 4px;
+}
+
+.admin-card .page-link {
+    color: var(--admin-black);
+    border-color: var(--admin-border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+.admin-card .page-link:hover {
+    background-color: var(--admin-cream);
+    color: var(--admin-black);
+    border-color: var(--admin-gold);
+}
+
+.admin-card .page-item.active .page-link {
+    background-color: var(--admin-gold);
+    border-color: var(--admin-gold);
+    color: var(--admin-black);
+}
+
+.admin-card .page-item.disabled .page-link {
+    color: var(--admin-gray);
+    background-color: #faf8f5;
+    border-color: var(--admin-border);
+}
