@@ -9,6 +9,11 @@
         && !empty($task['deadline'])
         && !empty($mySubmission['submitted_at'])
         && \Carbon\Carbon::parse($mySubmission['submitted_at'])->gt(\Carbon\Carbon::parse($task['deadline']));
+    $allowedTypesLabel = !empty($task->allowed_types_array)
+        ? implode(', ', $task->allowed_types_array)
+        : 'PDF, DOCX';
+    $maxFileSizeLabel = ($task->max_file_size_mb ?: 10) . ' MB';
+    $sampleExt = $task->allowed_extensions_array[0] ?? 'pdf';
 @endphp
 
 @if (session('success'))
@@ -62,8 +67,8 @@
             <span><i class="bi bi-person-workspace me-1"></i> {{ $kelas['pengajar'] ?? 'Guru Bahasa Jerman' }}</span>
             <span style="color:#A62103;font-weight:600;"><i class="bi bi-clock me-1"></i> Tenggat: {{ $task['deadline'] }}</span>
             <span><i class="bi bi-award me-1"></i> Nilai Maksimal: <strong>{{ $task['total_points'] ?? 100 }} Poin</strong></span>
-            <span><i class="bi bi-folder me-1"></i> Format: {{ $task['allowed_types'] ?? 'PDF, DOCX' }}</span>
-            <span><i class="bi bi-hdd me-1"></i> Ukuran Maks: {{ $task['max_file_size'] ?? '10 MB' }}</span>
+            <span><i class="bi bi-folder me-1"></i> Format: {{ $allowedTypesLabel }}</span>
+            <span><i class="bi bi-hdd me-1"></i> Ukuran Maks: {{ $maxFileSizeLabel }}</span>
         </div>
     </header>
 
@@ -86,8 +91,8 @@
                 <div style="margin-top:20px;padding:14px 16px;background:#f8fafc;border-left:4px solid #3b82f6;border-radius:6px;font-size:13.5px;color:#475569;">
                     <strong>Ketentuan Pengerjaan:</strong>
                     <ul style="margin:6px 0 0 18px;padding:0;">
-                        <li>Pastikan berkas jawaban sesuai format yang ditentukan (<strong>{{ $task['allowed_types'] ?? 'PDF, DOCX' }}</strong>).</li>
-                        <li>Ukuran berkas tidak melebihi batas maksimal <strong>{{ $task['max_file_size'] ?? '10 MB' }}</strong>.</li>
+                        <li>Pastikan berkas jawaban sesuai format yang ditentukan (<strong>{{ $allowedTypesLabel }}</strong>).</li>
+                        <li>Ukuran berkas tidak melebihi batas maksimal <strong>{{ $maxFileSizeLabel }}</strong>.</li>
                         <li>Periksa kembali kelengkapan tugas sebelum menekan tombol <strong>Kumpulkan Tugas</strong>.</li>
                     </ul>
                 </div>
@@ -200,7 +205,7 @@
                                 Klik untuk memilih file atau tarik berkas ke sini
                             </strong>
                             <p style="margin:0;font-size:13px;color:#64748b;">
-                                Format yang didukung: {{ $task['allowed_types'] ?? 'PDF, DOCX' }} (Maks. {{ $task['max_file_size'] ?? '10 MB' }})
+                                Format yang didukung: {{ $allowedTypesLabel }} (Maks. {{ $maxFileSizeLabel }})
                             </p>
 
                             {{-- FILE SELECTED PREVIEW --}}
@@ -284,7 +289,7 @@
                 </div>
                 <p style="margin:0;font-size:13.5px;color:#4b5563;line-height:1.55;">
                     Pastikan nama berkas mencantumkan namamu dan judul tugas, misalnya:
-                    <br><code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:12px;color:#0f172a;">Tugas1_BudiSantoso.pdf</code>.
+                    <br><code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:12px;color:#0f172a;">Tugas1_BudiSantoso.{{ $sampleExt }}</code>.
                 </p>
                 <div style="margin-top:14px;">
                     <a href="{{ route('murid.kelas.kelasDetail', $kelasId) }}" style="font-size:13px;font-weight:600;color:#2563eb;text-decoration:none;">
